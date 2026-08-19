@@ -1,0 +1,21 @@
+{
+  "allowed_next_use": "one-time evaluation after the final retrieval architecture is selected and frozen",
+  "dataset_path": "evaluation/datasets/coursepilot_retrieval_final_holdout_v1.json",
+  "dataset_sha256": "d937382f3dea73f3750a393189e9b4d3b000f9fb01e5b9a22d4c729534ad671e",
+  "metric_policy_sha256": "1c70c884db4590b0e3dbab031e06087bda12a793a2123497f46c7c72c2dfc239",
+  "model_or_provider_calls_before_freeze": 0,
+  "prohibited": [
+    "question edits after observing retrieval",
+    "label edits after observing retrieval",
+    "query tuning against this holdout",
+    "retriever selection using this holdout"
+  ],
+  "question_count": 60,
+  "retrieval_executions_before_freeze": 0,
+  "schema_version": "coursepilot-retrieval-final-holdout-v1-freeze",
+  "source_hashes": {
+    "evaluation/datasets/coursepilot_corpus_v2_corrected_development_v1.json": "006085cb718bd4a935170a7bce5506a7c729f0b4ef855db42d97eb21602d5d77",
+    "evaluation/results/coursepilot_corpus_v2_manifest.json": "51b5fc84da9fbcadbf4d31d022801c771ae9bee8c4ee59498e16eb27ffbaa598"
+  },
+  "status": "frozen_before_retrieval"
+}

@@ -1,0 +1,395 @@
+name: coursepilot
+
+services:
+  vector-db:
+    build:
+      context: .
+      dockerfile: docker/vector-db/Dockerfile
+    image: coursepilot-vector-db:local
+    environment:
+      QDRANT__STORAGE__STORAGE_PATH: /qdrant/storage
+      QDRANT__TELEMETRY_DISABLED: "true"
+    ports:
+      - "127.0.0.1:6333:6333"
+    volumes:
+      - coursepilot-qdrant-v2-data:/qdrant/storage
+    networks:
+      - coursepilot-internal
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          bash -ec "exec 3<>/dev/tcp/127.0.0.1/6333;
+          printf 'GET /readyz HTTP/1.0\r\nHost: localhost\r\n\r\n' >&3;
+          grep -q '200 OK' <&3"
+      interval: 10s
+      timeout: 5s
+      start_period: 15s
+      retries: 5
+    restart: on-failure:3
+
+  qdrant-bootstrap:
+    build:
+      context: .
+      dockerfile: docker/qdrant-bootstrap/Dockerfile
+    image: coursepilot-qdrant-bootstrap:local
+    command:
+      - --source-path
+      - /source-qdrant
+      - --target-url
+      - http://vector-db:6333
+      - --collection
+      - coursepilot_corpus_v2_nomic
+      - --expected-points
+      - "4092"
+      - --expected-documents
+      - "141"
+      - --expected-dimension
+      - "768"
+      - --expected-distance
+      - Cosine
+      - --artifact
+      - /artifacts/corpus_v2_qdrant_server_bootstrap.json
+    depends_on:
+      vector-db:
+        condition: service_healthy
+    volumes:
+      - type: bind
+        source: ./data/qdrant_corpus_v2_staging
+        target: /source-qdrant
+        read_only: true
+      - type: bind
+        source: ./data/docker_runtime
+        target: /artifacts
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - coursepilot-internal
+    restart: "no"
+
+  embedding-runtime:
+    build:
+      context: .
+      dockerfile: docker/embedding-runtime/Dockerfile
+    image: coursepilot-embedding-runtime:local
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - coursepilot-ollama-models:/root/.ollama
+    networks:
+      - coursepilot-internal
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 5
+    restart: on-failure:3
+
+  embedding-model-init:
+    build:
+      context: .
+      dockerfile: docker/embedding-runtime/Dockerfile
+    image: coursepilot-embedding-runtime:local
+    environment:
+      OLLAMA_HOST: http://embedding-runtime:11434
+    command: ["pull", "nomic-embed-text:latest"]
+    depends_on:
+      embedding-runtime:
+        condition: service_healthy
+    volumes:
+      - coursepilot-ollama-models:/root/.ollama
+    networks:
+      - coursepilot-internal
+    restart: "no"
+
+  embedding-bge-model-init:
+    build:
+      context: .
+      dockerfile: docker/embedding-runtime/Dockerfile
+    image: coursepilot-embedding-runtime:local
+    environment:
+      OLLAMA_HOST: http://embedding-runtime:11434
+    command: ["pull", "bge-m3:latest"]
+    depends_on:
+      embedding-runtime:
+        condition: service_healthy
+    volumes:
+      - coursepilot-ollama-models:/root/.ollama
+    networks:
+      - coursepilot-internal
+    restart: "no"
+
+  arabic-bge-init:
+    build:
+      context: .
+      dockerfile: docker/mcp-server/Dockerfile
+    image: coursepilot-mcp-server:local
+    entrypoint: ["python", "-m", "app.arabic_bge_m3"]
+    command:
+      - --source-collection
+      - coursepilot_corpus_v2_nomic
+      - --target-collection
+      - coursepilot_corpus_v2_arabic_bge_m3
+      - --expected-points
+      - "21"
+      - --qdrant-url
+      - http://vector-db:6333
+      - --ollama-base-url
+      - http://embedding-runtime:11434
+      - --embedding-model
+      - bge-m3:latest
+      - --artifact
+      - /artifacts/coursepilot_arabic_bge_m3_initialization.json
+    depends_on:
+      qdrant-bootstrap:
+        condition: service_completed_successfully
+      embedding-bge-model-init:
+        condition: service_completed_successfully
+    volumes:
+      - type: bind
+        source: ./data/docker_runtime
+        target: /artifacts
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - coursepilot-internal
+    restart: "no"
+
+  agent-system-b:
+    build:
+      context: .
+      dockerfile: services/tutor_connect/Dockerfile
+    image: coursepilot-tutor-connect:local
+    environment:
+      TUTOR_CONNECT_PUBLIC_URL: http://agent-system-b:8010
+    ports:
+      - "127.0.0.1:8010:8010"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - coursepilot-internal
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import urllib.request;
+          urllib.request.urlopen('http://127.0.0.1:8010/health', timeout=3)
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 4
+    restart: on-failure:3
+
+  mcp-server:
+    build:
+      context: .
+      dockerfile: docker/mcp-server/Dockerfile
+    image: coursepilot-mcp-server:local
+    environment:
+      CORPUS_VERSION: v2
+      CORPUS_DOCUMENT_COUNT: "141"
+      QDRANT_PATH: /disabled/embedded-qdrant
+      QDRANT_URL: http://vector-db:6333
+      QDRANT_COLLECTION: coursepilot_corpus_v2_nomic
+      OLLAMA_BASE_URL: http://embedding-runtime:11434
+      OLLAMA_EMBED_MODEL: nomic-embed-text:latest
+      BGE_EMBED_MODEL: bge-m3:latest
+      ARABIC_BGE_M3_ENABLED: "true"
+      ARABIC_BGE_M3_COLLECTION: coursepilot_corpus_v2_arabic_bge_m3
+      ROUTING_REGISTRY_PATH: /runtime-metadata/document_routes.json
+      CHUNKS_DIR: /runtime-metadata/chunks
+      MCP_HTTP_HOST: 0.0.0.0
+      MCP_HTTP_PORT: "8002"
+      MCP_HTTP_PATH: /mcp
+      MCP_BEARER_TOKEN: ${MCP_BEARER_TOKEN:-}
+      GOOGLE_OAUTH_CREDENTIALS_PATH: /run/secrets/google/credentials.json
+      GOOGLE_OAUTH_TOKEN_PATH: /run/secrets/google/token.json
+    ports:
+      - "127.0.0.1:8002:8002"
+    depends_on:
+      vector-db:
+        condition: service_healthy
+      qdrant-bootstrap:
+        condition: service_completed_successfully
+      embedding-runtime:
+        condition: service_healthy
+      embedding-model-init:
+        condition: service_completed_successfully
+    volumes:
+      - type: bind
+        source: ./.env
+        target: /app/.env
+        read_only: true
+      - type: bind
+        source: ./data/corpus_v2_staging
+        target: /runtime-metadata
+        read_only: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - coursepilot-internal
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import urllib.request;
+          urllib.request.urlopen('http://127.0.0.1:8002/health', timeout=3)
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 4
+    restart: on-failure:3
+
+  agent-system-a:
+    build:
+      context: .
+      dockerfile: docker/agent-system-a/Dockerfile
+    image: coursepilot-agent-system-a:local
+    environment:
+      CORPUS_VERSION: v2
+      CORPUS_DOCUMENT_COUNT: "141"
+      QDRANT_PATH: /disabled/embedded-qdrant
+      QDRANT_URL: http://vector-db:6333
+      QDRANT_COLLECTION: coursepilot_corpus_v2_nomic
+      OLLAMA_BASE_URL: http://embedding-runtime:11434
+      OLLAMA_EMBED_MODEL: nomic-embed-text:latest
+      BGE_EMBED_MODEL: bge-m3:latest
+      ARABIC_BGE_M3_ENABLED: "true"
+      ARABIC_BGE_M3_COLLECTION: coursepilot_corpus_v2_arabic_bge_m3
+      ROUTING_REGISTRY_PATH: /runtime-metadata/document_routes.json
+      CHUNKS_DIR: /runtime-metadata/chunks
+      MCP_TRANSPORT: streamable_http
+      MCP_HTTP_URL: http://mcp-server:8002/mcp
+      MCP_HTTP_BEARER_TOKEN: ${MCP_BEARER_TOKEN:-}
+      TUTOR_CONNECT_BASE_URL: http://agent-system-b:8010
+      MULTIMODAL_ACADEMIC_ENABLED: "true"
+      MULTIMODAL_MANIFEST_PATH: /visual-metadata/coursepilot_corpus_v2_manifest.json
+      MULTIMODAL_ASSET_ROOT: /visual-assets
+      MULTIMODAL_RUNTIME_CACHE_DIR: /runtime-multimodal
+      GOOGLE_OAUTH_CREDENTIALS_PATH: /run/secrets/google/credentials.json
+      GOOGLE_OAUTH_TOKEN_PATH: /run/secrets/google/token.json
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      agent-system-b:
+        condition: service_healthy
+      mcp-server:
+        condition: service_healthy
+    volumes:
+      - type: bind
+        source: ./.env
+        target: /app/.env
+        read_only: true
+      - type: bind
+        source: ./data/corpus_v2_staging
+        target: /runtime-metadata
+        read_only: true
+      - type: bind
+        source: ./data/source_documents
+        target: /visual-assets/data/source_documents
+        read_only: true
+      - type: bind
+        source: ./data/normalized_documents
+        target: /visual-assets/data/normalized_documents
+        read_only: true
+      - type: bind
+        source: ./evaluation/results/coursepilot_corpus_v2_manifest.json
+        target: /visual-metadata/coursepilot_corpus_v2_manifest.json
+        read_only: true
+      - coursepilot-speech-model-cache:/home/coursepilot/.cache
+      - coursepilot-multimodal-cache:/runtime-multimodal
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - coursepilot-internal
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import urllib.request;
+          urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 4
+    restart: on-failure:3
+
+  chatbot-ui:
+    build:
+      context: .
+      dockerfile: docker/chatbot-ui/Dockerfile
+    image: coursepilot-chatbot-ui:local
+    environment:
+      COURSEPILOT_API_URL: http://agent-system-a:8000
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      agent-system-a:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /home/coursepilot/.streamlit
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - coursepilot-internal
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import urllib.request;
+          urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 4
+    restart: on-failure:3
+
+networks:
+  coursepilot-internal:
+    driver: bridge
+
+volumes:
+  coursepilot-qdrant-v2-data:
+  coursepilot-ollama-models:
+  coursepilot-speech-model-cache:
+  coursepilot-multimodal-cache:

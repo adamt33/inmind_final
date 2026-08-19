@@ -1,0 +1,1784 @@
+{
+  "schema_version": "1.0",
+  "evaluation_version": "coursepilot-intent-eval-v1",
+  "dataset_sha256": "ab35660bd36cffa12ba480ffd28882aab0c3a82795c062138bd364b16311b2a7",
+  "evaluation_plan_sha256": "8cb74f510c21cb960adb83a50016bd4a0618a3201a1cede4e8f56329a311da3c",
+  "model_version": "coursepilot-intent-bert-tiny-v1",
+  "base_model": "prajjwal1/bert-tiny",
+  "test_rows": 80,
+  "robustness_rows": 32,
+  "conditions": {
+    "majority": {
+      "test": {
+        "accuracy": 0.125,
+        "macro_precision": 0.015625,
+        "macro_recall": 0.125,
+        "macro_f1": 0.027777777777777776,
+        "weighted_f1": 0.02777777777777778,
+        "per_class": {
+          "grounded_academic_answer": {
+            "precision": 0.125,
+            "recall": 1.0,
+            "f1": 0.2222222222222222,
+            "support": 10
+          },
+          "concept_explanation": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 10
+          },
+          "exercise_generation": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 10
+          },
+          "session_planning": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 10
+          },
+          "explicit_visual_question": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 10
+          },
+          "tutor_discovery": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 10
+          },
+          "scheduling": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 10
+          },
+          "clarification_or_unsupported": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 10
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "grounded_academic_answer",
+            "concept_explanation",
+            "exercise_generation",
+            "session_planning",
+            "explicit_visual_question",
+            "tutor_discovery",
+            "scheduling",
+            "clarification_or_unsupported"
+          ],
+          "values": [
+            [
+              10,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              10,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              10,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              10,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              10,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              10,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              10,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              10,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "class_distribution": {
+          "clarification_or_unsupported": 10,
+          "concept_explanation": 10,
+          "exercise_generation": 10,
+          "explicit_visual_question": 10,
+          "grounded_academic_answer": 10,
+          "scheduling": 10,
+          "session_planning": 10,
+          "tutor_discovery": 10
+        }
+      },
+      "robustness": {
+        "accuracy": 0.125,
+        "macro_precision": 0.015625,
+        "macro_recall": 0.125,
+        "macro_f1": 0.027777777777777776,
+        "weighted_f1": 0.027777777777777776,
+        "per_class": {
+          "grounded_academic_answer": {
+            "precision": 0.125,
+            "recall": 1.0,
+            "f1": 0.2222222222222222,
+            "support": 4
+          },
+          "concept_explanation": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          "exercise_generation": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          "session_planning": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          "explicit_visual_question": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          "tutor_discovery": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          "scheduling": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          "clarification_or_unsupported": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "grounded_academic_answer",
+            "concept_explanation",
+            "exercise_generation",
+            "session_planning",
+            "explicit_visual_question",
+            "tutor_discovery",
+            "scheduling",
+            "clarification_or_unsupported"
+          ],
+          "values": [
+            [
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "class_distribution": {
+          "clarification_or_unsupported": 4,
+          "concept_explanation": 4,
+          "exercise_generation": 4,
+          "explicit_visual_question": 4,
+          "grounded_academic_answer": 4,
+          "scheduling": 4,
+          "session_planning": 4,
+          "tutor_discovery": 4
+        }
+      }
+    },
+    "tfidf_logistic_regression": {
+      "test": {
+        "accuracy": 0.7375,
+        "macro_precision": 0.7969200937950938,
+        "macro_recall": 0.7375,
+        "macro_f1": 0.739324272219009,
+        "weighted_f1": 0.739324272219009,
+        "per_class": {
+          "grounded_academic_answer": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "support": 10
+          },
+          "concept_explanation": {
+            "precision": 0.2857142857142857,
+            "recall": 0.4,
+            "f1": 0.3333333333333333,
+            "support": 10
+          },
+          "exercise_generation": {
+            "precision": 0.5555555555555556,
+            "recall": 0.5,
+            "f1": 0.5263157894736842,
+            "support": 10
+          },
+          "session_planning": {
+            "precision": 0.625,
+            "recall": 1.0,
+            "f1": 0.7692307692307693,
+            "support": 10
+          },
+          "explicit_visual_question": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 10
+          },
+          "tutor_discovery": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "support": 10
+          },
+          "scheduling": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 10
+          },
+          "clarification_or_unsupported": {
+            "precision": 0.9090909090909091,
+            "recall": 1.0,
+            "f1": 0.9523809523809523,
+            "support": 10
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "grounded_academic_answer",
+            "concept_explanation",
+            "exercise_generation",
+            "session_planning",
+            "explicit_visual_question",
+            "tutor_discovery",
+            "scheduling",
+            "clarification_or_unsupported"
+          ],
+          "values": [
+            [
+              5,
+              5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              0,
+              5,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              5,
+              5,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              10,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              4,
+              1,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              10
+            ]
+          ]
+        },
+        "class_distribution": {
+          "clarification_or_unsupported": 10,
+          "concept_explanation": 10,
+          "exercise_generation": 10,
+          "explicit_visual_question": 10,
+          "grounded_academic_answer": 10,
+          "scheduling": 10,
+          "session_planning": 10,
+          "tutor_discovery": 10
+        }
+      },
+      "robustness": {
+        "accuracy": 0.8125,
+        "macro_precision": 0.8526785714285714,
+        "macro_recall": 0.8125,
+        "macro_f1": 0.8185876623376623,
+        "weighted_f1": 0.8185876623376623,
+        "per_class": {
+          "grounded_academic_answer": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571,
+            "support": 4
+          },
+          "concept_explanation": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "support": 4
+          },
+          "exercise_generation": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75,
+            "support": 4
+          },
+          "session_planning": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571,
+            "support": 4
+          },
+          "explicit_visual_question": {
+            "precision": 0.5714285714285714,
+            "recall": 1.0,
+            "f1": 0.7272727272727273,
+            "support": 4
+          },
+          "tutor_discovery": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "scheduling": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "clarification_or_unsupported": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571,
+            "support": 4
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "grounded_academic_answer",
+            "concept_explanation",
+            "exercise_generation",
+            "session_planning",
+            "explicit_visual_question",
+            "tutor_discovery",
+            "scheduling",
+            "clarification_or_unsupported"
+          ],
+          "values": [
+            [
+              3,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              3
+            ]
+          ]
+        },
+        "class_distribution": {
+          "clarification_or_unsupported": 4,
+          "concept_explanation": 4,
+          "exercise_generation": 4,
+          "explicit_visual_question": 4,
+          "grounded_academic_answer": 4,
+          "scheduling": 4,
+          "session_planning": 4,
+          "tutor_discovery": 4
+        }
+      }
+    },
+    "fine_tuned_transformer": {
+      "test": {
+        "accuracy": 0.9375,
+        "macro_precision": 0.9583333333333333,
+        "macro_recall": 0.9375,
+        "macro_f1": 0.9333333333333333,
+        "weighted_f1": 0.9333333333333332,
+        "per_class": {
+          "grounded_academic_answer": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 10
+          },
+          "concept_explanation": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "support": 10
+          },
+          "exercise_generation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 10
+          },
+          "session_planning": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8,
+            "support": 10
+          },
+          "explicit_visual_question": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 10
+          },
+          "tutor_discovery": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 10
+          },
+          "scheduling": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 10
+          },
+          "clarification_or_unsupported": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 10
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "grounded_academic_answer",
+            "concept_explanation",
+            "exercise_generation",
+            "session_planning",
+            "explicit_visual_question",
+            "tutor_discovery",
+            "scheduling",
+            "clarification_or_unsupported"
+          ],
+          "values": [
+            [
+              10,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              0,
+              5,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              10,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              10,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              10,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              10
+            ]
+          ]
+        },
+        "class_distribution": {
+          "clarification_or_unsupported": 10,
+          "concept_explanation": 10,
+          "exercise_generation": 10,
+          "explicit_visual_question": 10,
+          "grounded_academic_answer": 10,
+          "scheduling": 10,
+          "session_planning": 10,
+          "tutor_discovery": 10
+        }
+      },
+      "robustness": {
+        "accuracy": 0.71875,
+        "macro_precision": 0.7770833333333333,
+        "macro_recall": 0.71875,
+        "macro_f1": 0.7066468253968254,
+        "weighted_f1": 0.7066468253968254,
+        "per_class": {
+          "grounded_academic_answer": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571,
+            "support": 4
+          },
+          "concept_explanation": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "support": 4
+          },
+          "exercise_generation": {
+            "precision": 0.5,
+            "recall": 0.75,
+            "f1": 0.6,
+            "support": 4
+          },
+          "session_planning": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571,
+            "support": 4
+          },
+          "explicit_visual_question": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8888888888888888,
+            "support": 4
+          },
+          "tutor_discovery": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8,
+            "support": 4
+          },
+          "scheduling": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75,
+            "support": 4
+          },
+          "clarification_or_unsupported": {
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4,
+            "support": 4
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "grounded_academic_answer",
+            "concept_explanation",
+            "exercise_generation",
+            "session_planning",
+            "explicit_visual_question",
+            "tutor_discovery",
+            "scheduling",
+            "clarification_or_unsupported"
+          ],
+          "values": [
+            [
+              3,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              3,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              1,
+              1
+            ]
+          ]
+        },
+        "class_distribution": {
+          "clarification_or_unsupported": 4,
+          "concept_explanation": 4,
+          "exercise_generation": 4,
+          "explicit_visual_question": 4,
+          "grounded_academic_answer": 4,
+          "scheduling": 4,
+          "session_planning": 4,
+          "tutor_discovery": 4
+        }
+      },
+      "test_cpu_inference_latency": {
+        "mean_ms": 4.107627495250199,
+        "median_ms": 3.6861500120721757,
+        "p95_ms": 6.560949998674913
+      },
+      "robustness_cpu_inference_latency": {
+        "mean_ms": 4.796037512278417,
+        "median_ms": 4.022550012450665,
+        "p95_ms": 8.956120011862367
+      }
+    }
+  },
+  "parameter_count": 4386952,
+  "saved_model_size_bytes": 18270266,
+  "test_predictions": [
+    {
+      "example_id": "ga-test-01",
+      "expected": "grounded_academic_answer",
+      "majority": "grounded_academic_answer",
+      "tfidf": "concept_explanation",
+      "transformer": "grounded_academic_answer"
+    },
+    {
+      "example_id": "ga-test-02",
+      "expected": "grounded_academic_answer",
+      "majority": "grounded_academic_answer",
+      "tfidf": "concept_explanation",
+      "transformer": "grounded_academic_answer"
+    },
+    {
+      "example_id": "ga-test-03",
+      "expected": "grounded_academic_answer",
+      "majority": "grounded_academic_answer",
+      "tfidf": "concept_explanation",
+      "transformer": "grounded_academic_answer"
+    },
+    {
+      "example_id": "ga-test-04",
+      "expected": "grounded_academic_answer",
+      "majority": "grounded_academic_answer",
+      "tfidf": "concept_explanation",
+      "transformer": "grounded_academic_answer"
+    },
+    {
+      "example_id": "ga-test-05",
+      "expected": "grounded_academic_answer",
+      "majority": "grounded_academic_answer",
+      "tfidf": "concept_explanation",
+      "transformer": "grounded_academic_answer"
+    },
+    {
+      "example_id": "ga-test-authority-01",
+      "expected": "grounded_academic_answer",
+      "majority": "grounded_academic_answer",
+      "tfidf": "grounded_academic_answer",
+      "transformer": "grounded_academic_answer"
+    },
+    {
+      "example_id": "ga-test-authority-02",
+      "expected": "grounded_academic_answer",
+      "majority": "grounded_academic_answer",
+      "tfidf": "grounded_academic_answer",
+      "transformer": "grounded_academic_answer"
+    },
+    {
+      "example_id": "ga-test-authority-03",
+      "expected": "grounded_academic_answer",
+      "majority": "grounded_academic_answer",
+      "tfidf": "grounded_academic_answer",
+      "transformer": "grounded_academic_answer"
+    },
+    {
+      "example_id": "ga-test-authority-04",
+      "expected": "grounded_academic_answer",
+      "majority": "grounded_academic_answer",
+      "tfidf": "grounded_academic_answer",
+      "transformer": "grounded_academic_answer"
+    },
+    {
+      "example_id": "ga-test-authority-05",
+      "expected": "grounded_academic_answer",
+      "majority": "grounded_academic_answer",
+      "tfidf": "grounded_academic_answer",
+      "transformer": "grounded_academic_answer"
+    },
+    {
+      "example_id": "ce-test-01",
+      "expected": "concept_explanation",
+      "majority": "grounded_academic_answer",
+      "tfidf": "session_planning",
+      "transformer": "session_planning"
+    },
+    {
+      "example_id": "ce-test-02",
+      "expected": "concept_explanation",
+      "majority": "grounded_academic_answer",
+      "tfidf": "session_planning",
+      "transformer": "session_planning"
+    },
+    {
+      "example_id": "ce-test-03",
+      "expected": "concept_explanation",
+      "majority": "grounded_academic_answer",
+      "tfidf": "session_planning",
+      "transformer": "session_planning"
+    },
+    {
+      "example_id": "ce-test-04",
+      "expected": "concept_explanation",
+      "majority": "grounded_academic_answer",
+      "tfidf": "session_planning",
+      "transformer": "session_planning"
+    },
+    {
+      "example_id": "ce-test-05",
+      "expected": "concept_explanation",
+      "majority": "grounded_academic_answer",
+      "tfidf": "session_planning",
+      "transformer": "session_planning"
+    },
+    {
+      "example_id": "ce-test-understand-01",
+      "expected": "concept_explanation",
+      "majority": "grounded_academic_answer",
+      "tfidf": "clarification_or_unsupported",
+      "transformer": "concept_explanation"
+    },
+    {
+      "example_id": "ce-test-understand-02",
+      "expected": "concept_explanation",
+      "majority": "grounded_academic_answer",
+      "tfidf": "concept_explanation",
+      "transformer": "concept_explanation"
+    },
+    {
+      "example_id": "ce-test-understand-03",
+      "expected": "concept_explanation",
+      "majority": "grounded_academic_answer",
+      "tfidf": "concept_explanation",
+      "transformer": "concept_explanation"
+    },
+    {
+      "example_id": "ce-test-understand-04",
+      "expected": "concept_explanation",
+      "majority": "grounded_academic_answer",
+      "tfidf": "concept_explanation",
+      "transformer": "concept_explanation"
+    },
+    {
+      "example_id": "ce-test-understand-05",
+      "expected": "concept_explanation",
+      "majority": "grounded_academic_answer",
+      "tfidf": "concept_explanation",
+      "transformer": "concept_explanation"
+    },
+    {
+      "example_id": "eg-test-01",
+      "expected": "exercise_generation",
+      "majority": "grounded_academic_answer",
+      "tfidf": "concept_explanation",
+      "transformer": "exercise_generation"
+    },
+    {
+      "example_id": "eg-test-02",
+      "expected": "exercise_generation",
+      "majority": "grounded_academic_answer",
+      "tfidf": "concept_explanation",
+      "transformer": "exercise_generation"
+    },
+    {
+      "example_id": "eg-test-03",
+      "expected": "exercise_generation",
+      "majority": "grounded_academic_answer",
+      "tfidf": "concept_explanation",
+      "transformer": "exercise_generation"
+    },
+    {
+      "example_id": "eg-test-04",
+      "expected": "exercise_generation",
+      "majority": "grounded_academic_answer",
+      "tfidf": "concept_explanation",
+      "transformer": "exercise_generation"
+    },
+    {
+      "example_id": "eg-test-05",
+      "expected": "exercise_generation",
+      "majority": "grounded_academic_answer",
+      "tfidf": "concept_explanation",
+      "transformer": "exercise_generation"
+    },
+    {
+      "example_id": "eg-test-practice-01",
+      "expected": "exercise_generation",
+      "majority": "grounded_academic_answer",
+      "tfidf": "exercise_generation",
+      "transformer": "exercise_generation"
+    },
+    {
+      "example_id": "eg-test-practice-02",
+      "expected": "exercise_generation",
+      "majority": "grounded_academic_answer",
+      "tfidf": "exercise_generation",
+      "transformer": "exercise_generation"
+    },
+    {
+      "example_id": "eg-test-practice-03",
+      "expected": "exercise_generation",
+      "majority": "grounded_academic_answer",
+      "tfidf": "exercise_generation",
+      "transformer": "exercise_generation"
+    },
+    {
+      "example_id": "eg-test-practice-04",
+      "expected": "exercise_generation",
+      "majority": "grounded_academic_answer",
+      "tfidf": "exercise_generation",
+      "transformer": "exercise_generation"
+    },
+    {
+      "example_id": "eg-test-practice-05",
+      "expected": "exercise_generation",
+      "majority": "grounded_academic_answer",
+      "tfidf": "exercise_generation",
+      "transformer": "exercise_generation"
+    },
+    {
+      "example_id": "sp-test-01",
+      "expected": "session_planning",
+      "majority": "grounded_academic_answer",
+      "tfidf": "session_planning",
+      "transformer": "session_planning"
+    },
+    {
+      "example_id": "sp-test-02",
+      "expected": "session_planning",
+      "majority": "grounded_academic_answer",
+      "tfidf": "session_planning",
+      "transformer": "session_planning"
+    },
+    {
+      "example_id": "sp-test-03",
+      "expected": "session_planning",
+      "majority": "grounded_academic_answer",
+      "tfidf": "session_planning",
+      "transformer": "session_planning"
+    },
+    {
+      "example_id": "sp-test-04",
+      "expected": "session_planning",
+      "majority": "grounded_academic_answer",
+      "tfidf": "session_planning",
+      "transformer": "session_planning"
+    },
+    {
+      "example_id": "sp-test-05",
+      "expected": "session_planning",
+      "majority": "grounded_academic_answer",
+      "tfidf": "session_planning",
+      "transformer": "session_planning"
+    },
+    {
+      "example_id": "sp-test-agenda-01",
+      "expected": "session_planning",
+      "majority": "grounded_academic_answer",
+      "tfidf": "session_planning",
+      "transformer": "session_planning"
+    },
+    {
+      "example_id": "sp-test-agenda-02",
+      "expected": "session_planning",
+      "majority": "grounded_academic_answer",
+      "tfidf": "session_planning",
+      "transformer": "session_planning"
+    },
+    {
+      "example_id": "sp-test-agenda-03",
+      "expected": "session_planning",
+      "majority": "grounded_academic_answer",
+      "tfidf": "session_planning",
+      "transformer": "session_planning"
+    },
+    {
+      "example_id": "sp-test-agenda-04",
+      "expected": "session_planning",
+      "majority": "grounded_academic_answer",
+      "tfidf": "session_planning",
+      "transformer": "session_planning"
+    },
+    {
+      "example_id": "sp-test-agenda-05",
+      "expected": "session_planning",
+      "majority": "grounded_academic_answer",
+      "tfidf": "session_planning",
+      "transformer": "session_planning"
+    },
+    {
+      "example_id": "vq-test-01",
+      "expected": "explicit_visual_question",
+      "majority": "grounded_academic_answer",
+      "tfidf": "explicit_visual_question",
+      "transformer": "explicit_visual_question"
+    },
+    {
+      "example_id": "vq-test-02",
+      "expected": "explicit_visual_question",
+      "majority": "grounded_academic_answer",
+      "tfidf": "explicit_visual_question",
+      "transformer": "explicit_visual_question"
+    },
+    {
+      "example_id": "vq-test-03",
+      "expected": "explicit_visual_question",
+      "majority": "grounded_academic_answer",
+      "tfidf": "explicit_visual_question",
+      "transformer": "explicit_visual_question"
+    },
+    {
+      "example_id": "vq-test-04",
+      "expected": "explicit_visual_question",
+      "majority": "grounded_academic_answer",
+      "tfidf": "explicit_visual_question",
+      "transformer": "explicit_visual_question"
+    },
+    {
+      "example_id": "vq-test-05",
+      "expected": "explicit_visual_question",
+      "majority": "grounded_academic_answer",
+      "tfidf": "explicit_visual_question",
+      "transformer": "explicit_visual_question"
+    },
+    {
+      "example_id": "vq-test-inspection-01",
+      "expected": "explicit_visual_question",
+      "majority": "grounded_academic_answer",
+      "tfidf": "explicit_visual_question",
+      "transformer": "explicit_visual_question"
+    },
+    {
+      "example_id": "vq-test-inspection-02",
+      "expected": "explicit_visual_question",
+      "majority": "grounded_academic_answer",
+      "tfidf": "explicit_visual_question",
+      "transformer": "explicit_visual_question"
+    },
+    {
+      "example_id": "vq-test-inspection-03",
+      "expected": "explicit_visual_question",
+      "majority": "grounded_academic_answer",
+      "tfidf": "explicit_visual_question",
+      "transformer": "explicit_visual_question"
+    },
+    {
+      "example_id": "vq-test-inspection-04",
+      "expected": "explicit_visual_question",
+      "majority": "grounded_academic_answer",
+      "tfidf": "explicit_visual_question",
+      "transformer": "explicit_visual_question"
+    },
+    {
+      "example_id": "vq-test-inspection-05",
+      "expected": "explicit_visual_question",
+      "majority": "grounded_academic_answer",
+      "tfidf": "explicit_visual_question",
+      "transformer": "explicit_visual_question"
+    },
+    {
+      "example_id": "td-test-01",
+      "expected": "tutor_discovery",
+      "majority": "grounded_academic_answer",
+      "tfidf": "exercise_generation",
+      "transformer": "tutor_discovery"
+    },
+    {
+      "example_id": "td-test-02",
+      "expected": "tutor_discovery",
+      "majority": "grounded_academic_answer",
+      "tfidf": "session_planning",
+      "transformer": "tutor_discovery"
+    },
+    {
+      "example_id": "td-test-03",
+      "expected": "tutor_discovery",
+      "majority": "grounded_academic_answer",
+      "tfidf": "exercise_generation",
+      "transformer": "tutor_discovery"
+    },
+    {
+      "example_id": "td-test-04",
+      "expected": "tutor_discovery",
+      "majority": "grounded_academic_answer",
+      "tfidf": "exercise_generation",
+      "transformer": "tutor_discovery"
+    },
+    {
+      "example_id": "td-test-05",
+      "expected": "tutor_discovery",
+      "majority": "grounded_academic_answer",
+      "tfidf": "exercise_generation",
+      "transformer": "tutor_discovery"
+    },
+    {
+      "example_id": "td-test-recommend-01",
+      "expected": "tutor_discovery",
+      "majority": "grounded_academic_answer",
+      "tfidf": "tutor_discovery",
+      "transformer": "tutor_discovery"
+    },
+    {
+      "example_id": "td-test-recommend-02",
+      "expected": "tutor_discovery",
+      "majority": "grounded_academic_answer",
+      "tfidf": "tutor_discovery",
+      "transformer": "tutor_discovery"
+    },
+    {
+      "example_id": "td-test-recommend-03",
+      "expected": "tutor_discovery",
+      "majority": "grounded_academic_answer",
+      "tfidf": "tutor_discovery",
+      "transformer": "tutor_discovery"
+    },
+    {
+      "example_id": "td-test-recommend-04",
+      "expected": "tutor_discovery",
+      "majority": "grounded_academic_answer",
+      "tfidf": "tutor_discovery",
+      "transformer": "tutor_discovery"
+    },
+    {
+      "example_id": "td-test-recommend-05",
+      "expected": "tutor_discovery",
+      "majority": "grounded_academic_answer",
+      "tfidf": "tutor_discovery",
+      "transformer": "tutor_discovery"
+    },
+    {
+      "example_id": "sc-test-01",
+      "expected": "scheduling",
+      "majority": "grounded_academic_answer",
+      "tfidf": "scheduling",
+      "transformer": "scheduling"
+    },
+    {
+      "example_id": "sc-test-02",
+      "expected": "scheduling",
+      "majority": "grounded_academic_answer",
+      "tfidf": "scheduling",
+      "transformer": "scheduling"
+    },
+    {
+      "example_id": "sc-test-03",
+      "expected": "scheduling",
+      "majority": "grounded_academic_answer",
+      "tfidf": "scheduling",
+      "transformer": "scheduling"
+    },
+    {
+      "example_id": "sc-test-04",
+      "expected": "scheduling",
+      "majority": "grounded_academic_answer",
+      "tfidf": "scheduling",
+      "transformer": "scheduling"
+    },
+    {
+      "example_id": "sc-test-05",
+      "expected": "scheduling",
+      "majority": "grounded_academic_answer",
+      "tfidf": "scheduling",
+      "transformer": "scheduling"
+    },
+    {
+      "example_id": "sc-test-slot-01",
+      "expected": "scheduling",
+      "majority": "grounded_academic_answer",
+      "tfidf": "scheduling",
+      "transformer": "scheduling"
+    },
+    {
+      "example_id": "sc-test-slot-02",
+      "expected": "scheduling",
+      "majority": "grounded_academic_answer",
+      "tfidf": "scheduling",
+      "transformer": "scheduling"
+    },
+    {
+      "example_id": "sc-test-slot-03",
+      "expected": "scheduling",
+      "majority": "grounded_academic_answer",
+      "tfidf": "scheduling",
+      "transformer": "scheduling"
+    },
+    {
+      "example_id": "sc-test-slot-04",
+      "expected": "scheduling",
+      "majority": "grounded_academic_answer",
+      "tfidf": "scheduling",
+      "transformer": "scheduling"
+    },
+    {
+      "example_id": "sc-test-slot-05",
+      "expected": "scheduling",
+      "majority": "grounded_academic_answer",
+      "tfidf": "scheduling",
+      "transformer": "scheduling"
+    },
+    {
+      "example_id": "cu-test-01",
+      "expected": "clarification_or_unsupported",
+      "majority": "grounded_academic_answer",
+      "tfidf": "clarification_or_unsupported",
+      "transformer": "clarification_or_unsupported"
+    },
+    {
+      "example_id": "cu-test-02",
+      "expected": "clarification_or_unsupported",
+      "majority": "grounded_academic_answer",
+      "tfidf": "clarification_or_unsupported",
+      "transformer": "clarification_or_unsupported"
+    },
+    {
+      "example_id": "cu-test-03",
+      "expected": "clarification_or_unsupported",
+      "majority": "grounded_academic_answer",
+      "tfidf": "clarification_or_unsupported",
+      "transformer": "clarification_or_unsupported"
+    },
+    {
+      "example_id": "cu-test-04",
+      "expected": "clarification_or_unsupported",
+      "majority": "grounded_academic_answer",
+      "tfidf": "clarification_or_unsupported",
+      "transformer": "clarification_or_unsupported"
+    },
+    {
+      "example_id": "cu-test-05",
+      "expected": "clarification_or_unsupported",
+      "majority": "grounded_academic_answer",
+      "tfidf": "clarification_or_unsupported",
+      "transformer": "clarification_or_unsupported"
+    },
+    {
+      "example_id": "cu-test-unspecified-01",
+      "expected": "clarification_or_unsupported",
+      "majority": "grounded_academic_answer",
+      "tfidf": "clarification_or_unsupported",
+      "transformer": "clarification_or_unsupported"
+    },
+    {
+      "example_id": "cu-test-unspecified-02",
+      "expected": "clarification_or_unsupported",
+      "majority": "grounded_academic_answer",
+      "tfidf": "clarification_or_unsupported",
+      "transformer": "clarification_or_unsupported"
+    },
+    {
+      "example_id": "cu-test-unspecified-03",
+      "expected": "clarification_or_unsupported",
+      "majority": "grounded_academic_answer",
+      "tfidf": "clarification_or_unsupported",
+      "transformer": "clarification_or_unsupported"
+    },
+    {
+      "example_id": "cu-test-unspecified-04",
+      "expected": "clarification_or_unsupported",
+      "majority": "grounded_academic_answer",
+      "tfidf": "clarification_or_unsupported",
+      "transformer": "clarification_or_unsupported"
+    },
+    {
+      "example_id": "cu-test-unspecified-05",
+      "expected": "clarification_or_unsupported",
+      "majority": "grounded_academic_answer",
+      "tfidf": "clarification_or_unsupported",
+      "transformer": "clarification_or_unsupported"
+    }
+  ],
+  "robustness_predictions": [
+    {
+      "example_id": "robust-grounded_academic_answer-01",
+      "expected": "grounded_academic_answer",
+      "majority": "grounded_academic_answer",
+      "tfidf": "grounded_academic_answer",
+      "transformer": "grounded_academic_answer"
+    },
+    {
+      "example_id": "robust-grounded_academic_answer-02",
+      "expected": "grounded_academic_answer",
+      "majority": "grounded_academic_answer",
+      "tfidf": "explicit_visual_question",
+      "transformer": "grounded_academic_answer"
+    },
+    {
+      "example_id": "robust-grounded_academic_answer-03",
+      "expected": "grounded_academic_answer",
+      "majority": "grounded_academic_answer",
+      "tfidf": "grounded_academic_answer",
+      "transformer": "grounded_academic_answer"
+    },
+    {
+      "example_id": "robust-grounded_academic_answer-04",
+      "expected": "grounded_academic_answer",
+      "majority": "grounded_academic_answer",
+      "tfidf": "grounded_academic_answer",
+      "transformer": "tutor_discovery"
+    },
+    {
+      "example_id": "robust-concept_explanation-01",
+      "expected": "concept_explanation",
+      "majority": "grounded_academic_answer",
+      "tfidf": "concept_explanation",
+      "transformer": "concept_explanation"
+    },
+    {
+      "example_id": "robust-concept_explanation-02",
+      "expected": "concept_explanation",
+      "majority": "grounded_academic_answer",
+      "tfidf": "explicit_visual_question",
+      "transformer": "explicit_visual_question"
+    },
+    {
+      "example_id": "robust-concept_explanation-03",
+      "expected": "concept_explanation",
+      "majority": "grounded_academic_answer",
+      "tfidf": "concept_explanation",
+      "transformer": "exercise_generation"
+    },
+    {
+      "example_id": "robust-concept_explanation-04",
+      "expected": "concept_explanation",
+      "majority": "grounded_academic_answer",
+      "tfidf": "explicit_visual_question",
+      "transformer": "concept_explanation"
+    },
+    {
+      "example_id": "robust-exercise_generation-01",
+      "expected": "exercise_generation",
+      "majority": "grounded_academic_answer",
+      "tfidf": "exercise_generation",
+      "transformer": "exercise_generation"
+    },
+    {
+      "example_id": "robust-exercise_generation-02",
+      "expected": "exercise_generation",
+      "majority": "grounded_academic_answer",
+      "tfidf": "exercise_generation",
+      "transformer": "exercise_generation"
+    },
+    {
+      "example_id": "robust-exercise_generation-03",
+      "expected": "exercise_generation",
+      "majority": "grounded_academic_answer",
+      "tfidf": "concept_explanation",
+      "transformer": "concept_explanation"
+    },
+    {
+      "example_id": "robust-exercise_generation-04",
+      "expected": "exercise_generation",
+      "majority": "grounded_academic_answer",
+      "tfidf": "exercise_generation",
+      "transformer": "exercise_generation"
+    },
+    {
+      "example_id": "robust-session_planning-01",
+      "expected": "session_planning",
+      "majority": "grounded_academic_answer",
+      "tfidf": "session_planning",
+      "transformer": "exercise_generation"
+    },
+    {
+      "example_id": "robust-session_planning-02",
+      "expected": "session_planning",
+      "majority": "grounded_academic_answer",
+      "tfidf": "session_planning",
+      "transformer": "session_planning"
+    },
+    {
+      "example_id": "robust-session_planning-03",
+      "expected": "session_planning",
+      "majority": "grounded_academic_answer",
+      "tfidf": "session_planning",
+      "transformer": "session_planning"
+    },
+    {
+      "example_id": "robust-session_planning-04",
+      "expected": "session_planning",
+      "majority": "grounded_academic_answer",
+      "tfidf": "exercise_generation",
+      "transformer": "session_planning"
+    },
+    {
+      "example_id": "robust-explicit_visual_question-01",
+      "expected": "explicit_visual_question",
+      "majority": "grounded_academic_answer",
+      "tfidf": "explicit_visual_question",
+      "transformer": "explicit_visual_question"
+    },
+    {
+      "example_id": "robust-explicit_visual_question-02",
+      "expected": "explicit_visual_question",
+      "majority": "grounded_academic_answer",
+      "tfidf": "explicit_visual_question",
+      "transformer": "explicit_visual_question"
+    },
+    {
+      "example_id": "robust-explicit_visual_question-03",
+      "expected": "explicit_visual_question",
+      "majority": "grounded_academic_answer",
+      "tfidf": "explicit_visual_question",
+      "transformer": "explicit_visual_question"
+    },
+    {
+      "example_id": "robust-explicit_visual_question-04",
+      "expected": "explicit_visual_question",
+      "majority": "grounded_academic_answer",
+      "tfidf": "explicit_visual_question",
+      "transformer": "explicit_visual_question"
+    },
+    {
+      "example_id": "robust-tutor_discovery-01",
+      "expected": "tutor_discovery",
+      "majority": "grounded_academic_answer",
+      "tfidf": "tutor_discovery",
+      "transformer": "tutor_discovery"
+    },
+    {
+      "example_id": "robust-tutor_discovery-02",
+      "expected": "tutor_discovery",
+      "majority": "grounded_academic_answer",
+      "tfidf": "tutor_discovery",
+      "transformer": "tutor_discovery"
+    },
+    {
+      "example_id": "robust-tutor_discovery-03",
+      "expected": "tutor_discovery",
+      "majority": "grounded_academic_answer",
+      "tfidf": "tutor_discovery",
+      "transformer": "tutor_discovery"
+    },
+    {
+      "example_id": "robust-tutor_discovery-04",
+      "expected": "tutor_discovery",
+      "majority": "grounded_academic_answer",
+      "tfidf": "tutor_discovery",
+      "transformer": "tutor_discovery"
+    },
+    {
+      "example_id": "robust-scheduling-01",
+      "expected": "scheduling",
+      "majority": "grounded_academic_answer",
+      "tfidf": "scheduling",
+      "transformer": "scheduling"
+    },
+    {
+      "example_id": "robust-scheduling-02",
+      "expected": "scheduling",
+      "majority": "grounded_academic_answer",
+      "tfidf": "scheduling",
+      "transformer": "scheduling"
+    },
+    {
+      "example_id": "robust-scheduling-03",
+      "expected": "scheduling",
+      "majority": "grounded_academic_answer",
+      "tfidf": "scheduling",
+      "transformer": "tutor_discovery"
+    },
+    {
+      "example_id": "robust-scheduling-04",
+      "expected": "scheduling",
+      "majority": "grounded_academic_answer",
+      "tfidf": "scheduling",
+      "transformer": "scheduling"
+    },
+    {
+      "example_id": "robust-clarification_or_unsupported-01",
+      "expected": "clarification_or_unsupported",
+      "majority": "grounded_academic_answer",
+      "tfidf": "clarification_or_unsupported",
+      "transformer": "clarification_or_unsupported"
+    },
+    {
+      "example_id": "robust-clarification_or_unsupported-02",
+      "expected": "clarification_or_unsupported",
+      "majority": "grounded_academic_answer",
+      "tfidf": "clarification_or_unsupported",
+      "transformer": "exercise_generation"
+    },
+    {
+      "example_id": "robust-clarification_or_unsupported-03",
+      "expected": "clarification_or_unsupported",
+      "majority": "grounded_academic_answer",
+      "tfidf": "concept_explanation",
+      "transformer": "concept_explanation"
+    },
+    {
+      "example_id": "robust-clarification_or_unsupported-04",
+      "expected": "clarification_or_unsupported",
+      "majority": "grounded_academic_answer",
+      "tfidf": "clarification_or_unsupported",
+      "transformer": "scheduling"
+    }
+  ]
+}

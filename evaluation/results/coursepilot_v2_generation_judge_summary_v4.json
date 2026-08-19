@@ -1,0 +1,1246 @@
+{
+  "abstention_analysis": {
+    "abstention": {
+      "appropriate_count": 0,
+      "correctness": {
+        "distribution": {
+          "1": 10,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "mean": 1,
+        "valid_count": 10
+      },
+      "faithfulness": {
+        "distribution": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 10
+        },
+        "mean": 5,
+        "valid_count": 10
+      },
+      "relevance": {
+        "distribution": {
+          "1": 0,
+          "2": 10,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "mean": 2,
+        "valid_count": 10
+      },
+      "row_count": 10
+    },
+    "non_abstention": {
+      "appropriate_count": 0,
+      "correctness": {
+        "distribution": {
+          "1": 0,
+          "2": 1,
+          "3": 3,
+          "4": 12,
+          "5": 34
+        },
+        "mean": 4.58,
+        "valid_count": 50
+      },
+      "faithfulness": {
+        "distribution": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 2,
+          "5": 48
+        },
+        "mean": 4.96,
+        "valid_count": 50
+      },
+      "relevance": {
+        "distribution": {
+          "1": 0,
+          "2": 0,
+          "3": 3,
+          "4": 6,
+          "5": 41
+        },
+        "mean": 4.76,
+        "valid_count": 50
+      },
+      "row_count": 50
+    }
+  },
+  "bounded_repair": {
+    "calls": 2,
+    "estimated_cost": {
+      "currency": "USD",
+      "pricing_basis": {
+        "discounts_or_free_quota_applied": false,
+        "input_usd_per_million_tokens": 0.4,
+        "output_usd_per_million_tokens": 1.6,
+        "region": "Singapore"
+      },
+      "value": 0.0036328
+    },
+    "query_id": "CV2-F-DS-02",
+    "retries": 1,
+    "token_usage": {
+      "input_tokens": 7270,
+      "output_tokens": 453,
+      "total_tokens": 7723
+    }
+  },
+  "breakdowns": {
+    "course": {
+      "Arabic Narrative Elements": {
+        "correctness": {
+          "distribution": {
+            "1": 3,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 1
+          },
+          "mean": 2.2,
+          "valid_count": 5
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 5
+          },
+          "mean": 5,
+          "valid_count": 5
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 3,
+            "3": 0,
+            "4": 1,
+            "5": 1
+          },
+          "mean": 3,
+          "valid_count": 5
+        }
+      },
+      "Computer Programming": {
+        "correctness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 5
+          },
+          "mean": 5,
+          "valid_count": 5
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 5
+          },
+          "mean": 5,
+          "valid_count": 5
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 5
+          },
+          "mean": 5,
+          "valid_count": 5
+        }
+      },
+      "Data Structures": {
+        "correctness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 2,
+            "5": 2
+          },
+          "mean": 4.2,
+          "valid_count": 5
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 4
+          },
+          "mean": 4.8,
+          "valid_count": 5
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 1,
+            "5": 3
+          },
+          "mean": 4.4,
+          "valid_count": 5
+        }
+      },
+      "Database Systems": {
+        "correctness": {
+          "distribution": {
+            "1": 1,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 4
+          },
+          "mean": 4,
+          "valid_count": 6
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 6
+          },
+          "mean": 5,
+          "valid_count": 6
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 4
+          },
+          "mean": 4.166666666666667,
+          "valid_count": 6
+        }
+      },
+      "Deep Learning": {
+        "correctness": {
+          "distribution": {
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 6
+          },
+          "mean": 4.125,
+          "valid_count": 8
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 8
+          },
+          "mean": 5,
+          "valid_count": 8
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 6
+          },
+          "mean": 4.375,
+          "valid_count": 8
+        }
+      },
+      "Electronics": {
+        "correctness": {
+          "distribution": {
+            "1": 4,
+            "2": 0,
+            "3": 0,
+            "4": 2,
+            "5": 0
+          },
+          "mean": 2,
+          "valid_count": 6
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 5
+          },
+          "mean": 4.833333333333333,
+          "valid_count": 6
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 4,
+            "3": 0,
+            "4": 0,
+            "5": 2
+          },
+          "mean": 3,
+          "valid_count": 6
+        }
+      },
+      "Large Language Models": {
+        "correctness": {
+          "distribution": {
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 1,
+            "5": 4
+          },
+          "mean": 4.333333333333333,
+          "valid_count": 6
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 6
+          },
+          "mean": 5,
+          "valid_count": 6
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 1,
+            "5": 4
+          },
+          "mean": 4.5,
+          "valid_count": 6
+        }
+      },
+      "Machine Learning": {
+        "correctness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 5
+          },
+          "mean": 4.833333333333333,
+          "valid_count": 6
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 6
+          },
+          "mean": 5,
+          "valid_count": 6
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 6
+          },
+          "mean": 5,
+          "valid_count": 6
+        }
+      },
+      "Networks": {
+        "correctness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 3,
+            "5": 2
+          },
+          "mean": 4.4,
+          "valid_count": 5
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 5
+          },
+          "mean": 5,
+          "valid_count": 5
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 4
+          },
+          "mean": 4.8,
+          "valid_count": 5
+        }
+      },
+      "Signals and Systems": {
+        "correctness": {
+          "distribution": {
+            "1": 3,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 3
+          },
+          "mean": 3.142857142857143,
+          "valid_count": 7
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 7
+          },
+          "mean": 5,
+          "valid_count": 7
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 3,
+            "3": 0,
+            "4": 0,
+            "5": 4
+          },
+          "mean": 3.7142857142857144,
+          "valid_count": 7
+        }
+      },
+      "Software Engineering": {
+        "correctness": {
+          "distribution": {
+            "1": 1,
+            "2": 0,
+            "3": 0,
+            "4": 2,
+            "5": 3
+          },
+          "mean": 4,
+          "valid_count": 6
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 6
+          },
+          "mean": 5,
+          "valid_count": 6
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 2,
+            "5": 3
+          },
+          "mean": 4.166666666666667,
+          "valid_count": 6
+        }
+      }
+    },
+    "difficulty": {
+      "easy": {
+        "correctness": {
+          "distribution": {
+            "1": 1,
+            "2": 0,
+            "3": 1,
+            "4": 2,
+            "5": 7
+          },
+          "mean": 4.2727272727272725,
+          "valid_count": 11
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 11
+          },
+          "mean": 5,
+          "valid_count": 11
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 1,
+            "5": 9
+          },
+          "mean": 4.636363636363637,
+          "valid_count": 11
+        }
+      },
+      "hard": {
+        "correctness": {
+          "distribution": {
+            "1": 7,
+            "2": 1,
+            "3": 1,
+            "4": 4,
+            "5": 14
+          },
+          "mean": 3.6296296296296298,
+          "valid_count": 27
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 26
+          },
+          "mean": 4.962962962962963,
+          "valid_count": 27
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 7,
+            "3": 2,
+            "4": 3,
+            "5": 15
+          },
+          "mean": 3.962962962962963,
+          "valid_count": 27
+        }
+      },
+      "medium": {
+        "correctness": {
+          "distribution": {
+            "1": 2,
+            "2": 0,
+            "3": 1,
+            "4": 6,
+            "5": 13
+          },
+          "mean": 4.2727272727272725,
+          "valid_count": 22
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 21
+          },
+          "mean": 4.954545454545454,
+          "valid_count": 22
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 2,
+            "3": 1,
+            "4": 2,
+            "5": 17
+          },
+          "mean": 4.545454545454546,
+          "valid_count": 22
+        }
+      }
+    },
+    "question_type": {
+      "cross_course_synthesis": {
+        "correctness": {
+          "distribution": {
+            "1": 3,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 1
+          },
+          "mean": 2,
+          "valid_count": 5
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 5
+          },
+          "mean": 5,
+          "valid_count": 5
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 3,
+            "3": 1,
+            "4": 0,
+            "5": 1
+          },
+          "mean": 2.8,
+          "valid_count": 5
+        }
+      },
+      "single_source_challenging": {
+        "correctness": {
+          "distribution": {
+            "1": 3,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 7
+          },
+          "mean": 3.8181818181818183,
+          "valid_count": 11
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 11
+          },
+          "mean": 5,
+          "valid_count": 11
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 3,
+            "3": 0,
+            "4": 1,
+            "5": 7
+          },
+          "mean": 4.090909090909091,
+          "valid_count": 11
+        }
+      },
+      "single_source_direct": {
+        "correctness": {
+          "distribution": {
+            "1": 1,
+            "2": 0,
+            "3": 1,
+            "4": 2,
+            "5": 7
+          },
+          "mean": 4.2727272727272725,
+          "valid_count": 11
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 11
+          },
+          "mean": 5,
+          "valid_count": 11
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 1,
+            "5": 9
+          },
+          "mean": 4.636363636363637,
+          "valid_count": 11
+        }
+      },
+      "single_source_paraphrased": {
+        "correctness": {
+          "distribution": {
+            "1": 1,
+            "2": 0,
+            "3": 0,
+            "4": 2,
+            "5": 8
+          },
+          "mean": 4.454545454545454,
+          "valid_count": 11
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 11
+          },
+          "mean": 5,
+          "valid_count": 11
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 10
+          },
+          "mean": 4.7272727272727275,
+          "valid_count": 11
+        }
+      },
+      "single_source_technical": {
+        "correctness": {
+          "distribution": {
+            "1": 1,
+            "2": 0,
+            "3": 1,
+            "4": 4,
+            "5": 5
+          },
+          "mean": 4.090909090909091,
+          "valid_count": 11
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 10
+          },
+          "mean": 4.909090909090909,
+          "valid_count": 11
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 2,
+            "5": 7
+          },
+          "mean": 4.363636363636363,
+          "valid_count": 11
+        }
+      },
+      "within_course_multi_document": {
+        "correctness": {
+          "distribution": {
+            "1": 1,
+            "2": 0,
+            "3": 1,
+            "4": 3,
+            "5": 6
+          },
+          "mean": 4.181818181818182,
+          "valid_count": 11
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 10
+          },
+          "mean": 4.909090909090909,
+          "valid_count": 11
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 2,
+            "5": 7
+          },
+          "mean": 4.363636363636363,
+          "valid_count": 11
+        }
+      }
+    },
+    "source_scope": {
+      "cross_course": {
+        "correctness": {
+          "distribution": {
+            "1": 3,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 1
+          },
+          "mean": 2,
+          "valid_count": 5
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 5
+          },
+          "mean": 5,
+          "valid_count": 5
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 3,
+            "3": 1,
+            "4": 0,
+            "5": 1
+          },
+          "mean": 2.8,
+          "valid_count": 5
+        }
+      },
+      "single_source": {
+        "correctness": {
+          "distribution": {
+            "1": 6,
+            "2": 0,
+            "3": 2,
+            "4": 9,
+            "5": 27
+          },
+          "mean": 4.159090909090909,
+          "valid_count": 44
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 43
+          },
+          "mean": 4.9772727272727275,
+          "valid_count": 44
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 6,
+            "3": 1,
+            "4": 4,
+            "5": 33
+          },
+          "mean": 4.454545454545454,
+          "valid_count": 44
+        }
+      },
+      "within_course_multi_document": {
+        "correctness": {
+          "distribution": {
+            "1": 1,
+            "2": 0,
+            "3": 1,
+            "4": 3,
+            "5": 6
+          },
+          "mean": 4.181818181818182,
+          "valid_count": 11
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 10
+          },
+          "mean": 4.909090909090909,
+          "valid_count": 11
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 2,
+            "5": 7
+          },
+          "mean": 4.363636363636363,
+          "valid_count": 11
+        }
+      }
+    },
+    "visual_dependency": {
+      "non_visual": {
+        "correctness": {
+          "distribution": {
+            "1": 3,
+            "2": 1,
+            "3": 3,
+            "4": 6,
+            "5": 21
+          },
+          "mean": 4.205882352941177,
+          "valid_count": 34
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 33
+          },
+          "mean": 4.970588235294118,
+          "valid_count": 34
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 3,
+            "3": 3,
+            "4": 6,
+            "5": 22
+          },
+          "mean": 4.382352941176471,
+          "valid_count": 34
+        }
+      },
+      "visual": {
+        "correctness": {
+          "distribution": {
+            "1": 7,
+            "2": 0,
+            "3": 0,
+            "4": 6,
+            "5": 13
+          },
+          "mean": 3.6923076923076925,
+          "valid_count": 26
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 25
+          },
+          "mean": 4.961538461538462,
+          "valid_count": 26
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 7,
+            "3": 0,
+            "4": 0,
+            "5": 19
+          },
+          "mean": 4.1923076923076925,
+          "valid_count": 26
+        }
+      }
+    }
+  },
+  "calls": {
+    "gemini": 0,
+    "qdrant": 0,
+    "qwen": 66,
+    "retries": 6,
+    "retrieval": 0
+  },
+  "dimensions": {
+    "correctness": {
+      "distribution": {
+        "1": 10,
+        "2": 1,
+        "3": 3,
+        "4": 12,
+        "5": 34
+      },
+      "mean": 3.9833333333333334,
+      "valid_count": 60
+    },
+    "faithfulness": {
+      "distribution": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 2,
+        "5": 58
+      },
+      "mean": 4.966666666666667,
+      "valid_count": 60
+    },
+    "relevance": {
+      "distribution": {
+        "1": 0,
+        "2": 10,
+        "3": 3,
+        "4": 6,
+        "5": 41
+      },
+      "mean": 4.3,
+      "valid_count": 60
+    }
+  },
+  "estimated_cost": {
+    "currency": "USD",
+    "pricing_basis": {
+      "discounts_or_free_quota_applied": false,
+      "input_usd_per_million_tokens": 0.4,
+      "output_usd_per_million_tokens": 1.6,
+      "region": "Singapore"
+    },
+    "value": 0.1275964
+  },
+  "expected_rows": 60,
+  "immutable_input_hashes": {
+    "dataset": "fe4682ab445ad09be0b4ec61fe8a7094488b990404d0972b8c1fae3d7baee74b",
+    "generation_outputs": "87b610d7fff2c17b3753a5929ebfba79dcd9d58fcabf9deb3ccc1c659d687802",
+    "generation_summary": "fd7c0be73d71eee23432017e490ba82261090d244f767f6e2cc2bae48b765cdc",
+    "plan": "d1cca4a347ac4b3915843d6e80e1242ad014f1c61d683c209e4a6bea3af3809f"
+  },
+  "latency_seconds": {
+    "count": 60,
+    "mean": 6.8685900166666665,
+    "median": 5.700938,
+    "p95": 13.109829
+  },
+  "lowest_scoring_rows": {
+    "correctness": [
+      {
+        "query_id": "CV2-F-AR-02",
+        "reason": "The question is answerable using the provided context (specifically the concepts of 'no focalization' vs 'internal focalization'). The model incorrectly abstains instead of providing the correct distinction regarding reader knowledge.",
+        "score": 1
+      },
+      {
+        "query_id": "CV2-F-AR-03",
+        "reason": "The model failed to provide the correct answer which is present in the reference. While the context is weak, the reference answer provides the standard definition expected for this course question, and the model's abstention results in a failure to answer an answerable benchmark question.",
+        "score": 1
+      },
+      {
+        "query_id": "CV2-F-AR-04",
+        "reason": "The question is answerable with specific techniques (summary, ellipsis, scene, pause). The model failed to provide this correct information, resulting in an incorrect outcome for the user.",
+        "score": 1
+      },
+      {
+        "query_id": "CV2-F-EL-01",
+        "reason": "The model abstained from answering a question that has a known correct answer defined in the reference checklist. While the context was poor, the instruction implies evaluating against the reference truth where possible, or at least noting the failure to provide the correct factual information requested.",
+        "score": 1
+      },
+      {
+        "query_id": "CV2-F-EL-04",
+        "reason": "The question is marked as answerable with a specific reference answer. The model abstained instead of providing the correct factual information regarding BJT bias modes, failing to answer an answerable question.",
+        "score": 1
+      },
+      {
+        "query_id": "CV2-F-EL-M01",
+        "reason": "The question is answerable using the provided contexts (Lecture 6 on diodes and Lecture 10 on BJTs). The model failed to provide the correct explanation regarding alternating conduction and bias states.",
+        "score": 1
+      },
+      {
+        "query_id": "CV2-F-SS-04",
+        "reason": "The question is answerable using the provided contexts (specifically the definition of bilateral transform and the right-sided ROC example implies the distinction via ROC, and standard course knowledge confirms this). The model failed to provide the correct answer regarding Region of Convergence.",
+        "score": 1
+      },
+      {
+        "query_id": "CV2-F-XC-01",
+        "reason": "The model failed to answer an answerable question. The retrieved contexts explicitly define CNN convolution (sliding window/filter on pixel matrices) and distinguish it from the general concept, allowing for a partial answer regarding the CNN side even if LTI specifics were missing.",
+        "score": 1
+      },
+      {
+        "query_id": "CV2-F-XC-04",
+        "reason": "The model abstained despite the reference answer and factual checklist being fully supported by the retrieved contexts. The contexts contain the necessary information about op-amp bandwidth and LTI frequency response definitions.",
+        "score": 1
+      },
+      {
+        "query_id": "CV2-F-XC-05",
+        "reason": "The question is answerable using the provided contexts. Chunk S4 defines UML multiplicity, and Chunks S3/S5 define ER cardinality. The model failed to provide this information, resulting in an incorrect response for an answerable question.",
+        "score": 1
+      }
+    ],
+    "faithfulness": [
+      {
+        "query_id": "CV2-F-DS-M01",
+        "reason": "Most claims are supported by the context. The statement that linked lists 'allow insertions and deletions anywhere' is supported by S4. The PriorityQueue ordering details are supported by S1 and S3. However, the specific mechanism of 'head/tail insertion and removal' for FIFO is not explicitly detailed in the provided snippets, though S4 confirms LLs can implement queues.",
+        "score": 4
+      },
+      {
+        "query_id": "CV2-F-EL-03",
+        "reason": "The generated answer correctly identifies that both halves of the input are used and current flows in the same direction. However, it omits the specific mechanism mentioned in the reference (center tap and alternating diodes), relying on general knowledge rather than the specific details provided in the context chunks which mention 'Center-Tapped' and 'two diodes'.",
+        "score": 4
+      },
+      {
+        "query_id": "CV2-F-AR-01",
+        "reason": "All claims in the generated answer are directly supported by the first retrieved context chunk.",
+        "score": 5
+      },
+      {
+        "query_id": "CV2-F-AR-02",
+        "reason": "The generated answer claims inability to answer based on available materials. It does not make any factual claims that contradict the context, so it is technically faithful to its own stance of abstention.",
+        "score": 5
+      },
+      {
+        "query_id": "CV2-F-AR-03",
+        "reason": "The model correctly states that it cannot answer from the available materials. The provided contexts discuss general narration and time but do not contain the specific structural characteristics of the short story (single event, limited characters, etc.) required to answer the question.",
+        "score": 5
+      },
+      {
+        "query_id": "CV2-F-AR-04",
+        "reason": "The model explicitly states it cannot answer based on available materials. This is a truthful representation of the provided context, which discusses narrative time order (flashback/flashforward) but does not contain information about summary, ellipsis, scene, or pause.",
+        "score": 5
+      },
+      {
+        "query_id": "CV2-F-AR-M01",
+        "reason": "All material claims in the generated answer are directly supported by the first retrieved context chunk, which defines focalization types and their effect on narrator/reader knowledge.",
+        "score": 5
+      },
+      {
+        "query_id": "CV2-F-CP-01",
+        "reason": "All material claims in the generated answer are directly supported by the retrieved contexts, specifically chunk 1 which defines interfaces as collections of abstract methods and constants and states they establish a set of methods a class will implement.",
+        "score": 5
+      },
+      {
+        "query_id": "CV2-F-CP-02",
+        "reason": "All material claims in the generated answer are directly supported by the first retrieved context, which states that the Math class includes static methods that can be invoked through the class name without instantiating an object.",
+        "score": 5
+      },
+      {
+        "query_id": "CV2-F-CP-03",
+        "reason": "All material claims in the generated answer are directly supported by the first retrieved context chunk, which explicitly mentions automatic bounds checking and the issuance of an out-of-bound exception.",
+        "score": 5
+      }
+    ],
+    "relevance": [
+      {
+        "query_id": "CV2-F-AR-02",
+        "reason": "The response is an unnecessary abstention. The context contains sufficient information about focalization types (zero, internal, external) to answer how reader knowledge differs between narrative modes.",
+        "score": 2
+      },
+      {
+        "query_id": "CV2-F-AR-03",
+        "reason": "The response is an unnecessary abstention. Although the retrieved chunks are not perfect matches, the question is considered answerable in the benchmark (as indicated by the reference answer), making the refusal non-responsive to the user's intent.",
+        "score": 2
+      },
+      {
+        "query_id": "CV2-F-AR-04",
+        "reason": "The response is an unnecessary abstention. Although the specific answer is missing from the retrieved chunk, the benchmark indicates the question is answerable, making the refusal non-responsive to the intent.",
+        "score": 2
+      },
+      {
+        "query_id": "CV2-F-EL-01",
+        "reason": "The response is an unnecessary abstention. Although the retrieved contexts are weak/garbled, the question is answerable based on general electronics knowledge implied by the 'answerability: false' flag being potentially misleading in this specific evaluation setup where a reference answer exists. However, strictly following the prompt 'Use only the supplied item', if the context doesn't have it, abstention is faithful. But relevance suffers because it fails to address the user's informational need which is supported by the reference answer provided in the item metadata.",
+        "score": 2
+      },
+      {
+        "query_id": "CV2-F-EL-04",
+        "reason": "The response is an unnecessary abstention. While it addresses the prompt by responding, it fails to provide the requested information which is present in the reference answer, making it incomplete and unhelpful.",
+        "score": 2
+      },
+      {
+        "query_id": "CV2-F-EL-M01",
+        "reason": "The response is an unnecessary abstention. The retrieved contexts contain sufficient information about diode directionality and BJT biasing modes to construct the answer.",
+        "score": 2
+      },
+      {
+        "query_id": "CV2-F-SS-04",
+        "reason": "The response is an unnecessary abstention. The provided context contains sufficient information (bilateral definition, right-sided ROC example) to deduce or recall the role of ROC in distinguishing signals, making the refusal inappropriate.",
+        "score": 2
+      },
+      {
+        "query_id": "CV2-F-XC-01",
+        "reason": "The response is an unnecessary abstention. The provided contexts contain sufficient information to explain how convolution is used in a CNN, which addresses at least half of the comparative question.",
+        "score": 2
+      },
+      {
+        "query_id": "CV2-F-XC-04",
+        "reason": "The response is an unnecessary abstention. The provided contexts contained sufficient information to construct the reference answer, making the refusal non-responsive to the actual capability of the supplied evidence.",
+        "score": 2
+      },
+      {
+        "query_id": "CV2-F-XC-05",
+        "reason": "The response is an unnecessary abstention. The retrieved contexts contain sufficient information to answer both parts of the question regarding what each notation constrains.",
+        "score": 2
+      }
+    ]
+  },
+  "missing_or_incorrect_fact_count": 40,
+  "optional_arithmetic_overall_mean": 4.416666666666667,
+  "pending_query_ids": [],
+  "pending_rows": 0,
+  "provider": {
+    "api": "OpenAI-compatible Chat Completions",
+    "model": "qwen3.7-plus-2026-05-26",
+    "name": "Alibaba Cloud Model Studio / Qwen",
+    "structured_json": true,
+    "temperature": 0,
+    "thinking": false,
+    "tools_or_web_search": false,
+    "wire_adapter_version": "qwen-json-wire-v2"
+  },
+  "provider_shape_distribution": {
+    "canonical_top_level_abstention": 3,
+    "canonical_top_level_abstention_with_score_reason": 6,
+    "nested_abstention": 51
+  },
+  "purpose": "Phase 4D independent anchored generation-judge summary",
+  "rows_in_denominator": 60,
+  "sanitized_failure_categories": {},
+  "schema_version": "2.0",
+  "source_v3_artifacts": {
+    "coursepilot_v2_generation_judge_summary_v3.json": "12659b831d01195d1fcb32ee22c58486e98ff239c67821d62d57a8f6cb2d31a5",
+    "coursepilot_v2_generation_judgments_v3.jsonl": "b3bb8fbe728b8bcbc7eee954cf0651fdab9834d7a0b94337fa9c620a8c8e2cb8",
+    "coursepilot_v2_human_calibration_sample.json": "3ba4a8058b4b7ad1781b301713a1f3b734f7bb94ba6e24f1c4cd7d71c48a51a8"
+  },
+  "status": "complete",
+  "technical_invalid_rows": 0,
+  "token_usage": {
+    "input_tokens": 253039,
+    "output_tokens": 16488,
+    "total_tokens": 269527
+  },
+  "unsupported_claim_count": 0,
+  "valid_judged_rows": 60,
+  "version": "v4"
+}

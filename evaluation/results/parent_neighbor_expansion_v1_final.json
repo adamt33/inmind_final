@@ -1,0 +1,74 @@
+{
+  "artifacts": {
+    "cases": "evaluation/results/parent_neighbor_expansion_v1_cases.json",
+    "checkpoint": "evaluation/results/parent_neighbor_expansion_v1_checkpoint.json",
+    "configuration": "evaluation/results/parent_neighbor_expansion_v1_configuration.json",
+    "failure_analysis": "evaluation/results/parent_neighbor_expansion_v1_failure_analysis.json",
+    "gate_decision": "evaluation/results/parent_neighbor_expansion_v1_gate_decision.json",
+    "hierarchy_audit": "evaluation/results/parent_neighbor_expansion_v1_hierarchy_audit.json",
+    "metrics": "evaluation/results/parent_neighbor_expansion_v1_metrics.json"
+  },
+  "collection_fingerprints_after": {
+    "coursepilot_corpus_v2_arabic_bge_m3": {
+      "collection_name": "coursepilot_corpus_v2_arabic_bge_m3",
+      "distance": "Cosine",
+      "point_count": 21,
+      "safe_payload_fingerprint_sha256": "ed0830608cfb06a1b0a68059b39869de3ab4c19842e75e29471173197005e8d2",
+      "vector_dimension": 1024
+    },
+    "coursepilot_corpus_v2_nomic": {
+      "collection_name": "coursepilot_corpus_v2_nomic",
+      "distance": "Cosine",
+      "point_count": 4092,
+      "safe_payload_fingerprint_sha256": "bdd729d647931c2c3de03d70fb4ff307f737fc012c2451f18e6ae9b55add3c1f",
+      "vector_dimension": 768
+    }
+  },
+  "collection_fingerprints_before": {
+    "coursepilot_corpus_v2_arabic_bge_m3": {
+      "collection_name": "coursepilot_corpus_v2_arabic_bge_m3",
+      "distance": "Cosine",
+      "point_count": 21,
+      "safe_payload_fingerprint_sha256": "ed0830608cfb06a1b0a68059b39869de3ab4c19842e75e29471173197005e8d2",
+      "vector_dimension": 1024
+    },
+    "coursepilot_corpus_v2_nomic": {
+      "collection_name": "coursepilot_corpus_v2_nomic",
+      "distance": "Cosine",
+      "point_count": 4092,
+      "safe_payload_fingerprint_sha256": "bdd729d647931c2c3de03d70fb4ff307f737fc012c2451f18e6ae9b55add3c1f",
+      "vector_dimension": 768
+    }
+  },
+  "created_at_utc": "2026-08-19T10:22:09.062218+00:00",
+  "decision": "REJECT",
+  "decision_note": "At least one frozen retrieval promotion gate failed; generation and negative testing were not run.",
+  "generation_calls": 0,
+  "negative_benchmark_calls": 0,
+  "population_count": 59,
+  "production_retrieval_modified": false,
+  "qdrant_mutated": false,
+  "query_embedding_calls": 59,
+  "retrieval_calls": 59,
+  "schema_version": "coursepilot-parent-neighbor-expansion-v1-final",
+  "source_hashes_after": {
+    "data/corpus_v2_staging/chunks/*.json": "1003a2d3f8baf129aeb91a2135188ed22549c7ab29132791b4a9f87cd17a0137",
+    "data/corpus_v2_staging/extracted/*.json": "f086fbec33709fe7edb9aac7e75ab29b17a958e14c0837a0c70922372515612a",
+    "evaluation/datasets/coursepilot_corpus_v2_corrected_development_v1.json": "006085cb718bd4a935170a7bce5506a7c729f0b4ef855db42d97eb21602d5d77",
+    "evaluation/results/benchmark_quality_audit_v1.json": "21a05381993c4b9c87e0c828c8f484fb5d80110498e25be4271c76c89d41e7ce",
+    "evaluation/results/corpus_normalization_manifest.json": "cc666508bba168d539da7baba808261867a090152b9fd38c48278f9794bad041",
+    "evaluation/results/coursepilot_corpus_v2_corrected_development_v1_manifest.json": "cbceb380b45354261ab6b45e4134c5b4236497b72e8f7781a0cd3ccab8187c97",
+    "evaluation/results/coursepilot_corpus_v2_manifest.json": "51b5fc84da9fbcadbf4d31d022801c771ae9bee8c4ee59498e16eb27ffbaa598",
+    "evaluation/results/coursepilot_v2_generation_outputs.jsonl": "87b610d7fff2c17b3753a5929ebfba79dcd9d58fcabf9deb3ccc1c659d687802"
+  },
+  "source_hashes_before": {
+    "data/corpus_v2_staging/chunks/*.json": "1003a2d3f8baf129aeb91a2135188ed22549c7ab29132791b4a9f87cd17a0137",
+    "data/corpus_v2_staging/extracted/*.json": "f086fbec33709fe7edb9aac7e75ab29b17a958e14c0837a0c70922372515612a",
+    "evaluation/datasets/coursepilot_corpus_v2_corrected_development_v1.json": "006085cb718bd4a935170a7bce5506a7c729f0b4ef855db42d97eb21602d5d77",
+    "evaluation/results/benchmark_quality_audit_v1.json": "21a05381993c4b9c87e0c828c8f484fb5d80110498e25be4271c76c89d41e7ce",
+    "evaluation/results/corpus_normalization_manifest.json": "cc666508bba168d539da7baba808261867a090152b9fd38c48278f9794bad041",
+    "evaluation/results/coursepilot_corpus_v2_corrected_development_v1_manifest.json": "cbceb380b45354261ab6b45e4134c5b4236497b72e8f7781a0cd3ccab8187c97",
+    "evaluation/results/coursepilot_corpus_v2_manifest.json": "51b5fc84da9fbcadbf4d31d022801c771ae9bee8c4ee59498e16eb27ffbaa598",
+    "evaluation/results/coursepilot_v2_generation_outputs.jsonl": "87b610d7fff2c17b3753a5929ebfba79dcd9d58fcabf9deb3ccc1c659d687802"
+  }
+}

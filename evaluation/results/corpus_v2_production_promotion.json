@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "recorded_at_utc": "2026-08-09T19:53:24.8814791Z",
+  "corpus": {
+    "version": "v2",
+    "collection": "coursepilot_corpus_v2_nomic",
+    "document_count": 141,
+    "point_count_before": 4092,
+    "point_count_after": 4092,
+    "vector_dimension": 768,
+    "distance": "Cosine",
+    "embedding_model": "nomic-embed-text:latest"
+  },
+  "retrieval_checks": [
+    {
+      "query_id": "CV2-AR-01",
+      "course": "Arabic Narrative Elements",
+      "expected_filename": "الفضاء-الوصف-الحبكة-المنظور (3).docx",
+      "expected_citation": "section 1",
+      "rank": 1,
+      "course_pure_top_five": true
+    },
+    {
+      "query_id": "CV2-DB-01",
+      "course": "Database Systems",
+      "expected_filename": "DBSys - Chap. 7 - Normalization.pdf",
+      "expected_citation": "page 19",
+      "rank": 1,
+      "course_pure_top_five": true
+    },
+    {
+      "query_id": "CV2-DL-01",
+      "course": "Deep learning",
+      "expected_filename": "L5- Convolutional Neural Network.pdf",
+      "expected_citation": "page 10",
+      "rank": 1,
+      "course_pure_top_five": true
+    },
+    {
+      "query_id": "CV2-EL-02",
+      "course": "Electronics",
+      "expected_filename": "Lecture 17 - Common Source and Emitter (1).pdf",
+      "expected_citation": "page 3",
+      "rank": 1,
+      "course_pure_top_five": true
+    },
+    {
+      "query_id": "CV2-NET-02",
+      "course": "Networks",
+      "expected_filename": "COE431_Lecture16.pdf",
+      "expected_citation": "slide 5",
+      "rank": 2,
+      "course_pure_top_five": true
+    },
+    {
+      "query_id": "CV2-SS-02",
+      "course": "Signals and Systems",
+      "expected_filename": "Lecture16_Z Transform 1.pdf",
+      "expected_citation": "page 27",
+      "rank": 1,
+      "course_pure_top_five": true
+    }
+  ],
+  "integration_checks": {
+    "isolated_health": "passed",
+    "production_restart_and_health": "passed",
+    "chat": "passed",
+    "thread_history_before_restart": "passed",
+    "thread_history_after_restart": "passed",
+    "streamlit_thread_restore": "passed",
+    "mcp_stdio_retrieval": "passed",
+    "mcp_catalog_resource": "passed_11_courses_141_documents",
+    "oral_exam_start": "passed",
+    "tutor_connect_health_and_agent_card": "passed",
+    "mongodb_persistence": "passed"
+  },
+  "tests": {
+    "passed": 546,
+    "failed": 0,
+    "skipped": 3,
+    "warnings": 65,
+    "duration_seconds": 80.26
+  },
+  "mutation_checks": {
+    "candidate_qdrant_fingerprint_unchanged": true,
+    "rollback_qdrant_fingerprint_unchanged": true,
+    "frozen_artifacts_unchanged": true,
+    "ingestion_calls": 0,
+    "document_embedding_calls": 0,
+    "vision_calls": 0,
+    "ocr_calls": 0
+  }
+}

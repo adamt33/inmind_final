@@ -1,0 +1,12 @@
+{
+  "schema_version": "2.0",
+  "rule_version": "signals-anticopy-calibration-v2",
+  "status": "phase_2b2_frozen_before_live_canaries",
+  "lexical_reject_threshold": 0.75,
+  "shingle_reject_threshold": 0.78,
+  "mathematical_structure_reject_score": 0.9,
+  "trivial_numerical_substitution_reject_score": 0.95,
+  "historical_text_included": false,
+  "calibration_dataset": "evaluation/datasets/exam_similarity_calibration_v2.json",
+  "post_canary_tuning_prohibited": true
+}

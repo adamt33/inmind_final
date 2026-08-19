@@ -1,0 +1,10 @@
+services:
+  mcp-server:
+    volumes:
+      - type: bind
+        source: ./data/google/credentials.json
+        target: /run/secrets/google/credentials.json
+        read_only: true
+      - type: bind
+        source: ./data/google/token.json
+        target: /run/secrets/google/token.json

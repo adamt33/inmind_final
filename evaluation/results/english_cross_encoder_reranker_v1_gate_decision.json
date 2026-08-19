@@ -1,0 +1,152 @@
+{
+  "change_counts": {
+    "improved": 10,
+    "unchanged": 33,
+    "worsened": 11
+  },
+  "decision": "REJECT",
+  "latency_gates": {
+    "mean_reranker_latency_at_most_2_seconds": true,
+    "p95_reranker_latency_at_most_5_seconds": true
+  },
+  "material_quality_gates": {
+    "complete_evidence_gain_at_least_3": false,
+    "mrr_or_ndcg_gain_at_least_0_02": true,
+    "neither_mrr_nor_ndcg_materially_regresses": true,
+    "strict_precision_gain_at_least_0_01": false,
+    "strict_recall_gain_at_least_0_03": false
+  },
+  "policy_note": "The corrected development benchmark has sparse authoritative-unit labels. Strict Precision@5 is used for controlled ranking selection; the separately frozen final holdout will provide the clean contextual Precision@5.",
+  "ranking_failure_recovery": {
+    "cases": [
+      {
+        "baseline_complete": false,
+        "baseline_first_required_rank": 1,
+        "baseline_recall_at_5": 0.5,
+        "query_id": "CV2-F-DS-M01",
+        "reranked_complete": false,
+        "reranked_first_required_rank": 1,
+        "reranked_recall_at_5": 0.5,
+        "result": "unchanged"
+      },
+      {
+        "baseline_complete": false,
+        "baseline_first_required_rank": 6,
+        "baseline_recall_at_5": 0.0,
+        "query_id": "CV2-F-DB-03",
+        "reranked_complete": true,
+        "reranked_first_required_rank": 2,
+        "reranked_recall_at_5": 1.0,
+        "result": "fixed"
+      },
+      {
+        "baseline_complete": false,
+        "baseline_first_required_rank": 1,
+        "baseline_recall_at_5": 0.5,
+        "query_id": "CV2-F-DB-M01",
+        "reranked_complete": false,
+        "reranked_first_required_rank": 1,
+        "reranked_recall_at_5": 0.5,
+        "result": "unchanged"
+      },
+      {
+        "baseline_complete": false,
+        "baseline_first_required_rank": 5,
+        "baseline_recall_at_5": 0.5,
+        "query_id": "CV2-F-DL-M01",
+        "reranked_complete": false,
+        "reranked_first_required_rank": 4,
+        "reranked_recall_at_5": 0.5,
+        "result": "unchanged"
+      },
+      {
+        "baseline_complete": false,
+        "baseline_first_required_rank": 1,
+        "baseline_recall_at_5": 0.5,
+        "query_id": "CV2-F-EL-M01",
+        "reranked_complete": false,
+        "reranked_first_required_rank": 8,
+        "reranked_recall_at_5": 0.0,
+        "result": "worsened"
+      },
+      {
+        "baseline_complete": false,
+        "baseline_first_required_rank": null,
+        "baseline_recall_at_5": 0.0,
+        "query_id": "CV2-F-SS-04",
+        "reranked_complete": false,
+        "reranked_first_required_rank": null,
+        "reranked_recall_at_5": 0.0,
+        "result": "unchanged"
+      },
+      {
+        "baseline_complete": false,
+        "baseline_first_required_rank": 8,
+        "baseline_recall_at_5": 0.0,
+        "query_id": "CV2-F-SE-M01",
+        "reranked_complete": false,
+        "reranked_first_required_rank": 1,
+        "reranked_recall_at_5": 0.5,
+        "result": "improved_but_incomplete"
+      },
+      {
+        "baseline_complete": false,
+        "baseline_first_required_rank": 1,
+        "baseline_recall_at_5": 0.5,
+        "query_id": "CV2-F-XC-01",
+        "reranked_complete": false,
+        "reranked_first_required_rank": 1,
+        "reranked_recall_at_5": 0.5,
+        "result": "unchanged"
+      },
+      {
+        "baseline_complete": false,
+        "baseline_first_required_rank": 2,
+        "baseline_recall_at_5": 0.5,
+        "query_id": "CV2-F-XC-02",
+        "reranked_complete": false,
+        "reranked_first_required_rank": 3,
+        "reranked_recall_at_5": 0.5,
+        "result": "unchanged"
+      },
+      {
+        "baseline_complete": false,
+        "baseline_first_required_rank": 1,
+        "baseline_recall_at_5": 0.5,
+        "query_id": "CV2-F-XC-03",
+        "reranked_complete": false,
+        "reranked_first_required_rank": 1,
+        "reranked_recall_at_5": 0.5,
+        "result": "unchanged"
+      },
+      {
+        "baseline_complete": false,
+        "baseline_first_required_rank": 3,
+        "baseline_recall_at_5": 0.5,
+        "query_id": "CV2-F-XC-04",
+        "reranked_complete": false,
+        "reranked_first_required_rank": 4,
+        "reranked_recall_at_5": 0.5,
+        "result": "unchanged"
+      }
+    ],
+    "counts": {
+      "fixed": 1,
+      "improved_but_incomplete": 1,
+      "unchanged": 8,
+      "worsened": 1
+    },
+    "eligible_english_ranking_failure_cases": 11
+  },
+  "safety_gates": {
+    "candidate_sets_preserved": true,
+    "citation_validity_is_100_percent": true,
+    "course_purity_is_100_percent": true,
+    "cross_course_complete_evidence_does_not_regress": false,
+    "no_course_loses_more_than_one_complete_case": true,
+    "protected_inputs_unchanged": true,
+    "single_source_complete_regression_no_more_than_one": true,
+    "wrong_course_results_are_zero": true
+  },
+  "schema_version": "coursepilot-english-cross-encoder-reranker-v1"
+}

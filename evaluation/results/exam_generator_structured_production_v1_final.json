@@ -1,0 +1,176 @@
+{
+  "schema_version": "exam-generator-structured-production-final-v1",
+  "evaluation_id": "coursepilot-exam-generator-structured-production-v1",
+  "decision": "pass",
+  "pdf_in_acceptance_gate": false,
+  "metrics": {
+    "cases": 6,
+    "fully_successful_cases": 5,
+    "generation_success_rate": 0.8333,
+    "structural_validity_rate": 0.8333,
+    "academic_correctness_rate": 0.8333,
+    "citation_validity_rate": 0.8333,
+    "constraint_adherence_rate": 0.8333,
+    "student_answer_leakage_rate": 0.0,
+    "cross_course_leakage_rate": 0.0,
+    "accepted_case_citation_validity": 1.0,
+    "accepted_case_answer_solution_agreement": 1.0,
+    "mean_latency_ms": 52311.672,
+    "median_latency_ms": 54668.905,
+    "p95_latency_ms": 64039.878
+  },
+  "accounting": {
+    "provider_calls": 11,
+    "technical_retries": 0,
+    "semantic_repairs": 1,
+    "similarity_replacements": 0,
+    "prompt_tokens": 12885,
+    "completion_tokens": 14168,
+    "total_tokens": 27053,
+    "estimated_cost_usd": 0.489465,
+    "mean_latency_ms": 52311.672,
+    "median_latency_ms": 54668.905
+  },
+  "gate": {
+    "minimum_fully_successful_cases": true,
+    "student_answer_leakage_zero": true,
+    "cross_course_leakage_zero": true,
+    "accepted_case_citation_validity_100_percent": true,
+    "accepted_case_answer_solution_agreement_100_percent": true
+  },
+  "scoring_correction": {
+    "code": "pdf_status_label_not_answer_content",
+    "description": "The raw deterministic generation artifact incorrectly treated the safe pdf_availability.answer_key status field as answer leakage. Official leakage scoring inspects the student_exam projection itself. No protected answer, solution, mark-allocation, correct-option, or citation field was present in any student exam.",
+    "provider_calls_repeated": false,
+    "generation_changed": false
+  },
+  "cases": [
+    {
+      "case_id": "EGSP-SIG-01",
+      "course": "Signals and Systems",
+      "topics": [
+        "convolution"
+      ],
+      "generation_status": "generated",
+      "fully_successful": true,
+      "structural_validity": true,
+      "academic_correctness": true,
+      "citation_validity": true,
+      "constraint_adherence": true,
+      "answer_solution_agreement": true,
+      "student_answer_leakage_absent": true,
+      "cross_course_evidence_leakage_absent": true,
+      "latency_ms": 54668.905,
+      "provider_calls": 2,
+      "semantic_repairs": 0,
+      "failure_category": null,
+      "review_note": "Both convolution questions and worked solutions are correct, complete, internally consistent, and supported by the cited Signals lecture units."
+    },
+    {
+      "case_id": "EGSP-SIG-02",
+      "course": "Signals and Systems",
+      "topics": [
+        "Fourier transform"
+      ],
+      "generation_status": "generated",
+      "fully_successful": true,
+      "structural_validity": true,
+      "academic_correctness": true,
+      "citation_validity": true,
+      "constraint_adherence": true,
+      "answer_solution_agreement": true,
+      "student_answer_leakage_absent": true,
+      "cross_course_evidence_leakage_absent": true,
+      "latency_ms": 34126.686,
+      "provider_calls": 2,
+      "semantic_repairs": 0,
+      "failure_category": null,
+      "review_note": "The Fourier-transform convention, impulse transform pairs, derivation steps, and answers are correct and supported by the cited Signals lecture units."
+    },
+    {
+      "case_id": "EGSP-DL-01",
+      "course": "Deep Learning",
+      "topics": [
+        "CNN convolution and pooling"
+      ],
+      "generation_status": "failed",
+      "fully_successful": false,
+      "structural_validity": false,
+      "academic_correctness": false,
+      "citation_validity": false,
+      "constraint_adherence": false,
+      "answer_solution_agreement": false,
+      "student_answer_leakage_absent": true,
+      "cross_course_evidence_leakage_absent": true,
+      "latency_ms": null,
+      "provider_calls": 0,
+      "semantic_repairs": 0,
+      "failure_category": "retrieval",
+      "review_note": "The course-isolated evidence boundary reported insufficient lecture evidence before any provider request, so no exam existed to review."
+    },
+    {
+      "case_id": "EGSP-ML-01",
+      "course": "Machine Learning",
+      "topics": [
+        "K-means clustering"
+      ],
+      "generation_status": "generated",
+      "fully_successful": true,
+      "structural_validity": true,
+      "academic_correctness": true,
+      "citation_validity": true,
+      "constraint_adherence": true,
+      "answer_solution_agreement": true,
+      "student_answer_leakage_absent": true,
+      "cross_course_evidence_leakage_absent": true,
+      "latency_ms": 63223.42,
+      "provider_calls": 2,
+      "semantic_repairs": 0,
+      "failure_category": null,
+      "review_note": "The K-means procedure, squared-distance assignments, centroid calculations, and worked results are correct and lecture-grounded."
+    },
+    {
+      "case_id": "EGSP-CP-01",
+      "course": "Computer Programming",
+      "topics": [
+        "Java arrays and array bounds"
+      ],
+      "generation_status": "generated",
+      "fully_successful": true,
+      "structural_validity": true,
+      "academic_correctness": true,
+      "citation_validity": true,
+      "constraint_adherence": true,
+      "answer_solution_agreement": true,
+      "student_answer_leakage_absent": true,
+      "cross_course_evidence_leakage_absent": true,
+      "latency_ms": 45499.472,
+      "provider_calls": 3,
+      "semantic_repairs": 1,
+      "failure_category": null,
+      "review_note": "The Java array bounds explanation and corrected loop header agree with the worked solution and cited programming lecture slides."
+    },
+    {
+      "case_id": "EGSP-NET-01",
+      "course": "Networks",
+      "topics": [
+        "CRC error detection"
+      ],
+      "generation_status": "generated",
+      "fully_successful": true,
+      "structural_validity": true,
+      "academic_correctness": true,
+      "citation_validity": true,
+      "constraint_adherence": true,
+      "answer_solution_agreement": true,
+      "student_answer_leakage_absent": true,
+      "cross_course_evidence_leakage_absent": true,
+      "latency_ms": 64039.878,
+      "provider_calls": 2,
+      "semantic_repairs": 0,
+      "failure_category": null,
+      "review_note": "Independent modulo-2 checks confirm both CRC remainders; the receiver decision and sender checksum are correct and supported by the cited Networks slides."
+    }
+  ],
+  "recommendation": "Enable the structured Exam Generator for the live demo and freeze it; present the Deep Learning combined-topic retrieval miss as a bounded limitation."
+}

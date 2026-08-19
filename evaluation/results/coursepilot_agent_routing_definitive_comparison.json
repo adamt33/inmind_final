@@ -1,0 +1,17 @@
+{
+  "comparison_type": "descriptive_unpaired_different_frozen_case_sets",
+  "definitive_held_out": {
+    "conditional_first_route_accuracy": 1.0,
+    "fully_passing_case_rate": 0.8148148148148148
+  },
+  "development_evidence": {
+    "corrected_development_canary": {
+      "case_count": 9,
+      "passing_cases": 8,
+      "rate": 0.8889
+    },
+    "official_v2_conditional_first_route_accuracy": 0.6765
+  },
+  "source_result_sha256": "f7b08fc1b6ce265e5a488e7074b517a905eea6cda1126405787a2829d84b6207",
+  "warning": "Do not interpret deltas as paired improvements."
+}

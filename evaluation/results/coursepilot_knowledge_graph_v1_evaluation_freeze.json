@@ -1,0 +1,38 @@
+{
+  "schema_version": "coursepilot-knowledge-graph-evaluation-freeze-v1",
+  "status": "frozen_before_candidate_execution",
+  "inputs": {
+    "dataset": "fe4682ab445ad09be0b4ec61fe8a7094488b990404d0972b8c1fae3d7baee74b",
+    "baseline": "e34dd1e4434a9897da5bde1e06bc9fa30f5d183d2d4d5916b1b8459557c9d2b0",
+    "scored_baseline": "fbe5e24d341851686226b4eb049ad64341b93471a6a45133f46a00a57a57d6b8",
+    "scoring_policy": "303fcab9bcb2b44de0016913778ff74b6383cad604fa122d3cd786a78e185a0b",
+    "graph": "730a7ab001b4223ee948fa51c9cda244fd45be93d5705e9972d2fd99c681a253",
+    "graph_manifest": "fb0fecdff0ec52d39cd05b4dc90b00e461f4ca7d676ba34a6634e60001acd74a",
+    "promotion_policy": "94e885226fde2717a091ba72a3cbb43e2ff539e58e0f71266a2d68f29bed421e"
+  },
+  "configuration_source_hashes": {
+    "knowledge_graph_module": "311d4de6fe0f710a6dfbb668fd08a6062661a2b46c2c667456c4078283b740d3",
+    "mcp_server": "b19e9a6a86ebc3002882b2aa356805810847fd8732f09311b8c3f61fbfb7dae9",
+    "evaluation_runner": "8b332f98cea1c1faf2069a28f5bc3467c89cc3acaf0fd13edb891b5cd97d3fd7"
+  },
+  "candidate": {
+    "dense_seed_k": 5,
+    "max_graph_hops": 2,
+    "final_k": 5,
+    "scoring_weights": {
+      "query_relevance": 0.45,
+      "seed_relevance": 0.2,
+      "graph_connection_strength": 0.25,
+      "provenance_course_consistency": 0.1
+    },
+    "single_source_condition": "within_course_multi_hop",
+    "within_course_condition": "within_course_multi_hop",
+    "cross_course_condition": "explicit_cross_course_multi_hop",
+    "post_result_tuning": false
+  },
+  "leakage_boundary": {
+    "graph_built_before_label_aware_evaluation": true,
+    "graph_builder_imports_benchmark": false,
+    "graph_contains_raw_evidence": false
+  }
+}

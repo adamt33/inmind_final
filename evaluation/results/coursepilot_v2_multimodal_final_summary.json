@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "candidate": "retrieved-unit text_plus_image generation",
+  "production_promoted": false,
+  "adoption_gate": {
+    "correctness_or_relevance_improved": true,
+    "faithfulness_remains_strong": true,
+    "abstentions_not_materially_worse": true,
+    "citations_remain_valid": true,
+    "nonvisual_processing_avoided": true,
+    "visual_detection_coverage_acceptable": false,
+    "latency_and_cost_acceptable": null
+  },
+  "recommendation": "do_not_promote_yet",
+  "artifacts": {
+    "evaluation/results/coursepilot_agent_pre_multimodal_baseline.json": "b8d79b8717e0f3b790573ccfd2f19abfe218509166340954a6a4befa209c9204",
+    "evaluation/results/coursepilot_v2_multimodal_gemini_canary.json": "29caa46cacedc6522b95c54913118c5e28d0b961ff1bb305e252607af97370c0",
+    "evaluation/results/coursepilot_v2_multimodal_nonvisual_controls.json": "9341383d4a425b4ac6e4ff9c5325b1894333e8d3569f6dc73b4176c6a6a76ff0",
+    "evaluation/results/coursepilot_v2_multimodal_visual_evidence_manifest.json": "87aa38b3239b8ad48149a223725ad9a8186acd6fb8445d71732a448aefe5a128",
+    "evaluation/results/coursepilot_v2_multimodal_outputs_attempt1.jsonl": "08fc16658a137c6ae6285047d87aef00e073694f0a1030dca2644da11b0a9a13",
+    "evaluation/results/coursepilot_v2_multimodal_run_summary_attempt1.json": "fd966db0bfed45a286f274662a39cb5e0e1bfe8ed38d8fbd3293362a66e09578",
+    "evaluation/results/coursepilot_v2_multimodal_outputs.jsonl": "13296c3dca38ecad9f900e0b05e207d78ae36fb8417e58f8233d9e8fe4faf19d",
+    "evaluation/results/coursepilot_v2_multimodal_run_summary.json": "79f65e98969ffd58493bba3757ace091dd0b2f9592ff431bd8131fad76dab5ca",
+    "evaluation/results/coursepilot_v2_multimodal_qwen_canary.json": "12dec9a0979a81bc2ceb5bdddee714ffa9205bcd16f68d040a46d5b77a6ae176",
+    "evaluation/results/coursepilot_v2_multimodal_qwen_judgments.jsonl": "ccdfbdebf6b9159d8ee29a3110b724c757f12867d28858239d1742c09e981b05",
+    "evaluation/results/coursepilot_v2_multimodal_qwen_summary.json": "1dcf415a62e662ce3c3b821a2aea3cc89e8e6e4cc80029054c5166e64eef5b4f",
+    "evaluation/results/coursepilot_v2_text_vs_multimodal_comparison.json": "a053ec9b65e61ad0db8d1f797135edcbebc789fb053a11952763de90e4220dac"
+  }
+}

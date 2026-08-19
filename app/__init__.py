@@ -1,0 +1,1 @@
+"""CoursePilot application package."""

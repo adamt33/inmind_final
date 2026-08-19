@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "evaluation": "exercise_aware_retrieval_v1",
+  "status": "diagnostic_failed",
+  "created_at": "2026-08-16T19:56:05.567646+00:00",
+  "fixed_condition": {
+    "course": "Signals and Systems",
+    "topic": "Laplace Transform",
+    "requested_focus_count": 3,
+    "requested_types": [
+      "calculation",
+      "application"
+    ],
+    "generic_top_k": 5,
+    "facet_count": 3,
+    "top_k_per_facet": 4,
+    "final_evidence_cap": 5,
+    "neighbor_enrichment_enabled": false
+  },
+  "generic": {
+    "result_count": 5,
+    "worked_or_application_signal_count": 2,
+    "evidence": [
+      {
+        "filename": "Lecture14_Laplace Transform 1.pdf",
+        "citation_unit": "page",
+        "unit_number": 13,
+        "score": 0.80528,
+        "assigned_role": null,
+        "detected_roles": [
+          "worked_method"
+        ]
+      },
+      {
+        "filename": "Lecture14_Laplace Transform 1.pdf",
+        "citation_unit": "page",
+        "unit_number": 2,
+        "score": 0.798513,
+        "assigned_role": null,
+        "detected_roles": []
+      },
+      {
+        "filename": "Lecture14_Laplace Transform 1.pdf",
+        "citation_unit": "page",
+        "unit_number": 9,
+        "score": 0.798053,
+        "assigned_role": null,
+        "detected_roles": [
+          "worked_method"
+        ]
+      },
+      {
+        "filename": "Lecture15_Laplace Transform 2.pdf",
+        "citation_unit": "page",
+        "unit_number": 22,
+        "score": 0.791658,
+        "assigned_role": null,
+        "detected_roles": []
+      },
+      {
+        "filename": "Lecture15_Laplace Transform 2.pdf",
+        "citation_unit": "page",
+        "unit_number": 2,
+        "score": 0.789538,
+        "assigned_role": null,
+        "detected_roles": []
+      }
+    ]
+  },
+  "exercise_aware": {
+    "result_count": 4,
+    "worked_or_application_signal_count": 1,
+    "role_counts": {
+      "foundation": 4,
+      "worked_method": 4,
+      "application": 4
+    },
+    "requested_focus_coverage_count": 1,
+    "course_filtering_passed": true,
+    "retrieval_call_count": 3,
+    "candidate_count": 12,
+    "deduplicated_count": 4,
+    "latency_ms": 19358.6,
+    "limitations": [],
+    "evidence": [
+      {
+        "filename": "Lecture15_Laplace Transform 2.pdf",
+        "citation_unit": "page",
+        "unit_number": 22,
+        "score": 0.821201,
+        "assigned_role": "worked_method",
+        "detected_roles": []
+      },
+      {
+        "filename": "Lecture15_Laplace Transform 2.pdf",
+        "citation_unit": "page",
+        "unit_number": 2,
+        "score": 0.801211,
+        "assigned_role": "worked_method",
+        "detected_roles": []
+      },
+      {
+        "filename": "Lecture14_Laplace Transform 1.pdf",
+        "citation_unit": "page",
+        "unit_number": 29,
+        "score": 0.795721,
+        "assigned_role": "worked_method",
+        "detected_roles": [
+          "foundation",
+          "worked_method"
+        ]
+      },
+      {
+        "filename": "Lecture14_Laplace Transform 1.pdf",
+        "citation_unit": "page",
+        "unit_number": 1,
+        "score": 0.793032,
+        "assigned_role": "application",
+        "detected_roles": []
+      }
+    ]
+  },
+  "comparison": {
+    "worked_or_application_signal_delta": -1,
+    "materially_more_worked_or_application_evidence": false
+  },
+  "diagnostic_gate_passed": false,
+  "safety": {
+    "qdrant_read_only": true,
+    "generation_calls": 0,
+    "raw_queries_stored": false,
+    "evidence_text_stored": false,
+    "neighbor_enrichment_count": 0
+  }
+}

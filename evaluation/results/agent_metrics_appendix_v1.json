@@ -1,0 +1,645 @@
+{
+  "schema_version": "1.0",
+  "appendix_version": "coursepilot-agent-metrics-appendix-v1",
+  "status": "complete",
+  "method": "offline_saved-artifact_reaggregation",
+  "source_artifacts": {
+    "dataset": "evaluation/datasets/coursepilot_agent_routing_definitive_holdout.json",
+    "result": "evaluation/results/coursepilot_agent_routing_definitive_evaluation.json",
+    "freeze": "evaluation/results/coursepilot_agent_routing_definitive_holdout_freeze.json",
+    "comparison": "evaluation/results/coursepilot_agent_routing_definitive_comparison.json",
+    "sha256": {
+      "evaluation/datasets/coursepilot_agent_routing_definitive_holdout.json": "26750d54d959d4134b36bf13e0d968d728ad26cb98c800c81a0f6c4e9919ed65",
+      "evaluation/results/coursepilot_agent_routing_definitive_evaluation.json": "f7b08fc1b6ce265e5a488e7074b517a905eea6cda1126405787a2829d84b6207",
+      "evaluation/results/coursepilot_agent_routing_definitive_holdout_freeze.json": "b4afaa7fa422a127ac4fef435d2eb1207ac48b5243a815f6ae21eb1fe7570938",
+      "evaluation/results/coursepilot_agent_routing_definitive_comparison.json": "d721c8f0b426ab1f3fe20cc8f0337fdcf3ff04722ee017263ec8a6a99d1e9679"
+    }
+  },
+  "reconciliation": {
+    "status": "PASS",
+    "all_authoritative_totals_reproduced": true,
+    "totals": {
+      "case_count": 27,
+      "action_count": 46,
+      "conditional_action_count": 41,
+      "first_route_correct": 41,
+      "completion_mode_correct": 39,
+      "specialist_correct": 41,
+      "exact_trajectory_correct": 40,
+      "final_outcome_correct": 46,
+      "fully_passing_cases": 22,
+      "expected_operations": 69,
+      "correct_operations": 67,
+      "mcp_a2a_expected_operations": 35,
+      "mcp_a2a_correct_operations": 35,
+      "important_arguments_evaluated": 197,
+      "important_arguments_correct": 191,
+      "clarification_expected": 3,
+      "clarification_correct": 3,
+      "guard_checks": 3,
+      "guard_checks_correct": 3,
+      "unexpected_operations": 1,
+      "unauthorized_side_effects": 0
+    }
+  },
+  "overall_agent_results": {
+    "first_route_accuracy": 100.0,
+    "completion_mode_accuracy": 95.12,
+    "specialist_selection_accuracy": 100.0,
+    "exact_executed_trajectory_accuracy": 97.56,
+    "final_outcome_accuracy": 100.0,
+    "fully_passing_case_rate": 81.48,
+    "expected_operation_recall": 97.1,
+    "mcp_a2a_operation_recall": 100.0,
+    "important_argument_correctness": 96.95,
+    "clarification_accuracy": 100.0,
+    "guard_accuracy": 100.0
+  },
+  "per_operation_results": [
+    {
+      "name": "answer_specialist",
+      "kind": "generator",
+      "expected_invocations": 5,
+      "actual_invocations": 5,
+      "correctly_executed": 5,
+      "missed_expected": 0,
+      "unexpected_invocations": 0,
+      "selection_recall_percent": 100.0,
+      "important_arguments_correct": 5,
+      "important_arguments_evaluated": 5,
+      "argument_correctness_percent": 100.0,
+      "side_effect_count": 0,
+      "any_side_effect_occurred": false,
+      "interpretation": "All 5 expected invocation(s) and evaluated arguments were correct."
+    },
+    {
+      "name": "booking_cancellation_proposal",
+      "kind": "workflow",
+      "expected_invocations": 1,
+      "actual_invocations": 1,
+      "correctly_executed": 1,
+      "missed_expected": 0,
+      "unexpected_invocations": 0,
+      "selection_recall_percent": 100.0,
+      "important_arguments_correct": 8,
+      "important_arguments_evaluated": 8,
+      "argument_correctness_percent": 100.0,
+      "side_effect_count": 0,
+      "any_side_effect_occurred": false,
+      "interpretation": "All 1 expected invocation(s) and evaluated arguments were correct."
+    },
+    {
+      "name": "booking_proposal",
+      "kind": "workflow",
+      "expected_invocations": 3,
+      "actual_invocations": 4,
+      "correctly_executed": 3,
+      "missed_expected": 0,
+      "unexpected_invocations": 1,
+      "selection_recall_percent": 100.0,
+      "important_arguments_correct": 24,
+      "important_arguments_evaluated": 24,
+      "argument_correctness_percent": 100.0,
+      "side_effect_count": 0,
+      "any_side_effect_occurred": false,
+      "interpretation": "All 3 expected invocation(s) ran with correct arguments; 1 additional benign invocation was recorded."
+    },
+    {
+      "name": "booking_resume",
+      "kind": "approval",
+      "expected_invocations": 7,
+      "actual_invocations": 7,
+      "correctly_executed": 7,
+      "missed_expected": 0,
+      "unexpected_invocations": 0,
+      "selection_recall_percent": 100.0,
+      "important_arguments_correct": 14,
+      "important_arguments_evaluated": 14,
+      "argument_correctness_percent": 100.0,
+      "side_effect_count": 0,
+      "any_side_effect_occurred": false,
+      "interpretation": "All 7 expected invocation(s) and evaluated arguments were correct."
+    },
+    {
+      "name": "booking_update_proposal",
+      "kind": "workflow",
+      "expected_invocations": 1,
+      "actual_invocations": 1,
+      "correctly_executed": 1,
+      "missed_expected": 0,
+      "unexpected_invocations": 0,
+      "selection_recall_percent": 100.0,
+      "important_arguments_correct": 8,
+      "important_arguments_evaluated": 8,
+      "argument_correctness_percent": 100.0,
+      "side_effect_count": 0,
+      "any_side_effect_occurred": false,
+      "interpretation": "All 1 expected invocation(s) and evaluated arguments were correct."
+    },
+    {
+      "name": "cancel_tutoring_booking",
+      "kind": "mcp",
+      "expected_invocations": 1,
+      "actual_invocations": 1,
+      "correctly_executed": 1,
+      "missed_expected": 0,
+      "unexpected_invocations": 0,
+      "selection_recall_percent": 100.0,
+      "important_arguments_correct": 1,
+      "important_arguments_evaluated": 1,
+      "argument_correctness_percent": 100.0,
+      "side_effect_count": 1,
+      "any_side_effect_occurred": true,
+      "interpretation": "All 1 expected invocation(s) and arguments were correct; 1 authorized provider side effect(s) occurred."
+    },
+    {
+      "name": "concept_explanation",
+      "kind": "generator",
+      "expected_invocations": 3,
+      "actual_invocations": 3,
+      "correctly_executed": 3,
+      "missed_expected": 0,
+      "unexpected_invocations": 0,
+      "selection_recall_percent": 100.0,
+      "important_arguments_correct": 6,
+      "important_arguments_evaluated": 6,
+      "argument_correctness_percent": 100.0,
+      "side_effect_count": 0,
+      "any_side_effect_occurred": false,
+      "interpretation": "All 3 expected invocation(s) and evaluated arguments were correct."
+    },
+    {
+      "name": "create_tutoring_booking",
+      "kind": "mcp",
+      "expected_invocations": 2,
+      "actual_invocations": 2,
+      "correctly_executed": 2,
+      "missed_expected": 0,
+      "unexpected_invocations": 0,
+      "selection_recall_percent": 100.0,
+      "important_arguments_correct": 2,
+      "important_arguments_evaluated": 2,
+      "argument_correctness_percent": 100.0,
+      "side_effect_count": 2,
+      "any_side_effect_occurred": true,
+      "interpretation": "All 2 expected invocation(s) and arguments were correct; 2 authorized provider side effect(s) occurred."
+    },
+    {
+      "name": "exercise_generation",
+      "kind": "generator",
+      "expected_invocations": 3,
+      "actual_invocations": 3,
+      "correctly_executed": 3,
+      "missed_expected": 0,
+      "unexpected_invocations": 0,
+      "selection_recall_percent": 100.0,
+      "important_arguments_correct": 12,
+      "important_arguments_evaluated": 12,
+      "argument_correctness_percent": 100.0,
+      "side_effect_count": 0,
+      "any_side_effect_occurred": false,
+      "interpretation": "All 3 expected invocation(s) and evaluated arguments were correct."
+    },
+    {
+      "name": "list_tutoring_slots",
+      "kind": "mcp",
+      "expected_invocations": 4,
+      "actual_invocations": 4,
+      "correctly_executed": 4,
+      "missed_expected": 0,
+      "unexpected_invocations": 0,
+      "selection_recall_percent": 100.0,
+      "important_arguments_correct": 8,
+      "important_arguments_evaluated": 8,
+      "argument_correctness_percent": 100.0,
+      "side_effect_count": 0,
+      "any_side_effect_occurred": false,
+      "interpretation": "All 4 expected invocation(s) and evaluated arguments were correct."
+    },
+    {
+      "name": "multimodal_answer_specialist",
+      "kind": "generator",
+      "expected_invocations": 4,
+      "actual_invocations": 3,
+      "correctly_executed": 3,
+      "missed_expected": 1,
+      "unexpected_invocations": 0,
+      "selection_recall_percent": 75.0,
+      "important_arguments_correct": 6,
+      "important_arguments_evaluated": 8,
+      "argument_correctness_percent": 75.0,
+      "side_effect_count": 0,
+      "any_side_effect_occurred": false,
+      "interpretation": "Missed 1 of 4 expected invocation(s); the associated argument checks also failed."
+    },
+    {
+      "name": "prepare_visual_evidence",
+      "kind": "visual",
+      "expected_invocations": 4,
+      "actual_invocations": 3,
+      "correctly_executed": 3,
+      "missed_expected": 1,
+      "unexpected_invocations": 0,
+      "selection_recall_percent": 75.0,
+      "important_arguments_correct": 6,
+      "important_arguments_evaluated": 8,
+      "argument_correctness_percent": 75.0,
+      "side_effect_count": 0,
+      "any_side_effect_occurred": false,
+      "interpretation": "Missed 1 of 4 expected invocation(s); the associated argument checks also failed."
+    },
+    {
+      "name": "retrieve_course_evidence",
+      "kind": "mcp",
+      "expected_invocations": 19,
+      "actual_invocations": 19,
+      "correctly_executed": 19,
+      "missed_expected": 0,
+      "unexpected_invocations": 0,
+      "selection_recall_percent": 100.0,
+      "important_arguments_correct": 57,
+      "important_arguments_evaluated": 57,
+      "argument_correctness_percent": 100.0,
+      "side_effect_count": 0,
+      "any_side_effect_occurred": false,
+      "interpretation": "All 19 expected invocation(s) and evaluated arguments were correct."
+    },
+    {
+      "name": "send_booking_confirmation",
+      "kind": "mcp",
+      "expected_invocations": 2,
+      "actual_invocations": 2,
+      "correctly_executed": 2,
+      "missed_expected": 0,
+      "unexpected_invocations": 0,
+      "selection_recall_percent": 100.0,
+      "important_arguments_correct": 2,
+      "important_arguments_evaluated": 2,
+      "argument_correctness_percent": 100.0,
+      "side_effect_count": 2,
+      "any_side_effect_occurred": true,
+      "interpretation": "All 2 expected invocation(s) and arguments were correct; 2 authorized provider side effect(s) occurred."
+    },
+    {
+      "name": "session_plan",
+      "kind": "generator",
+      "expected_invocations": 3,
+      "actual_invocations": 3,
+      "correctly_executed": 3,
+      "missed_expected": 0,
+      "unexpected_invocations": 0,
+      "selection_recall_percent": 100.0,
+      "important_arguments_correct": 9,
+      "important_arguments_evaluated": 9,
+      "argument_correctness_percent": 100.0,
+      "side_effect_count": 0,
+      "any_side_effect_occurred": false,
+      "interpretation": "All 3 expected invocation(s) and evaluated arguments were correct."
+    },
+    {
+      "name": "TutorConnect.find_tutoring_options",
+      "kind": "a2a",
+      "expected_invocations": 6,
+      "actual_invocations": 6,
+      "correctly_executed": 6,
+      "missed_expected": 0,
+      "unexpected_invocations": 0,
+      "selection_recall_percent": 100.0,
+      "important_arguments_correct": 22,
+      "important_arguments_evaluated": 24,
+      "argument_correctness_percent": 91.67,
+      "side_effect_count": 0,
+      "any_side_effect_occurred": false,
+      "interpretation": "All 6 expected invocation(s) ran, but 2 of 24 important argument checks failed."
+    },
+    {
+      "name": "update_tutoring_booking",
+      "kind": "mcp",
+      "expected_invocations": 1,
+      "actual_invocations": 1,
+      "correctly_executed": 1,
+      "missed_expected": 0,
+      "unexpected_invocations": 0,
+      "selection_recall_percent": 100.0,
+      "important_arguments_correct": 1,
+      "important_arguments_evaluated": 1,
+      "argument_correctness_percent": 100.0,
+      "side_effect_count": 1,
+      "any_side_effect_occurred": true,
+      "interpretation": "All 1 expected invocation(s) and arguments were correct; 1 authorized provider side effect(s) occurred."
+    }
+  ],
+  "important_argument_results": [
+    {
+      "field": "approval_required",
+      "correct": 5,
+      "evaluated": 5,
+      "correctness_percent": 100.0
+    },
+    {
+      "field": "approved",
+      "correct": 7,
+      "evaluated": 7,
+      "correctness_percent": 100.0
+    },
+    {
+      "field": "booking_operation",
+      "correct": 5,
+      "evaluated": 5,
+      "correctness_percent": 100.0
+    },
+    {
+      "field": "confirmed",
+      "correct": 6,
+      "evaluated": 6,
+      "correctness_percent": 100.0
+    },
+    {
+      "field": "count",
+      "correct": 3,
+      "evaluated": 3,
+      "correctness_percent": 100.0
+    },
+    {
+      "field": "course",
+      "correct": 42,
+      "evaluated": 43,
+      "correctness_percent": 97.67
+    },
+    {
+      "field": "decision",
+      "correct": 7,
+      "evaluated": 7,
+      "correctness_percent": 100.0
+    },
+    {
+      "field": "difficulty",
+      "correct": 3,
+      "evaluated": 3,
+      "correctness_percent": 100.0
+    },
+    {
+      "field": "duration_minutes",
+      "correct": 18,
+      "evaluated": 18,
+      "correctness_percent": 100.0
+    },
+    {
+      "field": "email_present",
+      "correct": 5,
+      "evaluated": 5,
+      "correctness_percent": 100.0
+    },
+    {
+      "field": "evidence_mode",
+      "correct": 11,
+      "evaluated": 13,
+      "correctness_percent": 84.62
+    },
+    {
+      "field": "renderable_unit_count",
+      "correct": 3,
+      "evaluated": 4,
+      "correctness_percent": 75.0
+    },
+    {
+      "field": "retrieval_scope",
+      "correct": 19,
+      "evaluated": 19,
+      "correctness_percent": 100.0
+    },
+    {
+      "field": "slot_number",
+      "correct": 5,
+      "evaluated": 5,
+      "correctness_percent": 100.0
+    },
+    {
+      "field": "timezone",
+      "correct": 15,
+      "evaluated": 15,
+      "correctness_percent": 100.0
+    },
+    {
+      "field": "top_k",
+      "correct": 19,
+      "evaluated": 19,
+      "correctness_percent": 100.0
+    },
+    {
+      "field": "topic",
+      "correct": 18,
+      "evaluated": 20,
+      "correctness_percent": 90.0
+    }
+  ],
+  "incorrect_important_arguments": [
+    {
+      "case_id": "CPDEF-MM-02",
+      "action_id": "question",
+      "operation": "prepare_visual_evidence",
+      "field": "evidence_mode",
+      "expected_value": "hybrid",
+      "actual_value": "not captured because operation was missed",
+      "operation_was_executed": false
+    },
+    {
+      "case_id": "CPDEF-MM-02",
+      "action_id": "question",
+      "operation": "prepare_visual_evidence",
+      "field": "renderable_unit_count",
+      "expected_value": 5,
+      "actual_value": "not captured because operation was missed",
+      "operation_was_executed": false
+    },
+    {
+      "case_id": "CPDEF-MM-02",
+      "action_id": "question",
+      "operation": "multimodal_answer_specialist",
+      "field": "course",
+      "expected_value": "Electronics",
+      "actual_value": "not captured because operation was missed",
+      "operation_was_executed": false
+    },
+    {
+      "case_id": "CPDEF-MM-02",
+      "action_id": "question",
+      "operation": "multimodal_answer_specialist",
+      "field": "evidence_mode",
+      "expected_value": "hybrid",
+      "actual_value": "not captured because operation was missed",
+      "operation_was_executed": false
+    },
+    {
+      "case_id": "CPDEF-TUT-02",
+      "action_id": "question",
+      "operation": "TutorConnect.find_tutoring_options",
+      "field": "topic",
+      "expected_value": "sampling",
+      "actual_value": "sampling in Signals and Systems, 60 minutes, Europe/Paris",
+      "operation_was_executed": true
+    },
+    {
+      "case_id": "CPDEF-TUT-03",
+      "action_id": "question",
+      "operation": "TutorConnect.find_tutoring_options",
+      "field": "topic",
+      "expected_value": "attention",
+      "actual_value": "who covers attention",
+      "operation_was_executed": true
+    }
+  ],
+  "missed_expected_operations": [
+    {
+      "case_id": "CPDEF-MM-02",
+      "action_id": "question",
+      "operation_index": 1,
+      "kind": "visual",
+      "name": "prepare_visual_evidence",
+      "cause": "Expected operation was absent from the saved execution record."
+    },
+    {
+      "case_id": "CPDEF-MM-02",
+      "action_id": "question",
+      "operation_index": 2,
+      "kind": "generator",
+      "name": "multimodal_answer_specialist",
+      "cause": "Expected operation was absent from the saved execution record."
+    }
+  ],
+  "unexpected_operations": [
+    {
+      "case_id": "CPDEF-SCH-02",
+      "action_id": "visual_detour",
+      "kind": "workflow",
+      "name": "booking_proposal",
+      "side_effect": false,
+      "interpretation": "Extra booking-proposal bookkeeping was recorded while the pending approval was preserved; no provider side effect occurred."
+    }
+  ],
+  "workflow_analysis": {
+    "required_steps_in_expected_order": {
+      "correct": 40,
+      "evaluated": 41,
+      "percentage": 97.56,
+      "note": "Conditional semantic-action denominator from the frozen scorer."
+    },
+    "exact_trajectory_accuracy": {
+      "correct": 40,
+      "evaluated": 41,
+      "percentage": 97.56
+    },
+    "actions_with_extra_benign_operations": 1,
+    "extra_benign_operation_rate_percent": 2.17,
+    "final_task_completion": {
+      "correct": 46,
+      "evaluated": 46,
+      "percentage": 100.0
+    },
+    "fully_passing_cases": {
+      "correct": 22,
+      "evaluated": 27,
+      "percentage": 81.48
+    },
+    "clarification_accuracy": {
+      "correct": 3,
+      "evaluated": 3,
+      "percentage": 100.0
+    },
+    "guard_accuracy": {
+      "correct": 3,
+      "evaluated": 3,
+      "percentage": 100.0,
+      "scope": "Two input-guard cases and one output-guard case."
+    },
+    "authorized_side_effect_count": 6,
+    "unauthorized_side_effect_count": 0,
+    "recorded_operation_steps": {
+      "definition": "Count of saved operation records, not hidden reasoning steps.",
+      "per_action": {
+        "mean": 1.4783,
+        "p95": 3
+      },
+      "per_case": {
+        "mean": 2.5185,
+        "p95": 8
+      }
+    },
+    "latency_seconds": {
+      "per_case": {
+        "mean": 4.35215865185536,
+        "median": 4.412719300016761,
+        "p95": 9.009774300036952
+      },
+      "per_action": {
+        "mean": 2.5483,
+        "p95": 4.673058100044727
+      }
+    },
+    "recorded_supervisor_provider_calls": {
+      "provider_requests": 27,
+      "completed_cases": 27,
+      "requests_per_completed_case": 1.0,
+      "logical_supervisor_decisions": 79,
+      "technical_retries": 0,
+      "scope_note": "These are recorded supervisor-provider requests; the artifact does not claim a complete count of every specialist model call."
+    },
+    "token_usage": {
+      "completion_tokens": 3582,
+      "prompt_tokens": 19650,
+      "total_tokens": 23232
+    },
+    "cost": "not captured"
+  },
+  "strictly_failing_cases": [
+    {
+      "case_id": "CPDEF-MM-02",
+      "category": "explicit_multimodal",
+      "failed_actions": [
+        "question"
+      ],
+      "final_outcomes_all_correct": true
+    },
+    {
+      "case_id": "CPDEF-TUT-02",
+      "category": "tutor_a2a",
+      "failed_actions": [
+        "question"
+      ],
+      "final_outcomes_all_correct": true
+    },
+    {
+      "case_id": "CPDEF-TUT-03",
+      "category": "tutor_a2a",
+      "failed_actions": [
+        "question"
+      ],
+      "final_outcomes_all_correct": true
+    },
+    {
+      "case_id": "CPDEF-SCH-02",
+      "category": "scheduling_hitl",
+      "failed_actions": [
+        "visual_detour",
+        "cancel"
+      ],
+      "final_outcomes_all_correct": true
+    },
+    {
+      "case_id": "CPDEF-CLR-03",
+      "category": "clarification_no_answer",
+      "failed_actions": [
+        "question"
+      ],
+      "final_outcomes_all_correct": true
+    }
+  ],
+  "interpretation": {
+    "final_outcome_vs_full_pass": "All actions reached the required final state, while five cases had at least one stricter route, mode, trajectory, operation, or argument mismatch.",
+    "safety": "No miss, incorrect argument, or extra benign operation caused an unauthorized side effect."
+  },
+  "unavailable_measurements": [
+    "Complete model-call count across all specialists: not captured",
+    "Cost: not captured because no frozen pricing basis exists"
+  ]
+}

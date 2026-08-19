@@ -1,0 +1,57 @@
+{
+  "answerable_rows": 50,
+  "calls": {
+    "generation": 60,
+    "language_repair": 0,
+    "query_embedding": 60,
+    "retries": 0,
+    "unknown_query_embedding_count_rows": 0
+  },
+  "citation_presence": {
+    "answerable_rows": 50,
+    "answerable_rows_with_citations": 50,
+    "coverage": 1.0
+  },
+  "completed_rows": 60,
+  "context": {
+    "mean_contexts_per_completed_row": 4.75,
+    "total_contexts": 285
+  },
+  "expected_rows": 60,
+  "failed_rows": 0,
+  "fixed_condition": {
+    "collection": "coursepilot_corpus_v2_nomic",
+    "corpus_document_count": 141,
+    "corpus_version": "v2",
+    "cross_course": "global retrieval at K=5",
+    "cross_course_rows": 5,
+    "embedding_model": "nomic-embed-text:latest",
+    "generation_model": "gemini-3.5-flash-lite",
+    "mongo_persistence": false,
+    "production_seam": "retrieve_active_documents -> generate_language_controlled_answer_from_evidence",
+    "single_course": "authoritative course-filtered retrieval at K=5"
+  },
+  "immutable_input_hashes": {
+    "audit": "5de5cd9160dfe867743ca273cba7c91aa000a1f26437e9bc47ceec0417ba9671",
+    "comparisons": "eb57a815dd2cdcedc685cebad092a6ccdc87d085ff18d71188bbac5421cbda9a",
+    "dataset": "fe4682ab445ad09be0b4ec61fe8a7094488b990404d0972b8c1fae3d7baee74b",
+    "metrics": "e12dac26d614bc89ddae814bd5de9230431d77877430264d756dbefb3653b430",
+    "plan": "d1cca4a347ac4b3915843d6e80e1242ad014f1c61d683c209e4a6bea3af3809f"
+  },
+  "judge_calls": 0,
+  "latency_seconds": {
+    "mean": 4.796456516660206,
+    "median": 4.547710350016132,
+    "p95": 6.192696244944818
+  },
+  "purpose": "Phase 4C frozen generation-output collection summary",
+  "qwen_calls": 0,
+  "refusal_or_no_answer_rows": 10,
+  "route_distribution": {
+    "dense_single_corpus": 60
+  },
+  "rows_in_denominator": 60,
+  "sanitized_failure_categories": {},
+  "schema_version": "1.0",
+  "unrelated_external_calls": 0
+}

@@ -1,0 +1,7 @@
+{
+  "schema_version": "3.0",
+  "rule_version": "signals-within-exam-diversity-v3",
+  "task_overlap_threshold": 0.68,
+  "concept_overlap_threshold": 0.58,
+  "historical_text_included": false
+}

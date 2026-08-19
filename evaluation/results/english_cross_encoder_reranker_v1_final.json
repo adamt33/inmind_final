@@ -1,0 +1,281 @@
+{
+  "artifact_sha256": {
+    "cases": "f59da42ac834004e45a2f2d152cd5bd97a88d531e67c90d8eb3a3cbbd892fe7c",
+    "checkpoint": "844bc9fb94d5cd80b8c19b0259022bcc577cfda67117106c009c20033ea638fe",
+    "configuration": "45e1cab79d8f4eb86fd2ae2e43fef4775b11338a3ac1ff17bcd0a04c5b360ae2",
+    "gate": "45ba938c5c85b718544f81d0cf66ce085e0efb227ea30747c453ae5fd57afc9a",
+    "latency": "2ac13c1184f84043032cf9343e8c4ffc632790e7133ae7e0b66fe6daaacf6526",
+    "metrics": "28ca4367374c0cf6f05ec8553ddaa9dca0a1a75144d88f43ec3fc841d1784dfd",
+    "splits": "9351fd8c4256085809f835446178d8bc3fda35c3694005821d22d53d800cb973"
+  },
+  "calls": {
+    "external_provider": 0,
+    "local_batch_forward": 109,
+    "logical_local_reranker": 54,
+    "query_embedding": 0,
+    "retrieval": 0
+  },
+  "completed_at_utc": "2026-08-19T14:55:55.580014+00:00",
+  "decision": "REJECT",
+  "latency": {
+    "batch_forward_calls": 109,
+    "cached_model_bytes": 91815798,
+    "candidate_pipeline": {
+      "mean_seconds": 4.469367346295998,
+      "median_seconds": 4.3729049500114785,
+      "p95_seconds": 5.191807400006918
+    },
+    "candidates_scored_per_query": 20,
+    "dense_saved_measurement": {
+      "mean_seconds": 3.641653055555555,
+      "median_seconds": 3.633922,
+      "p95_seconds": 3.820877
+    },
+    "external_api_cost_usd": 0.0,
+    "logical_query_scoring_calls": 54,
+    "mean_reranker_increase_percent_of_dense": 22.729081494397608,
+    "model_load_seconds": 14.811570999998366,
+    "model_parameters": 22713601,
+    "reranker_only": {
+      "mean_seconds": 0.8277142907404427,
+      "median_seconds": 0.7261520000029122,
+      "p95_seconds": 1.6575084000069182
+    },
+    "runtime": {
+      "device": "cpu",
+      "logical_cpu_count": 20,
+      "platform": "Windows-11-10.0.26200-SP0",
+      "python": "3.12.10"
+    },
+    "warmup_calls": 1
+  },
+  "metrics": {
+    "baseline": {
+      "citation_validity_at_5": 1.0,
+      "complete_evidence_count": 41,
+      "complete_evidence_rate": 0.7592592592592593,
+      "course_purity_at_5": 1.0,
+      "mrr_at_10": 0.7325617283950616,
+      "ndcg_at_5": 0.723740897433308,
+      "questions": 54,
+      "required_fact_coverage_at_5": 0.8518518518518519,
+      "strict_precision_at_5": 0.2037037037037037,
+      "strict_recall_at_5": 0.8518518518518519,
+      "wrong_course_results_at_5": 0
+    },
+    "delta": {
+      "citation_validity_at_5": 0.0,
+      "complete_evidence_count": -3,
+      "complete_evidence_rate": -0.05555555555555558,
+      "course_purity_at_5": 0.0,
+      "mrr_at_10": 0.04753086419753094,
+      "ndcg_at_5": 0.019177954842465983,
+      "required_fact_coverage_at_5": -0.01851851851851849,
+      "strict_precision_at_5": -0.0111111111111111,
+      "strict_recall_at_5": -0.01851851851851849,
+      "wrong_course_results_at_5": 0
+    },
+    "reranked": {
+      "citation_validity_at_5": 1.0,
+      "complete_evidence_count": 38,
+      "complete_evidence_rate": 0.7037037037037037,
+      "course_purity_at_5": 1.0,
+      "mrr_at_10": 0.7800925925925926,
+      "ndcg_at_5": 0.742918852275774,
+      "questions": 54,
+      "required_fact_coverage_at_5": 0.8333333333333334,
+      "strict_precision_at_5": 0.1925925925925926,
+      "strict_recall_at_5": 0.8333333333333334,
+      "wrong_course_results_at_5": 0
+    }
+  },
+  "model": {
+    "batch_size": 16,
+    "identifier": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "max_length": 512,
+    "offline_only": true,
+    "revision": "c5ee24cb16019beea0893ab7796b1df96625c6b8",
+    "runtime": "local CPU only"
+  },
+  "new_final_holdout_used": false,
+  "population": {
+    "courses": {
+      "Computer Programming": 5,
+      "Data Structures": 5,
+      "Database Systems": 6,
+      "Deep Learning": 8,
+      "Electronics": 5,
+      "Large Language Models": 6,
+      "Machine Learning": 6,
+      "Networks": 5,
+      "Signals and Systems": 7,
+      "Software Engineering": 6
+    },
+    "difficulty": {
+      "easy": 9,
+      "hard": 25,
+      "medium": 20
+    },
+    "excluded": {
+      "Arabic Narrative Elements": 5,
+      "CV2-F-EL-01_visual_text_ineligible": 1
+    },
+    "language": {
+      "english": 54
+    },
+    "questions": 54,
+    "source_scope": {
+      "cross_course": 5,
+      "single_source": 39,
+      "within_course_multi_document": 10
+    },
+    "visual_dependency": {
+      "false": 29,
+      "true": 25
+    }
+  },
+  "production_changed": false,
+  "protected_input_sha256_after": {
+    "benchmark": "006085cb718bd4a935170a7bce5506a7c729f0b4ef855db42d97eb21602d5d77",
+    "corpus_manifest": "51b5fc84da9fbcadbf4d31d022801c771ae9bee8c4ee59498e16eb27ffbaa598",
+    "dense_checkpoint": "505b6e8e07df2156b9f5cc52fd829f6ff2ed4a7f304af87764c093850d59c97e",
+    "final_holdout": "d937382f3dea73f3750a393189e9b4d3b000f9fb01e5b9a22d4c729534ad671e",
+    "final_holdout_freeze": "4d2387df26b739c826d3a389d61d07c9be7fe51b846e3ec2e5db00f645b5c500",
+    "normalization_manifest": "cc666508bba168d539da7baba808261867a090152b9fd38c48278f9794bad041"
+  },
+  "protected_input_sha256_before": {
+    "benchmark": "006085cb718bd4a935170a7bce5506a7c729f0b4ef855db42d97eb21602d5d77",
+    "corpus_manifest": "51b5fc84da9fbcadbf4d31d022801c771ae9bee8c4ee59498e16eb27ffbaa598",
+    "dense_checkpoint": "505b6e8e07df2156b9f5cc52fd829f6ff2ed4a7f304af87764c093850d59c97e",
+    "final_holdout": "d937382f3dea73f3750a393189e9b4d3b000f9fb01e5b9a22d4c729534ad671e",
+    "final_holdout_freeze": "4d2387df26b739c826d3a389d61d07c9be7fe51b846e3ec2e5db00f645b5c500",
+    "normalization_manifest": "cc666508bba168d539da7baba808261867a090152b9fd38c48278f9794bad041"
+  },
+  "ranking_failure_recovery": {
+    "cases": [
+      {
+        "baseline_complete": false,
+        "baseline_first_required_rank": 1,
+        "baseline_recall_at_5": 0.5,
+        "query_id": "CV2-F-DS-M01",
+        "reranked_complete": false,
+        "reranked_first_required_rank": 1,
+        "reranked_recall_at_5": 0.5,
+        "result": "unchanged"
+      },
+      {
+        "baseline_complete": false,
+        "baseline_first_required_rank": 6,
+        "baseline_recall_at_5": 0.0,
+        "query_id": "CV2-F-DB-03",
+        "reranked_complete": true,
+        "reranked_first_required_rank": 2,
+        "reranked_recall_at_5": 1.0,
+        "result": "fixed"
+      },
+      {
+        "baseline_complete": false,
+        "baseline_first_required_rank": 1,
+        "baseline_recall_at_5": 0.5,
+        "query_id": "CV2-F-DB-M01",
+        "reranked_complete": false,
+        "reranked_first_required_rank": 1,
+        "reranked_recall_at_5": 0.5,
+        "result": "unchanged"
+      },
+      {
+        "baseline_complete": false,
+        "baseline_first_required_rank": 5,
+        "baseline_recall_at_5": 0.5,
+        "query_id": "CV2-F-DL-M01",
+        "reranked_complete": false,
+        "reranked_first_required_rank": 4,
+        "reranked_recall_at_5": 0.5,
+        "result": "unchanged"
+      },
+      {
+        "baseline_complete": false,
+        "baseline_first_required_rank": 1,
+        "baseline_recall_at_5": 0.5,
+        "query_id": "CV2-F-EL-M01",
+        "reranked_complete": false,
+        "reranked_first_required_rank": 8,
+        "reranked_recall_at_5": 0.0,
+        "result": "worsened"
+      },
+      {
+        "baseline_complete": false,
+        "baseline_first_required_rank": null,
+        "baseline_recall_at_5": 0.0,
+        "query_id": "CV2-F-SS-04",
+        "reranked_complete": false,
+        "reranked_first_required_rank": null,
+        "reranked_recall_at_5": 0.0,
+        "result": "unchanged"
+      },
+      {
+        "baseline_complete": false,
+        "baseline_first_required_rank": 8,
+        "baseline_recall_at_5": 0.0,
+        "query_id": "CV2-F-SE-M01",
+        "reranked_complete": false,
+        "reranked_first_required_rank": 1,
+        "reranked_recall_at_5": 0.5,
+        "result": "improved_but_incomplete"
+      },
+      {
+        "baseline_complete": false,
+        "baseline_first_required_rank": 1,
+        "baseline_recall_at_5": 0.5,
+        "query_id": "CV2-F-XC-01",
+        "reranked_complete": false,
+        "reranked_first_required_rank": 1,
+        "reranked_recall_at_5": 0.5,
+        "result": "unchanged"
+      },
+      {
+        "baseline_complete": false,
+        "baseline_first_required_rank": 2,
+        "baseline_recall_at_5": 0.5,
+        "query_id": "CV2-F-XC-02",
+        "reranked_complete": false,
+        "reranked_first_required_rank": 3,
+        "reranked_recall_at_5": 0.5,
+        "result": "unchanged"
+      },
+      {
+        "baseline_complete": false,
+        "baseline_first_required_rank": 1,
+        "baseline_recall_at_5": 0.5,
+        "query_id": "CV2-F-XC-03",
+        "reranked_complete": false,
+        "reranked_first_required_rank": 1,
+        "reranked_recall_at_5": 0.5,
+        "result": "unchanged"
+      },
+      {
+        "baseline_complete": false,
+        "baseline_first_required_rank": 3,
+        "baseline_recall_at_5": 0.5,
+        "query_id": "CV2-F-XC-04",
+        "reranked_complete": false,
+        "reranked_first_required_rank": 4,
+        "reranked_recall_at_5": 0.5,
+        "result": "unchanged"
+      }
+    ],
+    "counts": {
+      "fixed": 1,
+      "improved_but_incomplete": 1,
+      "unchanged": 8,
+      "worsened": 1
+    },
+    "eligible_english_ranking_failure_cases": 11
+  },
+  "schema_version": "coursepilot-english-cross-encoder-reranker-v1",
+  "scoring_correction": {
+    "model_inference_repeated": false,
+    "reason": "Applied the already-frozen verified legacy-PPT page/slide equivalence and canonical course-label comparison."
+  },
+  "status": "completed"
+}

@@ -1,0 +1,130 @@
+{
+  "audit_completion": {
+    "already_source_audited_units": 282,
+    "manually_completed_irrelevant": 1,
+    "manually_completed_relevant": 2,
+    "manually_completed_units": 3,
+    "returned_top_five_units": 285
+  },
+  "companion_coverage_metrics_from_unchanged_saved_rankings": {
+    "complete_evidence_rate": 0.7796610169491526,
+    "mrr_at_10": 0.7552259887005649,
+    "required_fact_recall_at_5": 0.864406779661017
+  },
+  "external_calls": 0,
+  "frozen_inputs_modified": false,
+  "metric_name": "Precision@5",
+  "overall": {
+    "evaluated_positions": 295,
+    "precision_at_5": 0.5152542372881356,
+    "questions": 59,
+    "result_fill_rate_at_5": 0.9661016949152542,
+    "returned_result_count": 285,
+    "useful_result_count": 152
+  },
+  "plain_language_definition": "Of the five retrieval positions, how many contain evidence that genuinely helps answer the question?",
+  "population": {
+    "excluded_case": "CV2-F-EL-01",
+    "excluded_reason": "required visual relationships are absent from indexed text",
+    "integrity_cases": 60,
+    "text_retrieval_eligible_cases": 59
+  },
+  "retrieval_rerun": false,
+  "schema_version": "coursepilot-development-precision-v2",
+  "source_hashes": {
+    "evaluation/datasets/coursepilot_corpus_v2_corrected_development_v1.json": "006085cb718bd4a935170a7bce5506a7c729f0b4ef855db42d97eb21602d5d77",
+    "evaluation/results/benchmark_quality_audit_v1.json": "21a05381993c4b9c87e0c828c8f484fb5d80110498e25be4271c76c89d41e7ce",
+    "evaluation/results/hybrid_bm25_v1_cases.json": "a8ef2f301945923f5eca2b9c280b1284dfcaf5d6cf4530c6b2fc1ce1cf8cff10",
+    "evaluation/results/retrieval_failure_localization_v1_hybrid_comparison.json": "f0da4aa14df6c1effc5e646c2405a4bb4d9b204b5d1278bebbf1b12c3f620a60"
+  },
+  "splits": {
+    "difficulty:easy": {
+      "evaluated_positions": 50,
+      "precision_at_5": 0.54,
+      "questions": 10,
+      "result_fill_rate_at_5": 0.96,
+      "returned_result_count": 48,
+      "useful_result_count": 27
+    },
+    "difficulty:hard": {
+      "evaluated_positions": 135,
+      "precision_at_5": 0.4666666666666667,
+      "questions": 27,
+      "result_fill_rate_at_5": 0.9703703703703703,
+      "returned_result_count": 131,
+      "useful_result_count": 63
+    },
+    "difficulty:medium": {
+      "evaluated_positions": 110,
+      "precision_at_5": 0.5636363636363636,
+      "questions": 22,
+      "result_fill_rate_at_5": 0.9636363636363636,
+      "returned_result_count": 106,
+      "useful_result_count": 62
+    },
+    "language:arabic": {
+      "evaluated_positions": 25,
+      "precision_at_5": 0.28,
+      "questions": 5,
+      "result_fill_rate_at_5": 0.6,
+      "returned_result_count": 15,
+      "useful_result_count": 7
+    },
+    "language:english": {
+      "evaluated_positions": 270,
+      "precision_at_5": 0.5370370370370371,
+      "questions": 54,
+      "result_fill_rate_at_5": 1.0,
+      "returned_result_count": 270,
+      "useful_result_count": 145
+    },
+    "non_visual": {
+      "evaluated_positions": 170,
+      "precision_at_5": 0.45294117647058824,
+      "questions": 34,
+      "result_fill_rate_at_5": 0.9411764705882353,
+      "returned_result_count": 160,
+      "useful_result_count": 77
+    },
+    "overall": {
+      "evaluated_positions": 295,
+      "precision_at_5": 0.5152542372881356,
+      "questions": 59,
+      "result_fill_rate_at_5": 0.9661016949152542,
+      "returned_result_count": 285,
+      "useful_result_count": 152
+    },
+    "scope:cross_course": {
+      "evaluated_positions": 25,
+      "precision_at_5": 0.48,
+      "questions": 5,
+      "result_fill_rate_at_5": 1.0,
+      "returned_result_count": 25,
+      "useful_result_count": 12
+    },
+    "scope:single_source": {
+      "evaluated_positions": 215,
+      "precision_at_5": 0.5348837209302325,
+      "questions": 43,
+      "result_fill_rate_at_5": 0.9627906976744186,
+      "returned_result_count": 207,
+      "useful_result_count": 115
+    },
+    "scope:within_course_multi_document": {
+      "evaluated_positions": 55,
+      "precision_at_5": 0.45454545454545453,
+      "questions": 11,
+      "result_fill_rate_at_5": 0.9636363636363636,
+      "returned_result_count": 53,
+      "useful_result_count": 25
+    },
+    "visual": {
+      "evaluated_positions": 125,
+      "precision_at_5": 0.6,
+      "questions": 25,
+      "result_fill_rate_at_5": 1.0,
+      "returned_result_count": 125,
+      "useful_result_count": 75
+    }
+  }
+}

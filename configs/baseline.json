@@ -1,0 +1,16 @@
+{
+  "corpus": "Deep Learning",
+  "extraction": "native PDF",
+  "chunk_size": 200,
+  "overlap": 40,
+  "preserve_page_boundaries": true,
+  "embedding_model": "nomic-embed-text:latest",
+  "document_prefix": "search_document:",
+  "query_prefix": "search_query:",
+  "vector_database": "Qdrant",
+  "similarity": "cosine",
+  "top_k": 5,
+  "generator": "gemini-3.5-flash",
+  "temperature": 0,
+  "evaluation_version": "1.0"
+}

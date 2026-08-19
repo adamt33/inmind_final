@@ -1,0 +1,86 @@
+{
+  "all_mandatory_gates_passed": false,
+  "conditional_generation_evaluation": "not_run_retrieval_gate_failed",
+  "decision": "REJECT",
+  "gates": [
+    {
+      "gate": "complete_evidence_gain",
+      "observed": {
+        "case_delta": 2,
+        "rate_delta": 0.03389830508474567
+      },
+      "passed": false
+    },
+    {
+      "gate": "beats_dense_budget_control",
+      "observed": {
+        "candidate_complete": 38,
+        "candidate_coverage": 0.7288135593220338,
+        "control_complete": 37,
+        "control_coverage": 0.711864406779661
+      },
+      "passed": true
+    },
+    {
+      "gate": "within_course_multi_document_improvement_without_regression",
+      "observed": {
+        "improved_cases": 1,
+        "regressed_cases": 0
+      },
+      "passed": true
+    },
+    {
+      "gate": "no_single_source_complete_evidence_regression",
+      "observed": {
+        "regressed_cases": 0
+      },
+      "passed": true
+    },
+    {
+      "gate": "course_purity_100_percent",
+      "observed": {
+        "candidate_wrong_course_units": 0,
+        "ranking_course_purity": 1.0
+      },
+      "passed": true
+    },
+    {
+      "gate": "cross_course_leakage_zero",
+      "observed": {
+        "leaked_units": 0
+      },
+      "passed": true
+    },
+    {
+      "gate": "useful_context_rate_drop_within_five_points",
+      "observed": {
+        "delta": -0.19098664091421208
+      },
+      "passed": false
+    },
+    {
+      "gate": "mean_context_size_at_most_twice_baseline",
+      "observed": {
+        "baseline_mean_characters": 4313.864406779661,
+        "candidate_mean_characters": 9082.57627118644,
+        "ratio": 2.1054385151541344
+      },
+      "passed": false
+    },
+    {
+      "gate": "mean_expansion_latency_below_500_ms",
+      "observed": {
+        "mean_expansion_latency_ms": 5.710372881355932
+      },
+      "passed": true
+    },
+    {
+      "gate": "citation_provenance_100_percent",
+      "observed": {
+        "validity": 1.0
+      },
+      "passed": true
+    }
+  ],
+  "schema_version": "coursepilot-parent-neighbor-expansion-v1-gate-decision"
+}

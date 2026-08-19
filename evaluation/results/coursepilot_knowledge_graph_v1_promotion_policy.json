@@ -1,0 +1,26 @@
+{
+  "schema_version": "coursepilot-knowledge-graph-promotion-policy-v1",
+  "status": "predeclared_before_candidate_evaluation",
+  "primary_scope": "within_course_multi_document",
+  "baseline_reference": {
+    "within_course_multi_document_recall_at_5": 0.5909,
+    "cross_course_recall_at_5": 0.6,
+    "single_source_recall_at_5": 0.9318
+  },
+  "required_gates": {
+    "within_course_multi_document_recall_at_5": "strictly greater than 0.5909",
+    "within_course_complete_evidence_success_at_5": "strictly greater than saved dense baseline",
+    "course_filtered_purity_at_5": "equal to 1.0",
+    "single_source_recall_at_5_regression": "no more than 0.02 absolute",
+    "overall_recall_at_5": "no material regression; absolute decrease must be less than 0.01",
+    "citation_provenance_validation_failures": "equal to 0",
+    "benchmark_leakage": "false",
+    "latency": "bounded to one dense seed search plus at most two deterministic graph hops and reported honestly"
+  },
+  "promotion_scope_if_passed": {
+    "ordinary_single_hop": "unchanged",
+    "within_course_multi_hop": "enabled only for validated multi-hop intent",
+    "cross_course_multi_hop": "enabled only for explicit multi-course relationship requests"
+  },
+  "post_evaluation_tuning_allowed": false
+}

@@ -1,0 +1,46 @@
+{
+  "artifacts": {
+    "evaluation/results/coursepilot_retrieval_final_holdout_v1_blind_context_review.json": "60ef702a0aa495147a7e248a9ef325ab661aba3a5968db92c099e40388c2aa39",
+    "evaluation/results/coursepilot_retrieval_final_holdout_v1_configuration.json": "d32106b2c8bc9b0e5f400eb072228dc381e8bdb4340c1c96248688eaae448efc",
+    "evaluation/results/coursepilot_retrieval_final_holdout_v1_contextual_relevance_labels.json": "cc47e500b4e757f369f43b407ab204c4bd825a7fe8aff36b403a0428c88ec8e2",
+    "evaluation/results/coursepilot_retrieval_final_holdout_v1_metrics.json": "c04225928bd50fc64f0d23936b6c7ea258154fce0e05cef56c48119697b39eb9",
+    "evaluation/results/coursepilot_retrieval_final_holdout_v1_retrieval_checkpoint.json": "4290d6a9080b8d1ca9d6209ef7fe5e67ea559d98b4f3d96896dcfa425248ca09"
+  },
+  "completed_at_utc": "2026-08-19T15:27:30.535870+00:00",
+  "contextual_judgment_count": 283,
+  "external_judge_calls": 0,
+  "headline_metric": "AI-judged contextual Precision@5",
+  "judge": "Codex, blinded to rank, score, and configuration identity",
+  "overall": {
+    "ai_judged_contextual_precision_at_5": 0.5533333333333333,
+    "citation_validity_at_5": 1.0,
+    "complete_evidence_count": 48,
+    "complete_evidence_rate": 0.8,
+    "course_purity_at_5": 1.0,
+    "mean_latency_ms": 4728.491666666667,
+    "median_latency_ms": 4598.5735,
+    "mrr_at_5": 0.925,
+    "ndcg_at_5": 0.9221602222543769,
+    "p95_latency_ms": 5291.817,
+    "questions": 60,
+    "required_fact_recall_at_5": 0.8736111111111111,
+    "result_fill_rate_at_5": 0.9433333333333334,
+    "retrieval_success_count": 60,
+    "strict_authoritative_unit_precision_at_5_secondary": 0.20666666666666667,
+    "wrong_course_result_count": 0
+  },
+  "preservation": {
+    "dataset_sha256_unchanged": true,
+    "freeze_sha256_unchanged": true,
+    "production_sources_unchanged": true,
+    "qdrant_unchanged": true
+  },
+  "retrieval_attempt_count": 61,
+  "route_counts": {
+    "bge-m3:latest": 5,
+    "nomic-embed-text:latest": 55
+  },
+  "schema_version": "coursepilot-retrieval-final-holdout-v1-execution-final",
+  "status": "completed",
+  "technical_resume_retry_count": 1
+}

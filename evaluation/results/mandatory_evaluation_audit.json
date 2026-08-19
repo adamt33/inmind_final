@@ -1,0 +1,402 @@
+{
+  "schema_version": "1.0",
+  "audit_name": "CoursePilot mandatory evaluation Phase 4A offline audit",
+  "generated_at": "2026-08-10T19:52:10.9034571+03:00",
+  "mode": "offline_read_only",
+  "methodology_sources": [
+    {
+      "name": "Official Final Project evaluation requirements supplied with the task",
+      "path": "external attachment: pasted-text.txt",
+      "sha256": "fdc311e7d979fa7ebd6afea8f2530dd8660300b4552f975cffef44829bd060ef"
+    },
+    {
+      "name": "Session 11 - Evaluation: metrics, test sets, and debugging agents and multimodal systems",
+      "path": "external attachment: session_11_eval_agents_multimodal.pdf",
+      "sha256": "e86082903bcc2e0b726faa3b38b943595d21d60ff92eddf7795e86732849df81",
+      "page_count": 104
+    }
+  ],
+  "safeguards_observed": {
+    "retrieval_calls": 0,
+    "generation_calls": 0,
+    "embedding_calls": 0,
+    "judge_calls": 0,
+    "external_provider_calls": 0,
+    "qdrant_mutations": 0,
+    "frozen_artifacts_modified": false,
+    "ruff_run": false
+  },
+  "inspection_scope": {
+    "evaluation_dataset_files_inspected": 19,
+    "pre_audit_existing_result_files_inspected": 68,
+    "evaluation_python_files_inspected": 45,
+    "relevant_test_files_inspected": 10,
+    "classification": "Core mandatory artifacts are inventoried individually below. Legacy and subsystem-specific files are grouped by evaluation purpose so that they are not mistaken for official Corpus v2 or production-agent evidence."
+  },
+  "mandatory_requirement_matrix": [
+    {
+      "requirement": "Frozen academic test set with questions, concise reference answers, fact checklists, and authoritative source units",
+      "status": "complete",
+      "evidence": "evaluation/datasets/coursepilot_corpus_v2_formal_baseline.json contains 60 frozen questions; all 60 have concise_reference_answer, reference_factual_claims, expected document IDs/filenames, and required units. The semantic equivalents of reference answer and fact checklist are complete even though the literal field names differ."
+    },
+    {
+      "requirement": "Answerability, expected route, expected tool name, and important arguments on the final test set",
+      "status": "partial",
+      "evidence": "The 60 academic rows are source-verified answerable, but do not carry explicit answerability, expected_route, expected_tool_name, or expected_tool_arguments fields. The separate agent datasets contain route and behavior labels, with tool expectations only partly structured."
+    },
+    {
+      "requirement": "Retrieval Precision@K, Recall@K, and MRR with stated K",
+      "status": "partial",
+      "evidence": "Frozen top-10 rankings, strict authoritative-unit labels, Recall@K, document metrics, and MRR are saved. Precision@3 and Precision@5 are not yet materialized but can be calculated offline from the saved rankings without retrieval."
+    },
+    {
+      "requirement": "Numeric K=3 versus K=5 comparison",
+      "status": "complete",
+      "evidence": "Both prefixes come from the identical frozen top-10 ranking for each query. The provenance-normalized result already contains Recall/coverage at both K values; Precision can be added offline."
+    },
+    {
+      "requirement": "Numeric global versus course-filtered comparison",
+      "status": "complete",
+      "evidence": "The frozen result stores global and authoritative course-filtered rankings for the same 55 single-course questions. The five cross-course questions correctly remain global-only."
+    },
+    {
+      "requirement": "Generation faithfulness, correctness, and relevance on every final academic question",
+      "status": "missing",
+      "evidence": "No actual final CoursePilot answer set or strict three-dimension judge output exists for all 60 Corpus v2 questions."
+    },
+    {
+      "requirement": "Judge valid-row count, failures, and per-question reasons",
+      "status": "missing",
+      "evidence": "No 60-row judge artifact exists. The execution plan defines strict output, one bounded technical retry, invalid-row retention, and denominator reporting."
+    },
+    {
+      "requirement": "Agent routing accuracy and confusion matrix",
+      "status": "partial",
+      "evidence": "The adopted ten-query production LangGraph result has real-model routes and 100% route accuracy, but predates Concept Explainer, Exercise Generator, Session Planner, TutorConnect, and Scheduling. The 36-case expanded interpretation result is deterministic injected-output validation, not real-model accuracy."
+    },
+    {
+      "requirement": "Tool-name correctness, tool-argument correctness, and invented-tool rate",
+      "status": "partial",
+      "evidence": "Actual MCP call counts and tool names exist in the ten-query result, but a representative frozen set with explicit expected tool names and important argument labels is still needed for the expanded graph."
+    },
+    {
+      "requirement": "Trajectory match, task completion, steps, and latency",
+      "status": "partial",
+      "evidence": "The ten-query result stores routes, supervisor iterations, completion, calls, and latency. It does not cover every current production route, and the final evaluation must use in-order trajectory matching."
+    },
+    {
+      "requirement": "One model, one prompt, and one design/architecture failure with evidence, repair, and before/after",
+      "status": "partial",
+      "evidence": "Genuine candidates exist. The prompt and design failures have measured before/after repair evidence. The real ADK model-routing failure has evidence and a rejection decision, but no same-candidate repaired after-run; this limitation must remain explicit."
+    },
+    {
+      "requirement": "Thirty-row human calibration with an ordinal agreement statistic",
+      "status": "missing",
+      "evidence": "No human calibration labels exist yet. The plan freezes a stratified 30-row sample and uses weighted Cohen's kappa per 1-5 dimension."
+    }
+  ],
+  "artifact_inventory": [
+    {
+      "path": "evaluation/datasets/coursepilot_corpus_v2_formal_baseline.json",
+      "purpose": "Frozen final Corpus v2 academic benchmark",
+      "size": 60,
+      "frozen": true,
+      "sha256": "fe4682ab445ad09be0b4ec61fe8a7094488b990404d0972b8c1fae3d7baee74b",
+      "used_for_tuning": false,
+      "metrics_present": [],
+      "official_reuse": "yes: questions, source units, fact checklists, reference answers, grouping labels"
+    },
+    {
+      "path": "evaluation/results/coursepilot_corpus_v2_formal_baseline_validation.json",
+      "purpose": "Pre-retrieval dataset integrity and source verification",
+      "size": 60,
+      "frozen": true,
+      "sha256": "1904cf536dfcd1a4b8688136ee5f2333773304f0df50668495f4a754ce9880ca",
+      "used_for_tuning": false,
+      "metrics_present": ["distribution", "source/unit existence", "duplicate checks", "manual claim verification"],
+      "official_reuse": "yes: benchmark provenance validation"
+    },
+    {
+      "path": "evaluation/results/coursepilot_corpus_v2_manifest.json",
+      "purpose": "Frozen 141-document canonical Corpus v2 manifest",
+      "size": 141,
+      "frozen": true,
+      "sha256": "51b5fc84da9fbcadbf4d31d022801c771ae9bee8c4ee59498e16eb27ffbaa598",
+      "used_for_tuning": false,
+      "metrics_present": ["document provenance", "canonical paths and hashes"],
+      "official_reuse": "yes: corpus identity"
+    },
+    {
+      "path": "evaluation/results/coursepilot_corpus_v2_retrieval_baseline.json",
+      "purpose": "Frozen raw global and course-scoped top-10 retrieval outputs",
+      "size": 60,
+      "frozen": true,
+      "sha256": "e34dd1e4434a9897da5bde1e06bc9fa30f5d183d2d4d5916b1b8459557c9d2b0",
+      "used_for_tuning": false,
+      "metrics_present": ["top-10 rankings", "Recall/Hit@1/3/5/10", "MRR@10", "latency", "course purity", "breakdowns"],
+      "official_reuse": "yes: immutable ranked retrieval evidence"
+    },
+    {
+      "path": "evaluation/results/coursepilot_corpus_v2_retrieval_scoring_policy.json",
+      "purpose": "Frozen strict unit scoring plus verified normalized-PPT page/slide equivalence",
+      "size": 1,
+      "frozen": true,
+      "sha256": "303fcab9bcb2b44de0016913778ff74b6383cad604fa122d3cd786a78e185a0b",
+      "used_for_tuning": false,
+      "metrics_present": ["affected-query ledger", "equivalence constraints"],
+      "official_reuse": "yes: official relevance policy"
+    },
+    {
+      "path": "evaluation/results/coursepilot_corpus_v2_retrieval_baseline_scored.json",
+      "purpose": "Raw-label and provenance-normalized retrieval scoring",
+      "size": 60,
+      "frozen": true,
+      "sha256": "fbe5e24d341851686226b4eb049ad64341b93471a6a45133f46a00a57a57d6b8",
+      "used_for_tuning": false,
+      "metrics_present": ["unit/document Recall and success@K", "MRR@10", "multi-document coverage", "global/course-scoped", "course/difficulty/type/visual breakdowns", "failures"],
+      "official_reuse": "yes: retrieval baseline; calculate missing Precision@3/@5 offline"
+    },
+    {
+      "path": "evaluation/datasets/agent_mcp_ten_queries.json",
+      "purpose": "Frozen original agent/MCP behavioral set",
+      "size": 10,
+      "frozen": true,
+      "sha256": "b28844414ef5f2355ae3a01336e84164bc36057c37b9d69064e109f7f116f73b",
+      "canonical_fingerprint_sha256": "5c66143a3742c05cdf5ae3dcda789bb34fcc2d469a1442a8b8a75db4979aa31d",
+      "used_for_tuning": true,
+      "metrics_present": [],
+      "official_reuse": "partial: real historical routes/failures; not a held-out final set for newer specialists"
+    },
+    {
+      "path": "evaluation/results/agent_mcp_behavioral_baseline_v2.json",
+      "purpose": "Pre-improvement real production graph baseline",
+      "size": 10,
+      "frozen": true,
+      "sha256": "3601051c4e95a0e538efc599f3b80eaaf7a08c03894b612d29b71487e3a2e4c8",
+      "used_for_tuning": true,
+      "metrics_present": ["80% route accuracy", "80% measured answer correctness", "routes", "iterations", "latency", "calls", "failures"],
+      "official_reuse": "yes only as disclosed before-repair evidence"
+    },
+    {
+      "path": "evaluation/results/agent_mcp_iteration1.json",
+      "purpose": "Adopted completion-mode real production graph evaluation",
+      "size": 10,
+      "frozen": true,
+      "sha256": "a217efe78248ab067fc239f9595b585bf2bcc87de7433f7b33ad6deddd131965",
+      "used_for_tuning": true,
+      "metrics_present": ["100% route accuracy", "80% measured answer correctness", "100% single- and multi-step routing", "mean 2.5 supervisor decisions", "mean 19.7651 s latency", "tool/call counts"],
+      "official_reuse": "yes as historical adopted result, with tuning disclosure"
+    },
+    {
+      "path": "evaluation/datasets/supervisor_interpretation_paraphrases.json",
+      "purpose": "Expanded 36-case structured interpretation labels",
+      "size": 36,
+      "frozen": true,
+      "sha256": "fe4714226bf07a0612b81f3af9f1e3776c264091beb319ad8b351150be5393f2",
+      "used_for_tuning": true,
+      "metrics_present": [],
+      "official_reuse": "partial: source pool for a newly frozen representative real-model set"
+    },
+    {
+      "path": "evaluation/results/supervisor_interpretation_paraphrase_eval.json",
+      "purpose": "Deterministic injected-output schema and routing-contract validation",
+      "size": 36,
+      "frozen": true,
+      "sha256": "f0117c7887b6dd557014e2f2daf43ca595227ea5b5c233be1eb9a0582375f633",
+      "used_for_tuning": true,
+      "metrics_present": ["36/36 contract checks by category"],
+      "official_reuse": "tests only; explicitly not real-model routing accuracy"
+    },
+    {
+      "path": "evaluation/results/framework_comparison_google_adk.json",
+      "purpose": "Real-model Google ADK routing comparison and balanced transition supplement",
+      "size": 16,
+      "frozen": true,
+      "sha256": "142bfcc6edd6c74d1cecacd690060980712f9cde4491c337ec0a19c2788103ca",
+      "used_for_tuning": false,
+      "metrics_present": ["initial 10/10 retrieval-first routing", "balanced 5/6", "per-route accuracy", "events", "latency", "model calls"],
+      "official_reuse": "supplementary real-model failure evidence; not production LangGraph end-to-end accuracy"
+    }
+  ],
+  "supplementary_artifact_groups": [
+    {
+      "group": "Legacy retrieval/chunking/reranking experiments",
+      "paths": ["evaluation/run_retrieval_eval.py", "evaluation/run_chunking_strategy_eval.py", "evaluation/run_anchor_expand_retrieval.py", "evaluation/run_text_atomic_retrieval.py", "evaluation/run_common_rerank_regression.py", "evaluation/results/anchor_expand_retrieval.json", "evaluation/results/text_atomic_retrieval.json"],
+      "official_reuse": "failure history or engineering evidence only; different corpus/configurations and often tuning data"
+    },
+    {
+      "group": "Comparison, multilingual, Arabic, and visual experiments",
+      "paths": ["evaluation/run_document_constrained_comparison_eval.py", "evaluation/run_document_scoped_decomposed_comparison_eval.py", "evaluation/run_cross_lingual_retrieval.py", "evaluation/run_cross_lingual_generation.py", "evaluation/run_arabic_narrative_full_retrieval.py", "evaluation/run_structural_visual_eval.py", "evaluation/run_visual_parent_child_eval.py", "evaluation/run_alexnet_page57_generalization.py"],
+      "official_reuse": "supplementary adopted/rejected experiment evidence only; not substitutes for the frozen Corpus v2 final benchmark"
+    },
+    {
+      "group": "ASR, guard, MCP/OpenCode/Docker, and integration evaluations",
+      "paths": ["evaluation/run_local_asr_eval.py", "evaluation/run_qwen_asr_eval.py", "evaluation/run_input_guard_classifier_eval.py", "evaluation/results/input_guard_classifier_comparison.json", "evaluation/results/opencode_mcp_verification.json", "evaluation/results/mcp_http_docker_verification.json", "evaluation/results/mcp_http_auth_verification.json"],
+      "official_reuse": "supplementary subsystem evidence; outside mandatory academic retrieval/generation scoring"
+    },
+    {
+      "group": "Relevant deterministic tests inspected",
+      "paths": ["tests/test_agent_graph.py", "tests/test_corpus_v2_retrieval_scoring.py", "tests/test_google_adk_supervisor.py", "tests/test_supervisor_interpretation.py", "tests/test_comparison_retrieval.py", "tests/test_cross_lingual_retrieval.py"],
+      "official_reuse": "contract and scorer validation; never reported as live-model accuracy"
+    }
+  ],
+  "corpus_v2_dataset_audit": {
+    "question_count": 60,
+    "reference_answer": {
+      "semantic_field": "concise_reference_answer",
+      "complete_rows": 60,
+      "literal_reference_answer_field_rows": 0
+    },
+    "fact_checklist": {
+      "semantic_field": "reference_factual_claims",
+      "complete_rows": 60,
+      "literal_fact_checklist_field_rows": 0
+    },
+    "authoritative_references_complete_rows": 60,
+    "single_source_count": 44,
+    "within_course_multi_document_count": 11,
+    "cross_course_count": 5,
+    "all_multi_document_count": 16,
+    "visual_dependency_count": 26,
+    "difficulty": {"easy": 11, "medium": 22, "hard": 27},
+    "question_type": {"direct_concept": 11, "paraphrased_concept": 11, "technical_equation": 11, "challenging_indirect": 11, "within_course_multi_document": 11, "cross_course": 5},
+    "explicit_answerability_rows": 0,
+    "explicit_expected_route_rows": 0,
+    "explicit_expected_tool_name_rows": 0,
+    "explicit_expected_tool_argument_rows": 0,
+    "integrity": "All 60 query IDs are unique; all referenced documents and units were validated before retrieval; the source validation records manual claim verification and no duplicate questions.",
+    "gap_policy": "Do not alter the frozen academic dataset. Add route/tool expectations in a separate versioned agent-evaluation dataset or sidecar, and document that the 60 academic questions are answerable by construction."
+  },
+  "retrieval_reuse": {
+    "stored_depth": 10,
+    "conditions": {"global": 60, "course_scoped": 55, "cross_course_global_only": 5},
+    "query_text_identical_between_conditions": true,
+    "relevance_definition": "Exact frozen authoritative document/unit match, plus only the verified normalized legacy PPT page-N to slide-N equivalence defined by the frozen scoring policy.",
+    "offline_metrics_computable": ["Precision@3", "Precision@5", "Recall@3", "Recall@5", "MRR@10", "document coverage", "course purity"],
+    "ndcg_required": false,
+    "ndcg_reason": "The baseline evaluates binary authoritative relevance and no reranker. NDCG should be added only for a genuine graded-relevance reranker comparison.",
+    "fair_comparisons": [
+      {"name": "K=3 versus K=5", "applicable_set": 60, "controlled_variable": "ranking cutoff only", "status": "valid from saved top-10"},
+      {"name": "global versus authoritative course-filtered", "applicable_set": 55, "controlled_variable": "course metadata filter only", "status": "valid from saved paired results"}
+    ],
+    "official_existing_metrics": {
+      "global": {"unit_recall_at_3": 0.7236842105263158, "unit_recall_at_5": 0.7894736842105263, "single_source_unit_hit_at_3": 0.8863636363636364, "single_source_unit_hit_at_5": 0.9318181818181818, "single_source_mrr_at_10": 0.7640151515151515, "course_purity_at_5": 0.9266666666666666},
+      "course_scoped": {"unit_recall_at_3": 0.7727272727272727, "unit_recall_at_5": 0.8484848484848485, "single_source_unit_hit_at_3": 0.8863636363636364, "single_source_unit_hit_at_5": 0.9545454545454546, "single_source_mrr_at_10": 0.7647727272727273, "course_purity_at_5": 1.0}
+    }
+  },
+  "generation_coverage": {
+    "final_questions": 60,
+    "actual_coursepilot_answers_available": 0,
+    "retrieved_context_rankings_available": 60,
+    "complete_three_dimension_judge_rows_available": 0,
+    "work_required": "Generate one final answer for every frozen row under one fixed final retrieval condition; persist the exact evidence IDs/context used; then judge faithfulness, correctness, and relevance for all 60 rows.",
+    "recommended_final_condition": "Course-scoped K=5 for the 55 single-course rows and global K=5 for the five deliberate cross-course rows. This must be declared before generation and not changed after results are observed."
+  },
+  "agent_coverage": {
+    "real_production_langgraph_evidence": {"dataset": "agent_mcp_ten_queries.json", "cases": 10, "adopted_route_accuracy": 1.0, "coverage_gap": "Does not cover the current concept, exercise, session-planning, tutor-discovery, or scheduling specialists."},
+    "deterministic_contract_evidence": {"dataset": "supervisor_interpretation_paraphrases.json", "cases": 36, "result": "36/36", "claim_limit": "Injected structured outputs validate parsing, normalization, and routing contracts only."},
+    "real_model_nonproduction_evidence": {"dataset": "Google ADK initial plus supplement", "cases": 16, "claim_limit": "Useful model-routing evidence, but not the production LangGraph workflow or end-to-end task execution."},
+    "smallest_future_representative_set": {
+      "case_count": 16,
+      "selection": "Freeze two natural, pre-existing cases for each of academic answer, concept explanation, exercise generation, session planning, tutor discovery, scheduling, guard rejection, and clarification/no-answer. Select before execution from the 36 paraphrases plus the frozen adversarial/out-of-scope agent cases.",
+      "required_new_labels": ["expected route", "expected in-order trajectory", "expected tool name", "important tool arguments", "expected task outcome", "side-effect policy"],
+      "safety": "Scheduling cases use deterministic provider fakes or end before confirmation; no real Calendar/Gmail side effects."
+    }
+  },
+  "genuine_failure_candidates": [
+    {
+      "category": "prompt_failure",
+      "case": "AGENT-002 evidence-only pooling request",
+      "before": "agent_mcp_behavioral_baseline_v2.json routed retrieval_specialist -> answer_specialist -> FINISH instead of retrieval_specialist -> FINISH; saved classification was prompt_failure.",
+      "root_cause": "The supervisor instructions did not explicitly preserve an evidence-only completion request after retrieval.",
+      "repair": "Adopted explicit completion modes, without changing the question.",
+      "after": "agent_mcp_iteration1.json routed retrieval_specialist -> FINISH. Overall route accuracy moved 80% to 100% and single-specialist routing moved 0% to 100%.",
+      "caveat": "Its historical answer_correct=false was later found by a read-only semantic audit to be an evaluation-design/checker mismatch, not a production-answer model failure."
+    },
+    {
+      "category": "design_architecture_failure",
+      "case": "AGENT-001 catalog-details request",
+      "before": "The baseline graph had to call answer_specialist after get_document_details, so the requested retrieval-only path was not expressible; saved classification was design_failure.",
+      "root_cause": "The graph lacked an explicit document-details-only completion mode.",
+      "repair": "Adopted explicit completion modes and deterministic retrieval-specialist completion.",
+      "after": "The adopted iteration routed retrieval_specialist -> FINISH and remained correct.",
+      "remaining_design_limitation": "AGENT-008 still demonstrates genuine cross-document retrieval coverage failure; the required L10 page 42 did not enter top five, and the document-balanced concurrent candidate was rejected."
+    },
+    {
+      "category": "model_failure",
+      "case": "ADK-STATE-006 completed grounded-answer state",
+      "before": "The real Gemini ADK coordinator selected answer_specialist instead of the frozen FINISH route; balanced supplement scored 5/6 and FINISH 1/2.",
+      "root_cause": "The model ignored the completed-state routing condition while producing a valid known route; parsing and transport succeeded.",
+      "repair": "The ADK replacement candidate was rejected and production retained the already validated LangGraph implementation.",
+      "after": "Production LangGraph's adopted ten-query result remained 100% routing; there is no same-ADK repaired after-run.",
+      "compliance_gap": "Partial before/after evidence only. A future frozen real-model production-agent run should supply a directly comparable repaired result if the rubric requires the same candidate before and after."
+    }
+  ],
+  "judge_rubric": {
+    "scale": "integer 1-5 for every dimension; no zero",
+    "faithfulness": {
+      "1": "The answer is largely fabricated, materially contradicts the supplied evidence, or has essentially no evidential support.",
+      "2": "Several material claims are unsupported, or one central claim contradicts the supplied evidence.",
+      "3": "The answer is mostly grounded but contains one material unsupported or overstated claim.",
+      "4": "All material claims are supported; only minor connective/nonfactual phrasing is not directly evidenced.",
+      "5": "Every factual claim is supported by the supplied evidence and no claim contradicts it."
+    },
+    "correctness": {
+      "1": "The answer fails the reference fact checklist, is mostly wrong, or refuses an answerable question.",
+      "2": "It contains few required facts and multiple material errors or omissions.",
+      "3": "It correctly covers a majority or core subset but has one material error or missing required fact.",
+      "4": "All core facts are correct with only one minor omission or imprecision.",
+      "5": "All required facts are correct and complete with no factual errors."
+    },
+    "relevance": {
+      "1": "The response is irrelevant or is a non-answer to an answerable question.",
+      "2": "It addresses only an adjacent topic or misses most requested parts.",
+      "3": "It addresses the main request but misses one requested aspect or has noticeable drift.",
+      "4": "It answers every requested part with only minor redundancy or drift.",
+      "5": "It directly, concisely, and completely answers the requested question."
+    },
+    "strict_output_schema": {
+      "schema_version": "1.0",
+      "query_id": "string matching the input row",
+      "faithfulness": {"score": "integer 1-5", "reason": "short string", "unsupported_claims": "array of short strings"},
+      "correctness": {"score": "integer 1-5", "reason": "short string", "missing_or_incorrect_facts": "array of short strings"},
+      "relevance": {"score": "integer 1-5", "reason": "short string", "irrelevant_or_missing_focus": "array of short strings"},
+      "overall_reason": "short string"
+    },
+    "validation": "Strict local schema validation with unknown fields forbidden, score bounds enforced, bounded short reasons/lists, matching query_id, and no silent coercion.",
+    "retry_policy": "At most one retry only for transport/rate-limit, invalid JSON, or schema-validation failure. Reuse identical question/answer/evidence/reference data; schema retries may include concise validation feedback. Never retry because a score is unfavorable.",
+    "judge_failure_handling": "Persist the invalid attempt and sanitized failure category, mark the row judge_valid=false, exclude it from score means, and report valid/attempted counts and failure rate. Never silently drop or impute it.",
+    "provider_policy": "Keep the judge injectable. Prefer a non-Gemini model family when practical because Gemini produced the answers."
+  },
+  "human_calibration": {
+    "sample_size": 30,
+    "sampling": "Freeze a stratified sample across courses, difficulty, visual dependency, single/multi-document type, and the observed score distribution before reviewing judge agreement.",
+    "procedure": "Blind human scoring with the same anchors; preferably two independent raters, adjudicating disagreements only after independent labels are saved.",
+    "primary_statistic": "Quadratic-weighted Cohen's kappa per 1-5 dimension between judge and adjudicated human labels; also report exact agreement and the 5x5 confusion matrix.",
+    "supplementary_statistic": "Spearman rank correlation may be reported but does not replace ordinal agreement."
+  },
+  "execution_estimates": {
+    "future_generation_calls": {"minimum": 60, "maximum_with_one_technical_retry_per_row": 120, "expected": 60},
+    "future_judge_calls": {"minimum": 60, "maximum_with_one_technical_retry_per_row": 120, "expected": 60},
+    "future_agent_full_graph_cases": 16,
+    "future_supervisor_decisions": {"estimated_minimum": 32, "estimated_maximum": 48},
+    "approximate_runtime": {
+      "generation": "At the historical agent-answer latency scale, approximately 15-30 minutes sequentially, provider quota permitting.",
+      "judging": "Approximately 10-25 minutes sequentially, provider quota permitting.",
+      "agent": "Approximately 6-12 minutes for 16 sequential cases, excluding human calibration.",
+      "human_calibration": "Approximately 60-120 minutes depending on number of raters and adjudication."
+    },
+    "resumability": "Write immutable configuration and input hashes first, then save each generation, judge, and agent row atomically after completion. Resume only missing/invalid technical-failure rows whose input hashes still match; never rerun successful rows silently."
+  },
+  "frozen_artifact_hashes_verified_during_audit": {
+    "evaluation/datasets/coursepilot_corpus_v2_formal_baseline.json": "fe4682ab445ad09be0b4ec61fe8a7094488b990404d0972b8c1fae3d7baee74b",
+    "evaluation/results/coursepilot_corpus_v2_retrieval_baseline.json": "e34dd1e4434a9897da5bde1e06bc9fa30f5d183d2d4d5916b1b8459557c9d2b0",
+    "evaluation/results/coursepilot_corpus_v2_retrieval_baseline_scored.json": "fbe5e24d341851686226b4eb049ad64341b93471a6a45133f46a00a57a57d6b8",
+    "evaluation/results/coursepilot_corpus_v2_retrieval_scoring_policy.json": "303fcab9bcb2b44de0016913778ff74b6383cad604fa122d3cd786a78e185a0b",
+    "evaluation/datasets/agent_mcp_ten_queries.json": "b28844414ef5f2355ae3a01336e84164bc36057c37b9d69064e109f7f116f73b",
+    "evaluation/results/agent_mcp_iteration1.json": "a217efe78248ab067fc239f9595b585bf2bcc87de7433f7b33ad6deddd131965",
+    "evaluation/datasets/supervisor_interpretation_paraphrases.json": "fe4714226bf07a0612b81f3af9f1e3776c264091beb319ad8b351150be5393f2",
+    "evaluation/results/supervisor_interpretation_paraphrase_eval.json": "f0117c7887b6dd557014e2f2daf43ca595227ea5b5c233be1eb9a0582375f633",
+    "evaluation/results/framework_comparison_google_adk.json": "142bfcc6edd6c74d1cecacd690060980712f9cde4491c337ec0a19c2788103ca"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "benchmark_status": "audited_development_benchmark_used_for_controlled_experiments",
+  "historical_source_status": "historical_frozen_development_benchmark",
+  "independent_review": {
+    "path": "evaluation/benchmark_quality_manual_labels_v1_completed.csv",
+    "sha256": "7536965e380318509ad5b27ab16af22a5516ced35b56b44102b5e26ced6e3691",
+    "validated": true
+  },
+  "integrity": {
+    "external_calls": 0,
+    "generation_calls": 0,
+    "judge_calls": 0,
+    "original_benchmark_unchanged": true,
+    "production_code_modified": false,
+    "retrieval_calls": 0
+  },
+  "not_a_final_holdout": true,
+  "outputs": {
+    "evaluation/datasets/coursepilot_corpus_v2_corrected_development_v1.json": "006085cb718bd4a935170a7bce5506a7c729f0b4ef855db42d97eb21602d5d77",
+    "evaluation/results/coursepilot_corpus_v2_corrected_development_v1_correction_log.json": "dbcfa13ace24b0faadda7fc72945617bd9b68479a8139767b21444523e023166",
+    "evaluation/results/coursepilot_corpus_v2_corrected_development_v1_retrieval_metrics.json": "f82e3935b44a9328c39caa3e9e42f87536fb720008c28e4e96d7d4539ba61fae",
+    "evaluation/results/coursepilot_corpus_v2_corrected_development_v1_validation.json": "71aa9557e0800423884cf358933e958ae2a260449068c60529e7fe1aceb98d1b"
+  },
+  "schema_version": "coursepilot-corpus-v2-corrected-development-manifest-v1",
+  "source_artifacts": {
+    "data/corpus_v2_staging/document_routes.json": "449953168ca15b6b8572a869f3e72b4550e3ac080e9a209123f81123e893e3ab",
+    "evaluation/datasets/coursepilot_corpus_v2_formal_baseline.json": "fe4682ab445ad09be0b4ec61fe8a7094488b990404d0972b8c1fae3d7baee74b",
+    "evaluation/results/benchmark_quality_audit_v1.json": "21a05381993c4b9c87e0c828c8f484fb5d80110498e25be4271c76c89d41e7ce",
+    "evaluation/results/coursepilot_corpus_v2_formal_baseline_validation.json": "1904cf536dfcd1a4b8688136ee5f2333773304f0df50668495f4a754ce9880ca",
+    "evaluation/results/coursepilot_corpus_v2_manifest.json": "51b5fc84da9fbcadbf4d31d022801c771ae9bee8c4ee59498e16eb27ffbaa598",
+    "evaluation/results/coursepilot_corpus_v2_retrieval_baseline.json": "e34dd1e4434a9897da5bde1e06bc9fa30f5d183d2d4d5916b1b8459557c9d2b0",
+    "evaluation/results/coursepilot_corpus_v2_retrieval_baseline_scored.json": "fbe5e24d341851686226b4eb049ad64341b93471a6a45133f46a00a57a57d6b8",
+    "evaluation/results/coursepilot_corpus_v2_retrieval_scoring_policy.json": "303fcab9bcb2b44de0016913778ff74b6383cad604fa122d3cd786a78e185a0b",
+    "evaluation/results/coursepilot_v2_generation_judge_summary_v4.json": "32d2b9b7e48c0fd81f7d0f30a559e2d8ae28af3f86de127b330e21ebe8cb8928",
+    "evaluation/results/coursepilot_v2_generation_judgments_v4.jsonl": "1aa77395ef8e166f26843b86173950cbb220eed8dc3a22c22b8ee5188377821d",
+    "evaluation/results/coursepilot_v2_generation_outputs.jsonl": "87b610d7fff2c17b3753a5929ebfba79dcd9d58fcabf9deb3ccc1c659d687802",
+    "evaluation/results/coursepilot_v2_mandatory_retrieval_metrics.json": "e12dac26d614bc89ddae814bd5de9230431d77877430264d756dbefb3653b430"
+  }
+}

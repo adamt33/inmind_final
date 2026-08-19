@@ -1,0 +1,14 @@
+{
+  "status": "ready",
+  "route_status": "active",
+  "active_course": "Arabic Narrative Elements",
+  "embedding_model": "bge-m3:latest",
+  "collection_name": "coursepilot_corpus_v2_arabic_bge_m3",
+  "vector_dimension": 1024,
+  "source_point_count": 21,
+  "point_count": 21,
+  "document_count": 3,
+  "embedded_points_this_run": 21,
+  "reused_points": 0,
+  "latency_ms": 11637.848
+}

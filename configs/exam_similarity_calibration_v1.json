@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "rule_version": "signals-anticopy-synthetic-calibration-v1",
+  "status": "phase_2b1_synthetic_fixture_only_not_final_evaluation",
+  "lexical_reject_threshold": 0.86,
+  "shingle_reject_threshold": 0.78,
+  "mathematical_structure_reject_score": 0.9,
+  "trivial_numerical_substitution_reject_score": 0.95,
+  "historical_text_included": false,
+  "final_threshold_calibration_required_before_phase_2b2_evaluation": true
+}

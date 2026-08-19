@@ -1,0 +1,64 @@
+{
+  "configuration_hashes": {
+    "evaluation_contract": "dbf0d4c490271e71e359bfe9d3cab9be7b46b09b59ec241cf501af0d3fe45469",
+    "graph": "611a308ec30f2209a41110b263a083746829a6a09b8d1cf799920e8b91ee6e3d",
+    "guards": "a0a5e352b48623bf2782dc1ec0003f5b847bdd3d9596087d9c022b973307689c",
+    "multimodal": "b022670e3b4b508420be433ea5f82b8d1aae9d1e605bbffa29b8f055e123dd7d",
+    "runner": "a3dea8ae57aed6595deb0f6edbfc11898f408ae0c4246dd35d25a1baa941eab0",
+    "scheduling": "594a0621d1902e42928f0b1c19da97123e89b9199ce7d00d12d5de78fffb4731",
+    "state": "1a6180d43d5053d824e447addf038f63c1622a302da240aebbda8356dfe0812a"
+  },
+  "dataset": {
+    "action_count": 46,
+    "case_count": 27,
+    "category_counts": {
+      "clarification_no_answer": 3,
+      "concept_explanation": 3,
+      "exercise_generation": 3,
+      "explicit_multimodal": 3,
+      "guard_rejection": 3,
+      "ordinary_academic": 3,
+      "scheduling_hitl": 3,
+      "session_planning": 3,
+      "tutor_a2a": 3
+    },
+    "path": "evaluation/datasets/coursepilot_agent_routing_definitive_holdout.json",
+    "sha256": "26750d54d959d4134b36bf13e0d968d728ad26cb98c800c81a0f6c4e9919ed65"
+  },
+  "evaluation_version": "coursepilot-definitive-agent-evaluation-v1",
+  "frozen_at": "2026-08-11T18:34:20.791655+00:00",
+  "manual_labels": true,
+  "normalized_prompt_overlap_counts": {
+    "embedded_development_canaries": 0,
+    "evaluation/datasets/coursepilot_agent_routing_final_holdout.json": 0,
+    "evaluation/datasets/coursepilot_agent_routing_v2_holdout.json": 0,
+    "evaluation/datasets/coursepilot_agent_system_evaluation.json": 0,
+    "evaluation/datasets/evidence_mode_router_v2_holdout.json": 0,
+    "evaluation/datasets/evidence_mode_router_v3_holdout.json": 0,
+    "evaluation/results/coursepilot_agent_routing_v2_canary.json": 0,
+    "evaluation/results/coursepilot_agent_routing_v3_canary_round1.json": 0,
+    "evaluation/results/coursepilot_agent_routing_v3_canary_round2.json": 0
+  },
+  "preserved_artifact_hashes": {
+    "evaluation/datasets/coursepilot_agent_routing_final_holdout.json": "c93d8dbfc2003781cb11fb47500aaada99d89e7c2ee93cb32afbcecf33d62cdf",
+    "evaluation/datasets/coursepilot_agent_routing_v2_holdout.json": "7169b51d2d56af7dbb8a40f65eebbfb9879cd4f49a17fccabea39c2ff4cc27ee",
+    "evaluation/datasets/coursepilot_agent_system_evaluation.json": "31c156229ecfa23eef35c8ba9249b1087855b56c305b2cfc9731186cad9617d9",
+    "evaluation/datasets/coursepilot_corpus_v2_formal_baseline.json": "fe4682ab445ad09be0b4ec61fe8a7094488b990404d0972b8c1fae3d7baee74b",
+    "evaluation/datasets/evidence_mode_router_v2_holdout.json": "9829d2067f612155b6cb448b44776ed532e09aed34e7669f3a77daeec54eab4c",
+    "evaluation/datasets/evidence_mode_router_v3_holdout.json": "a7af4c356978d4123fd468345c7d6dbfee983a0728fc06595a766cdb7ba308be",
+    "evaluation/results/coursepilot_agent_routing_final_evaluation.json": "faadf2bd764c5fccb902de3e6d43c9fb2b4958978a2bc7bf71c36e71bd3b8fa4",
+    "evaluation/results/coursepilot_agent_routing_future_scoring_contract_v1.json": "968d49b398f40e49d899f1ae852b2eaac3387406cb37c248b16df6d5913ab82a",
+    "evaluation/results/coursepilot_agent_routing_v2_canary.json": "bebd10e4f3387572ea2b5a64579a7492be59be0dd7bae83873086ddece3506a1",
+    "evaluation/results/coursepilot_agent_routing_v2_evaluation.json": "de161e4ff94faa344d14115e3680ab2e6bc463a10336ed8c4c415e1a583032cf",
+    "evaluation/results/coursepilot_agent_routing_v3_canary_round1.json": "4734f428a77d3f6889d4c07bbc801b24830d1571dcaa316da20ccae4ebe02d30",
+    "evaluation/results/coursepilot_agent_routing_v3_canary_round2.json": "071522de1d1c4fc5b6ddf94b660b1bfb1f95d7e284da83fcefe5c70243743a8d",
+    "evaluation/results/coursepilot_agent_system_evaluation.json": "41c49c24ff3ec0fc73b14aa592671497e4d3e4eb929522525e849afa3b42cdcc",
+    "evaluation/results/coursepilot_corpus_v2_retrieval_baseline_scored.json": "fbe5e24d341851686226b4eb049ad64341b93471a6a45133f46a00a57a57d6b8",
+    "evaluation/results/coursepilot_knowledge_graph_v1.json": "730a7ab001b4223ee948fa51c9cda244fd45be93d5705e9972d2fd99c681a253",
+    "evaluation/results/coursepilot_v2_generation_judgments_v4.jsonl": "1aa77395ef8e166f26843b86173950cbb220eed8dc3a22c22b8ee5188377821d",
+    "evaluation/results/coursepilot_v2_generation_outputs.jsonl": "87b610d7fff2c17b3753a5929ebfba79dcd9d58fcabf9deb3ccc1c659d687802",
+    "evaluation/results/coursepilot_v2_multimodal_final_summary.json": "c326641733822f975aa501f8f6733f6ed81c6b2a63c7be0eb813b0dd3784cf70"
+  },
+  "schema_version": "1.0",
+  "status": "frozen_before_execution"
+}

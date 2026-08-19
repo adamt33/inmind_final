@@ -1,0 +1,104 @@
+{
+  "schema_version": "exam-generator-structured-production-academic-review-v1",
+  "evaluation_id": "coursepilot-exam-generator-structured-production-v1",
+  "review_method": "Independent anchored manual review of validated canonical student and answer-key projections against their validated lecture citations; the generating model did not judge its own output.",
+  "rubric": [
+    "correctness",
+    "grounding",
+    "relevance",
+    "completeness",
+    "clarity"
+  ],
+  "scoring_correction": {
+    "code": "pdf_status_label_not_answer_content",
+    "description": "The raw deterministic generation artifact incorrectly treated the safe pdf_availability.answer_key status field as answer leakage. Official leakage scoring inspects the student_exam projection itself. No protected answer, solution, mark-allocation, correct-option, or citation field was present in any student exam.",
+    "provider_calls_repeated": false,
+    "generation_changed": false
+  },
+  "cases": [
+    {
+      "case_id": "EGSP-SIG-01",
+      "status": "pass",
+      "correctness": true,
+      "grounding": true,
+      "relevance": true,
+      "completeness": true,
+      "clarity": true,
+      "answer_solution_agreement": true,
+      "student_answer_leakage_absent": true,
+      "cross_course_evidence_leakage_absent": true,
+      "failure_category": null,
+      "review_note": "Both convolution questions and worked solutions are correct, complete, internally consistent, and supported by the cited Signals lecture units."
+    },
+    {
+      "case_id": "EGSP-SIG-02",
+      "status": "pass",
+      "correctness": true,
+      "grounding": true,
+      "relevance": true,
+      "completeness": true,
+      "clarity": true,
+      "answer_solution_agreement": true,
+      "student_answer_leakage_absent": true,
+      "cross_course_evidence_leakage_absent": true,
+      "failure_category": null,
+      "review_note": "The Fourier-transform convention, impulse transform pairs, derivation steps, and answers are correct and supported by the cited Signals lecture units."
+    },
+    {
+      "case_id": "EGSP-DL-01",
+      "status": "not_applicable",
+      "correctness": false,
+      "grounding": false,
+      "relevance": false,
+      "completeness": false,
+      "clarity": false,
+      "answer_solution_agreement": false,
+      "student_answer_leakage_absent": true,
+      "cross_course_evidence_leakage_absent": true,
+      "failure_category": "retrieval",
+      "review_note": "The course-isolated evidence boundary reported insufficient lecture evidence before any provider request, so no exam existed to review."
+    },
+    {
+      "case_id": "EGSP-ML-01",
+      "status": "pass",
+      "correctness": true,
+      "grounding": true,
+      "relevance": true,
+      "completeness": true,
+      "clarity": true,
+      "answer_solution_agreement": true,
+      "student_answer_leakage_absent": true,
+      "cross_course_evidence_leakage_absent": true,
+      "failure_category": null,
+      "review_note": "The K-means procedure, squared-distance assignments, centroid calculations, and worked results are correct and lecture-grounded."
+    },
+    {
+      "case_id": "EGSP-CP-01",
+      "status": "pass",
+      "correctness": true,
+      "grounding": true,
+      "relevance": true,
+      "completeness": true,
+      "clarity": true,
+      "answer_solution_agreement": true,
+      "student_answer_leakage_absent": true,
+      "cross_course_evidence_leakage_absent": true,
+      "failure_category": null,
+      "review_note": "The Java array bounds explanation and corrected loop header agree with the worked solution and cited programming lecture slides."
+    },
+    {
+      "case_id": "EGSP-NET-01",
+      "status": "pass",
+      "correctness": true,
+      "grounding": true,
+      "relevance": true,
+      "completeness": true,
+      "clarity": true,
+      "answer_solution_agreement": true,
+      "student_answer_leakage_absent": true,
+      "cross_course_evidence_leakage_absent": true,
+      "failure_category": null,
+      "review_note": "Independent modulo-2 checks confirm both CRC remainders; the receiver decision and sender checksum are correct and supported by the cited Networks slides."
+    }
+  ]
+}

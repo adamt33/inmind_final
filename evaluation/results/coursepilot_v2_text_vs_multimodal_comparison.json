@@ -1,0 +1,1283 @@
+{
+  "schema_version": "1.0",
+  "created_at": "2026-08-10T21:24:17.904138+00:00",
+  "paired_row_count": 26,
+  "retrieval_rankings_held_constant": true,
+  "recall_at_5_unchanged": 0.8461538461538461,
+  "dimensions": {
+    "faithfulness": {
+      "text_only_mean": 4.961538461538462,
+      "multimodal_mean": 4.846153846153846,
+      "delta": -0.11538461538461586,
+      "wins": 1,
+      "ties": 24,
+      "losses": 1
+    },
+    "correctness": {
+      "text_only_mean": 3.6923076923076925,
+      "multimodal_mean": 4.115384615384615,
+      "delta": 0.42307692307692246,
+      "wins": 6,
+      "ties": 19,
+      "losses": 1
+    },
+    "relevance": {
+      "text_only_mean": 4.1923076923076925,
+      "multimodal_mean": 4.384615384615385,
+      "delta": 0.1923076923076925,
+      "wins": 3,
+      "ties": 21,
+      "losses": 2
+    }
+  },
+  "abstentions": {
+    "text_only_count": 7,
+    "multimodal_count": 5,
+    "text_only_rate": 0.2692307692307692,
+    "multimodal_rate": 0.19230769230769232
+  },
+  "answerable_success_rate": {
+    "text_only": 0.7307692307692307,
+    "multimodal": 0.8076923076923077
+  },
+  "citation_validity": {
+    "text_only": 1.0,
+    "multimodal": 1.0
+  },
+  "visual_grounding_success_rate": 0.8076923076923077,
+  "latency_seconds": {
+    "text_only": {
+      "mean": 1.7101597538164173,
+      "median": 1.5389088499359787,
+      "p95": 2.3945326999528334
+    },
+    "multimodal": {
+      "mean": 2.853759150011823,
+      "median": 2.692789900000207,
+      "p95": 5.16887549997773
+    }
+  },
+  "tokens_and_cost": {
+    "gemini_text_only": "not recorded by frozen Phase 4C",
+    "gemini_multimodal": {
+      "input_tokens": 171864,
+      "output_tokens": 2752,
+      "total_tokens": 174616
+    },
+    "gemini_multimodal_estimated_cost_usd": 0.0584392,
+    "qwen_text_only": {
+      "input_tokens": 110869,
+      "output_tokens": 7137,
+      "total_tokens": 118006
+    },
+    "qwen_text_only_estimated_cost_usd": 0.0557668,
+    "qwen_multimodal": {
+      "input_tokens": 226357,
+      "output_tokens": 6397,
+      "total_tokens": 232754
+    },
+    "qwen_multimodal_estimated_cost_usd": 0.100778
+  },
+  "routing_sensitivity": {
+    "true_positive": 6,
+    "false_negative": 20,
+    "false_positive": 0,
+    "true_negative": 26,
+    "visual_sensitivity": 0.23076923076923078,
+    "nonvisual_specificity": 1.0,
+    "unnecessary_visual_invocation_rate": 0.0
+  },
+  "per_course": {
+    "Data Structures": {
+      "faithfulness": {
+        "text_only": 5,
+        "multimodal": 5
+      },
+      "correctness": {
+        "text_only": 5,
+        "multimodal": 5
+      },
+      "relevance": {
+        "text_only": 5,
+        "multimodal": 5
+      },
+      "row_count": 1
+    },
+    "Database Systems": {
+      "faithfulness": {
+        "text_only": 5,
+        "multimodal": 5
+      },
+      "correctness": {
+        "text_only": 3,
+        "multimodal": 5
+      },
+      "relevance": {
+        "text_only": 3.5,
+        "multimodal": 5
+      },
+      "row_count": 2
+    },
+    "Deep Learning": {
+      "faithfulness": {
+        "text_only": 5,
+        "multimodal": 5
+      },
+      "correctness": {
+        "text_only": 4,
+        "multimodal": 3
+      },
+      "relevance": {
+        "text_only": 4.25,
+        "multimodal": 3.5
+      },
+      "row_count": 4
+    },
+    "Electronics": {
+      "faithfulness": {
+        "text_only": 4.833333333333333,
+        "multimodal": 4.333333333333333
+      },
+      "correctness": {
+        "text_only": 2,
+        "multimodal": 3.6666666666666665
+      },
+      "relevance": {
+        "text_only": 3,
+        "multimodal": 3.8333333333333335
+      },
+      "row_count": 6
+    },
+    "Large Language Models": {
+      "faithfulness": {
+        "text_only": 5,
+        "multimodal": 5
+      },
+      "correctness": {
+        "text_only": 5,
+        "multimodal": 5
+      },
+      "relevance": {
+        "text_only": 5,
+        "multimodal": 5
+      },
+      "row_count": 1
+    },
+    "Machine Learning": {
+      "faithfulness": {
+        "text_only": 5,
+        "multimodal": 5
+      },
+      "correctness": {
+        "text_only": 4.75,
+        "multimodal": 3.75
+      },
+      "relevance": {
+        "text_only": 5,
+        "multimodal": 4.25
+      },
+      "row_count": 4
+    },
+    "Networks": {
+      "faithfulness": {
+        "text_only": 5,
+        "multimodal": 5
+      },
+      "correctness": {
+        "text_only": 4.333333333333333,
+        "multimodal": 4.333333333333333
+      },
+      "relevance": {
+        "text_only": 5,
+        "multimodal": 5
+      },
+      "row_count": 3
+    },
+    "Signals and Systems": {
+      "faithfulness": {
+        "text_only": 5,
+        "multimodal": 4.333333333333333
+      },
+      "correctness": {
+        "text_only": 2.8333333333333335,
+        "multimodal": 3
+      },
+      "relevance": {
+        "text_only": 3.5,
+        "multimodal": 3.3333333333333335
+      },
+      "row_count": 6
+    },
+    "Software Engineering": {
+      "faithfulness": {
+        "text_only": 5,
+        "multimodal": 5
+      },
+      "correctness": {
+        "text_only": 3.6666666666666665,
+        "multimodal": 5
+      },
+      "relevance": {
+        "text_only": 4,
+        "multimodal": 5
+      },
+      "row_count": 3
+    }
+  },
+  "failure_cases": [
+    {
+      "query_id": "CV2-F-EL-M01",
+      "score_losses": [],
+      "multimodal_abstention": true,
+      "citation_valid": true,
+      "expected_documents": [
+        "Lecture 7 - Rectifier Circuits.pdf",
+        "Lecture 10 - BJTs.pdf"
+      ],
+      "retrieved_visual_units": [
+        {
+          "filename": "Lecture 10 - BJTs.pdf",
+          "citation_unit": "page",
+          "unit_number": 4
+        },
+        {
+          "filename": "Lecture 6 - Silicon Diodes.pdf",
+          "citation_unit": "page",
+          "unit_number": 2
+        },
+        {
+          "filename": "Lecture 10 - BJTs.pdf",
+          "citation_unit": "page",
+          "unit_number": 6
+        },
+        {
+          "filename": "Lecture 6 - Silicon Diodes.pdf",
+          "citation_unit": "page",
+          "unit_number": 9
+        },
+        {
+          "filename": "Lecture 7 - Rectifier Circuits.pdf",
+          "citation_unit": "page",
+          "unit_number": 10
+        }
+      ]
+    },
+    {
+      "query_id": "CV2-F-SS-04",
+      "score_losses": [],
+      "multimodal_abstention": true,
+      "citation_valid": true,
+      "expected_documents": [
+        "Lecture14_Laplace Transform 1.pdf"
+      ],
+      "retrieved_visual_units": [
+        {
+          "filename": "Lecture14_Laplace Transform 1.pdf",
+          "citation_unit": "page",
+          "unit_number": 10
+        },
+        {
+          "filename": "Lecture14_Laplace Transform 1.pdf",
+          "citation_unit": "page",
+          "unit_number": 14
+        },
+        {
+          "filename": "Lecture15_Laplace Transform 2.pdf",
+          "citation_unit": "page",
+          "unit_number": 2
+        },
+        {
+          "filename": "Lecture14_Laplace Transform 1.pdf",
+          "citation_unit": "page",
+          "unit_number": 2
+        },
+        {
+          "filename": "Lecture14_Laplace Transform 1.pdf",
+          "citation_unit": "page",
+          "unit_number": 18
+        }
+      ]
+    },
+    {
+      "query_id": "CV2-F-XC-01",
+      "score_losses": [],
+      "multimodal_abstention": true,
+      "citation_valid": true,
+      "expected_documents": [
+        "Lecture06_Linear Systems.pdf",
+        "L5- Convolutional Neural Network.pdf"
+      ],
+      "retrieved_visual_units": [
+        {
+          "filename": "L5- Convolutional Neural Network.pdf",
+          "citation_unit": "page",
+          "unit_number": 24
+        },
+        {
+          "filename": "L5- Convolutional Neural Network.pdf",
+          "citation_unit": "page",
+          "unit_number": 51
+        },
+        {
+          "filename": "L5- Convolutional Neural Network.pdf",
+          "citation_unit": "page",
+          "unit_number": 14
+        },
+        {
+          "filename": "L5- Convolutional Neural Network.pdf",
+          "citation_unit": "page",
+          "unit_number": 19
+        },
+        {
+          "filename": "L5- Convolutional Neural Network.pdf",
+          "citation_unit": "page",
+          "unit_number": 54
+        }
+      ]
+    },
+    {
+      "query_id": "CV2-F-XC-02",
+      "score_losses": [
+        "correctness",
+        "relevance"
+      ],
+      "multimodal_abstention": true,
+      "citation_valid": true,
+      "expected_documents": [
+        "ML-10- Dimensionality Reduction (1).pdf",
+        "L9- Unsupervised Deep Learning(1).pdf"
+      ],
+      "retrieved_visual_units": [
+        {
+          "filename": "L9- Unsupervised Deep Learning(1).pdf",
+          "citation_unit": "page",
+          "unit_number": 16
+        },
+        {
+          "filename": "ML-10- Dimensionality Reduction (1).pdf",
+          "citation_unit": "page",
+          "unit_number": 26
+        },
+        {
+          "filename": "ML-10- Dimensionality Reduction (1).pdf",
+          "citation_unit": "page",
+          "unit_number": 36
+        },
+        {
+          "filename": "L9- Unsupervised Deep Learning(1).pdf",
+          "citation_unit": "page",
+          "unit_number": 19
+        },
+        {
+          "filename": "ML-10- Dimensionality Reduction (1).pdf",
+          "citation_unit": "page",
+          "unit_number": 37
+        }
+      ]
+    },
+    {
+      "query_id": "CV2-F-XC-04",
+      "score_losses": [
+        "faithfulness",
+        "relevance"
+      ],
+      "multimodal_abstention": true,
+      "citation_valid": true,
+      "expected_documents": [
+        "Lecture 4 - Non Ideal Op Amp(1).pdf",
+        "Lecture12_Fourier Transform 3.pdf"
+      ],
+      "retrieved_visual_units": [
+        {
+          "filename": "Lecture 2 (1).pdf",
+          "citation_unit": "page",
+          "unit_number": 5
+        },
+        {
+          "filename": "Lecture 4 - Non Ideal Op Amp(1).pdf",
+          "citation_unit": "page",
+          "unit_number": 2
+        },
+        {
+          "filename": "Lecture12_Fourier Transform 3.pdf",
+          "citation_unit": "page",
+          "unit_number": 5
+        },
+        {
+          "filename": "Lecture12_Fourier Transform 3.pdf",
+          "citation_unit": "page",
+          "unit_number": 6
+        },
+        {
+          "filename": "Lecture09_Fourier Series and LTI Systems.pdf",
+          "citation_unit": "page",
+          "unit_number": 16
+        }
+      ]
+    }
+  ],
+  "per_query": [
+    {
+      "query_id": "CV2-F-DS-04",
+      "courses": [
+        "Data Structures"
+      ],
+      "scores": {
+        "faithfulness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "correctness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "relevance": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        }
+      },
+      "text_only_abstention": false,
+      "multimodal_abstention": false,
+      "text_only_citation_valid": true,
+      "multimodal_citation_valid": true,
+      "visual_grounding_success": true,
+      "text_only_latency_seconds": 2.391074899933301,
+      "multimodal_latency_seconds": 3.315083699999377
+    },
+    {
+      "query_id": "CV2-F-DB-M01",
+      "courses": [
+        "Database Systems"
+      ],
+      "scores": {
+        "faithfulness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "correctness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "relevance": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        }
+      },
+      "text_only_abstention": false,
+      "multimodal_abstention": false,
+      "text_only_citation_valid": true,
+      "multimodal_citation_valid": true,
+      "visual_grounding_success": true,
+      "text_only_latency_seconds": 1.479174599982798,
+      "multimodal_latency_seconds": 2.3395028999075294
+    },
+    {
+      "query_id": "CV2-F-DL-03",
+      "courses": [
+        "Deep Learning"
+      ],
+      "scores": {
+        "faithfulness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "correctness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "relevance": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        }
+      },
+      "text_only_abstention": false,
+      "multimodal_abstention": false,
+      "text_only_citation_valid": true,
+      "multimodal_citation_valid": true,
+      "visual_grounding_success": true,
+      "text_only_latency_seconds": 1.9560933999018744,
+      "multimodal_latency_seconds": 3.0808700000634417
+    },
+    {
+      "query_id": "CV2-F-DL-04",
+      "courses": [
+        "Deep Learning"
+      ],
+      "scores": {
+        "faithfulness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "correctness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "relevance": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        }
+      },
+      "text_only_abstention": false,
+      "multimodal_abstention": false,
+      "text_only_citation_valid": true,
+      "multimodal_citation_valid": true,
+      "visual_grounding_success": true,
+      "text_only_latency_seconds": 1.5545357998926193,
+      "multimodal_latency_seconds": 3.318080299999565
+    },
+    {
+      "query_id": "CV2-F-EL-01",
+      "courses": [
+        "Electronics"
+      ],
+      "scores": {
+        "faithfulness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "correctness": {
+          "text_only": 1,
+          "multimodal": 5,
+          "delta": 4,
+          "outcome": "win"
+        },
+        "relevance": {
+          "text_only": 2,
+          "multimodal": 5,
+          "delta": 3,
+          "outcome": "win"
+        }
+      },
+      "text_only_abstention": true,
+      "multimodal_abstention": false,
+      "text_only_citation_valid": true,
+      "multimodal_citation_valid": true,
+      "visual_grounding_success": true,
+      "text_only_latency_seconds": 1.648051799973473,
+      "multimodal_latency_seconds": 3.268432099954225
+    },
+    {
+      "query_id": "CV2-F-EL-02",
+      "courses": [
+        "Electronics"
+      ],
+      "scores": {
+        "faithfulness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "correctness": {
+          "text_only": 4,
+          "multimodal": 5,
+          "delta": 1,
+          "outcome": "win"
+        },
+        "relevance": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        }
+      },
+      "text_only_abstention": false,
+      "multimodal_abstention": false,
+      "text_only_citation_valid": true,
+      "multimodal_citation_valid": true,
+      "visual_grounding_success": true,
+      "text_only_latency_seconds": 1.3631578999338672,
+      "multimodal_latency_seconds": 1.8805084000341594
+    },
+    {
+      "query_id": "CV2-F-EL-03",
+      "courses": [
+        "Electronics"
+      ],
+      "scores": {
+        "faithfulness": {
+          "text_only": 4,
+          "multimodal": 5,
+          "delta": 1,
+          "outcome": "win"
+        },
+        "correctness": {
+          "text_only": 4,
+          "multimodal": 5,
+          "delta": 1,
+          "outcome": "win"
+        },
+        "relevance": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        }
+      },
+      "text_only_abstention": false,
+      "multimodal_abstention": false,
+      "text_only_citation_valid": true,
+      "multimodal_citation_valid": true,
+      "visual_grounding_success": true,
+      "text_only_latency_seconds": 1.4726833999156952,
+      "multimodal_latency_seconds": 1.8302848000312224
+    },
+    {
+      "query_id": "CV2-F-EL-04",
+      "courses": [
+        "Electronics"
+      ],
+      "scores": {
+        "faithfulness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "correctness": {
+          "text_only": 1,
+          "multimodal": 5,
+          "delta": 4,
+          "outcome": "win"
+        },
+        "relevance": {
+          "text_only": 2,
+          "multimodal": 5,
+          "delta": 3,
+          "outcome": "win"
+        }
+      },
+      "text_only_abstention": true,
+      "multimodal_abstention": false,
+      "text_only_citation_valid": true,
+      "multimodal_citation_valid": true,
+      "visual_grounding_success": true,
+      "text_only_latency_seconds": 1.4664032999426126,
+      "multimodal_latency_seconds": 3.6230615000240505
+    },
+    {
+      "query_id": "CV2-F-EL-M01",
+      "courses": [
+        "Electronics"
+      ],
+      "scores": {
+        "faithfulness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "correctness": {
+          "text_only": 1,
+          "multimodal": 1,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "relevance": {
+          "text_only": 2,
+          "multimodal": 2,
+          "delta": 0,
+          "outcome": "tie"
+        }
+      },
+      "text_only_abstention": true,
+      "multimodal_abstention": true,
+      "text_only_citation_valid": true,
+      "multimodal_citation_valid": true,
+      "visual_grounding_success": false,
+      "text_only_latency_seconds": 1.5118706999346614,
+      "multimodal_latency_seconds": 2.312361799995415
+    },
+    {
+      "query_id": "CV2-F-LLM-04",
+      "courses": [
+        "Large Language Models"
+      ],
+      "scores": {
+        "faithfulness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "correctness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "relevance": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        }
+      },
+      "text_only_abstention": false,
+      "multimodal_abstention": false,
+      "text_only_citation_valid": true,
+      "multimodal_citation_valid": true,
+      "visual_grounding_success": true,
+      "text_only_latency_seconds": 1.523281899979338,
+      "multimodal_latency_seconds": 6.049340500030667
+    },
+    {
+      "query_id": "CV2-F-ML-01",
+      "courses": [
+        "Machine Learning"
+      ],
+      "scores": {
+        "faithfulness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "correctness": {
+          "text_only": 4,
+          "multimodal": 4,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "relevance": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        }
+      },
+      "text_only_abstention": false,
+      "multimodal_abstention": false,
+      "text_only_citation_valid": true,
+      "multimodal_citation_valid": true,
+      "visual_grounding_success": true,
+      "text_only_latency_seconds": 1.2430358999408782,
+      "multimodal_latency_seconds": 2.8690595999360085
+    },
+    {
+      "query_id": "CV2-F-ML-04",
+      "courses": [
+        "Machine Learning"
+      ],
+      "scores": {
+        "faithfulness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "correctness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "relevance": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        }
+      },
+      "text_only_abstention": false,
+      "multimodal_abstention": false,
+      "text_only_citation_valid": true,
+      "multimodal_citation_valid": true,
+      "visual_grounding_success": true,
+      "text_only_latency_seconds": 1.3253498000558466,
+      "multimodal_latency_seconds": 2.323262899997644
+    },
+    {
+      "query_id": "CV2-F-ML-M01",
+      "courses": [
+        "Machine Learning"
+      ],
+      "scores": {
+        "faithfulness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "correctness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "relevance": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        }
+      },
+      "text_only_abstention": false,
+      "multimodal_abstention": false,
+      "text_only_citation_valid": true,
+      "multimodal_citation_valid": true,
+      "visual_grounding_success": true,
+      "text_only_latency_seconds": 1.3970030000200495,
+      "multimodal_latency_seconds": 2.7852092999964952
+    },
+    {
+      "query_id": "CV2-F-NET-01",
+      "courses": [
+        "Networks"
+      ],
+      "scores": {
+        "faithfulness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "correctness": {
+          "text_only": 4,
+          "multimodal": 4,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "relevance": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        }
+      },
+      "text_only_abstention": false,
+      "multimodal_abstention": false,
+      "text_only_citation_valid": true,
+      "multimodal_citation_valid": true,
+      "visual_grounding_success": true,
+      "text_only_latency_seconds": 1.436662699910812,
+      "multimodal_latency_seconds": 2.2666040000040084
+    },
+    {
+      "query_id": "CV2-F-NET-03",
+      "courses": [
+        "Networks"
+      ],
+      "scores": {
+        "faithfulness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "correctness": {
+          "text_only": 4,
+          "multimodal": 4,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "relevance": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        }
+      },
+      "text_only_abstention": false,
+      "multimodal_abstention": false,
+      "text_only_citation_valid": true,
+      "multimodal_citation_valid": true,
+      "visual_grounding_success": true,
+      "text_only_latency_seconds": 1.7635340000269935,
+      "multimodal_latency_seconds": 2.5045400999952108
+    },
+    {
+      "query_id": "CV2-F-NET-04",
+      "courses": [
+        "Networks"
+      ],
+      "scores": {
+        "faithfulness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "correctness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "relevance": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        }
+      },
+      "text_only_abstention": false,
+      "multimodal_abstention": false,
+      "text_only_citation_valid": true,
+      "multimodal_citation_valid": true,
+      "visual_grounding_success": true,
+      "text_only_latency_seconds": 1.6307521999115124,
+      "multimodal_latency_seconds": 2.600370500003919
+    },
+    {
+      "query_id": "CV2-F-SS-01",
+      "courses": [
+        "Signals and Systems"
+      ],
+      "scores": {
+        "faithfulness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "correctness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "relevance": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        }
+      },
+      "text_only_abstention": false,
+      "multimodal_abstention": false,
+      "text_only_citation_valid": true,
+      "multimodal_citation_valid": true,
+      "visual_grounding_success": true,
+      "text_only_latency_seconds": 1.3772533000446856,
+      "multimodal_latency_seconds": 1.9850423000752926
+    },
+    {
+      "query_id": "CV2-F-SS-03",
+      "courses": [
+        "Signals and Systems"
+      ],
+      "scores": {
+        "faithfulness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "correctness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "relevance": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        }
+      },
+      "text_only_abstention": false,
+      "multimodal_abstention": false,
+      "text_only_citation_valid": true,
+      "multimodal_citation_valid": true,
+      "visual_grounding_success": true,
+      "text_only_latency_seconds": 1.5620569000020623,
+      "multimodal_latency_seconds": 1.6414510000031441
+    },
+    {
+      "query_id": "CV2-F-SS-04",
+      "courses": [
+        "Signals and Systems"
+      ],
+      "scores": {
+        "faithfulness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "correctness": {
+          "text_only": 1,
+          "multimodal": 1,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "relevance": {
+          "text_only": 2,
+          "multimodal": 2,
+          "delta": 0,
+          "outcome": "tie"
+        }
+      },
+      "text_only_abstention": true,
+      "multimodal_abstention": true,
+      "text_only_citation_valid": true,
+      "multimodal_citation_valid": true,
+      "visual_grounding_success": false,
+      "text_only_latency_seconds": 2.3448998000239953,
+      "multimodal_latency_seconds": 1.6234722000081092
+    },
+    {
+      "query_id": "CV2-F-SS-M01",
+      "courses": [
+        "Signals and Systems"
+      ],
+      "scores": {
+        "faithfulness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "correctness": {
+          "text_only": 4,
+          "multimodal": 5,
+          "delta": 1,
+          "outcome": "win"
+        },
+        "relevance": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        }
+      },
+      "text_only_abstention": false,
+      "multimodal_abstention": false,
+      "text_only_citation_valid": true,
+      "multimodal_citation_valid": true,
+      "visual_grounding_success": true,
+      "text_only_latency_seconds": 1.4913229000521824,
+      "multimodal_latency_seconds": 1.8624495000112802
+    },
+    {
+      "query_id": "CV2-F-SE-02",
+      "courses": [
+        "Software Engineering"
+      ],
+      "scores": {
+        "faithfulness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "correctness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "relevance": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        }
+      },
+      "text_only_abstention": false,
+      "multimodal_abstention": false,
+      "text_only_citation_valid": true,
+      "multimodal_citation_valid": true,
+      "visual_grounding_success": true,
+      "text_only_latency_seconds": 1.6829531999537721,
+      "multimodal_latency_seconds": 4.18870160006918
+    },
+    {
+      "query_id": "CV2-F-SE-03",
+      "courses": [
+        "Software Engineering"
+      ],
+      "scores": {
+        "faithfulness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "correctness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "relevance": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        }
+      },
+      "text_only_abstention": false,
+      "multimodal_abstention": false,
+      "text_only_citation_valid": true,
+      "multimodal_citation_valid": true,
+      "visual_grounding_success": true,
+      "text_only_latency_seconds": 1.6795324999839067,
+      "multimodal_latency_seconds": 5.16887549997773
+    },
+    {
+      "query_id": "CV2-F-XC-01",
+      "courses": [
+        "Signals and Systems",
+        "Deep Learning"
+      ],
+      "scores": {
+        "faithfulness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "correctness": {
+          "text_only": 1,
+          "multimodal": 1,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "relevance": {
+          "text_only": 2,
+          "multimodal": 2,
+          "delta": 0,
+          "outcome": "tie"
+        }
+      },
+      "text_only_abstention": true,
+      "multimodal_abstention": true,
+      "text_only_citation_valid": true,
+      "multimodal_citation_valid": true,
+      "visual_grounding_success": false,
+      "text_only_latency_seconds": 3.728078700019978,
+      "multimodal_latency_seconds": 3.1439008000306785
+    },
+    {
+      "query_id": "CV2-F-XC-02",
+      "courses": [
+        "Machine Learning",
+        "Deep Learning"
+      ],
+      "scores": {
+        "faithfulness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "correctness": {
+          "text_only": 5,
+          "multimodal": 1,
+          "delta": -4,
+          "outcome": "loss"
+        },
+        "relevance": {
+          "text_only": 5,
+          "multimodal": 2,
+          "delta": -3,
+          "outcome": "loss"
+        }
+      },
+      "text_only_abstention": false,
+      "multimodal_abstention": true,
+      "text_only_citation_valid": true,
+      "multimodal_citation_valid": true,
+      "visual_grounding_success": false,
+      "text_only_latency_seconds": 1.6433103999588639,
+      "multimodal_latency_seconds": 2.9663565000519156
+    },
+    {
+      "query_id": "CV2-F-XC-04",
+      "courses": [
+        "Electronics",
+        "Signals and Systems"
+      ],
+      "scores": {
+        "faithfulness": {
+          "text_only": 5,
+          "multimodal": 1,
+          "delta": -4,
+          "outcome": "loss"
+        },
+        "correctness": {
+          "text_only": 1,
+          "multimodal": 1,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "relevance": {
+          "text_only": 2,
+          "multimodal": 1,
+          "delta": -1,
+          "outcome": "loss"
+        }
+      },
+      "text_only_abstention": true,
+      "multimodal_abstention": true,
+      "text_only_citation_valid": true,
+      "multimodal_citation_valid": true,
+      "visual_grounding_success": false,
+      "text_only_latency_seconds": 1.3975478999782354,
+      "multimodal_latency_seconds": 1.8789093000814319
+    },
+    {
+      "query_id": "CV2-F-XC-05",
+      "courses": [
+        "Software Engineering",
+        "Database Systems"
+      ],
+      "scores": {
+        "faithfulness": {
+          "text_only": 5,
+          "multimodal": 5,
+          "delta": 0,
+          "outcome": "tie"
+        },
+        "correctness": {
+          "text_only": 1,
+          "multimodal": 5,
+          "delta": 4,
+          "outcome": "win"
+        },
+        "relevance": {
+          "text_only": 2,
+          "multimodal": 5,
+          "delta": 3,
+          "outcome": "win"
+        }
+      },
+      "text_only_abstention": true,
+      "multimodal_abstention": false,
+      "text_only_citation_valid": true,
+      "multimodal_citation_valid": true,
+      "visual_grounding_success": true,
+      "text_only_latency_seconds": 2.3945326999528334,
+      "multimodal_latency_seconds": 3.3720068000257015
+    }
+  ]
+}

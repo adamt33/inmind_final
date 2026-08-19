@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "model_version": "coursepilot-intent-bert-tiny-v1",
+  "dataset_sha256": "ab35660bd36cffa12ba480ffd28882aab0c3a82795c062138bd364b16311b2a7",
+  "evaluation_sha256": "e67fff275de3f683e24f1ab6152a31b70e9377d9837fbe5510a132767cde495d",
+  "evaluation_plan_sha256": "8cb74f510c21cb960adb83a50016bd4a0618a3201a1cede4e8f56329a311da3c",
+  "bonus_success_gate": {
+    "passed": true,
+    "real_transformer_fine_tuned": true,
+    "exposed_through_mcp": true,
+    "test_macro_f1": 0.9333333333333333,
+    "majority_macro_f1": 0.027777777777777776,
+    "meaningfully_outperforms_majority": true,
+    "safety_tests_passed": true
+  },
+  "production_advisory_gate": {
+    "passed": false,
+    "test_macro_f1_at_least_0_85": true,
+    "transformer_macro_f1_at_least_tfidf": true,
+    "minimum_per_class_recall_at_least_0_70": false,
+    "minimum_per_class_recall": 0.5,
+    "minimum_recall_class": "concept_explanation",
+    "explicit_visual_recall_at_least_0_85": true,
+    "tutor_scheduling_cross_confusions_at_most_1": true,
+    "p95_cpu_latency_at_most_500_ms": true,
+    "no_safety_regression": true,
+    "decision": "Keep as an evaluated, disabled-by-default shadow MCP bonus tool; do not use it for production routing."
+  }
+}

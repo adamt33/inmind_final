@@ -1,0 +1,269 @@
+{
+  "audited_required_only_and_useful_context_metrics": {
+    "breakdowns": {
+      "language": {
+        "arabic": {
+          "complete_evidence_rate": 0.6,
+          "mrr_at_10": 0.6,
+          "ndcg_at_5": 0.7839441578296376,
+          "precision_at_5": 0.16,
+          "query_count": 5,
+          "recall_at_5": 0.6,
+          "scope_note": "Recall and complete-evidence use the content-labeled required candidates in the saved top-10 pool. They are not claims about unobserved ranks or the full corpus.",
+          "useful_context_rate_at_5": 0.2
+        },
+        "english": {
+          "complete_evidence_rate": 0.7962962962962963,
+          "mrr_at_10": 0.7753086419753087,
+          "ndcg_at_5": 0.7890284120334673,
+          "precision_at_5": 0.2925925925925926,
+          "query_count": 54,
+          "recall_at_5": 0.875,
+          "scope_note": "Recall and complete-evidence use the content-labeled required candidates in the saved top-10 pool. They are not claims about unobserved ranks or the full corpus.",
+          "useful_context_rate_at_5": 0.5222222222222223
+        }
+      },
+      "source_scope": {
+        "cross_course": {
+          "complete_evidence_rate": 1.0,
+          "mrr_at_10": 0.6666666666666666,
+          "ndcg_at_5": 0.7690822558958073,
+          "precision_at_5": 0.36000000000000004,
+          "query_count": 5,
+          "recall_at_5": 1.0,
+          "scope_note": "Recall and complete-evidence use the content-labeled required candidates in the saved top-10 pool. They are not claims about unobserved ranks or the full corpus.",
+          "useful_context_rate_at_5": 0.48
+        },
+        "single_source": {
+          "complete_evidence_rate": 0.7674418604651163,
+          "mrr_at_10": 0.7779069767441861,
+          "ndcg_at_5": 0.8122497325130515,
+          "precision_at_5": 0.2744186046511628,
+          "query_count": 43,
+          "recall_at_5": 0.8488372093023255,
+          "scope_note": "Recall and complete-evidence use the content-labeled required candidates in the saved top-10 pool. They are not claims about unobserved ranks or the full corpus.",
+          "useful_context_rate_at_5": 0.5162790697674419
+        },
+        "within_course_multi_document": {
+          "complete_evidence_rate": 0.7272727272727273,
+          "mrr_at_10": 0.7348484848484849,
+          "ndcg_at_5": 0.7050095692195606,
+          "precision_at_5": 0.2727272727272727,
+          "query_count": 11,
+          "recall_at_5": 0.7954545454545454,
+          "scope_note": "Recall and complete-evidence use the content-labeled required candidates in the saved top-10 pool. They are not claims about unobserved ranks or the full corpus.",
+          "useful_context_rate_at_5": 0.4181818181818182
+        }
+      },
+      "visual_dependency": {
+        "non_visual": {
+          "complete_evidence_rate": 0.7058823529411765,
+          "mrr_at_10": 0.7362745098039216,
+          "ndcg_at_5": 0.7477976269369685,
+          "precision_at_5": 0.25882352941176473,
+          "query_count": 34,
+          "recall_at_5": 0.7892156862745098,
+          "scope_note": "Recall and complete-evidence use the content-labeled required candidates in the saved top-10 pool. They are not claims about unobserved ranks or the full corpus.",
+          "useful_context_rate_at_5": 0.4176470588235294
+        },
+        "visual": {
+          "complete_evidence_rate": 0.88,
+          "mrr_at_10": 0.7933333333333333,
+          "ndcg_at_5": 0.8440854289239398,
+          "precision_at_5": 0.312,
+          "query_count": 25,
+          "recall_at_5": 0.9366666666666666,
+          "scope_note": "Recall and complete-evidence use the content-labeled required candidates in the saved top-10 pool. They are not claims about unobserved ranks or the full corpus.",
+          "useful_context_rate_at_5": 0.6
+        }
+      }
+    },
+    "description": "Audited candidate relevance over saved global top-10 rankings; grade 2 is required, grade 1 is useful supporting context, and grade 0 is irrelevant.",
+    "overall": {
+      "complete_evidence_rate": 0.7796610169491526,
+      "mrr_at_10": 0.7604519774011299,
+      "ndcg_at_5": 0.7885975430331428,
+      "precision_at_5": 0.28135593220338984,
+      "query_count": 59,
+      "recall_at_5": 0.8516949152542372,
+      "scope_note": "Recall and complete-evidence use the content-labeled required candidates in the saved top-10 pool. They are not claims about unobserved ranks or the full corpus.",
+      "useful_context_rate_at_5": 0.49491525423728816
+    },
+    "recall_scope": "Recall and completeness use required candidates observed and content-labeled within the saved top-10 pool; they do not make claims about unobserved corpus units."
+  },
+  "calculation_mode": "offline_saved_rankings_only",
+  "original_strict_metrics": {
+    "breakdowns": {
+      "language": {
+        "arabic": {
+          "complete_evidence_rate": 1.0,
+          "mrr_at_10": 0.8666666666666667,
+          "ndcg_at_5": 0.8839441578296375,
+          "precision_at_5": 0.24000000000000002,
+          "query_count": 5,
+          "recall_at_5": 1.0
+        },
+        "english": {
+          "complete_evidence_rate": 0.7454545454545455,
+          "mrr_at_10": 0.7354545454545455,
+          "ndcg_at_5": 0.717417417116269,
+          "precision_at_5": 0.19636363636363638,
+          "query_count": 55,
+          "recall_at_5": 0.8272727272727273
+        }
+      },
+      "source_scope": {
+        "cross_course": {
+          "complete_evidence_rate": 0.2,
+          "mrr_at_10": 0.6166666666666667,
+          "ndcg_at_5": 0.4841973248980149,
+          "precision_at_5": 0.24000000000000002,
+          "query_count": 5,
+          "recall_at_5": 0.6
+        },
+        "single_source": {
+          "complete_evidence_rate": 0.9318181818181818,
+          "mrr_at_10": 0.7640151515151515,
+          "ndcg_at_5": 0.8007735827342759,
+          "precision_at_5": 0.18636363636363637,
+          "query_count": 44,
+          "recall_at_5": 0.9318181818181818
+        },
+        "within_course_multi_document": {
+          "complete_evidence_rate": 0.36363636363636365,
+          "mrr_at_10": 0.7348484848484849,
+          "ndcg_at_5": 0.5656958605222523,
+          "precision_at_5": 0.2363636363636364,
+          "query_count": 11,
+          "recall_at_5": 0.5909090909090909
+        }
+      },
+      "visual_dependency": {
+        "non_visual": {
+          "complete_evidence_rate": 0.7941176470588235,
+          "mrr_at_10": 0.7313725490196078,
+          "ndcg_at_5": 0.7228161456666091,
+          "precision_at_5": 0.19411764705882353,
+          "query_count": 34,
+          "recall_at_5": 0.8382352941176471
+        },
+        "visual": {
+          "complete_evidence_rate": 0.7307692307692307,
+          "mrr_at_10": 0.766025641025641,
+          "ndcg_at_5": 0.74238191453378,
+          "precision_at_5": 0.2076923076923077,
+          "query_count": 26,
+          "recall_at_5": 0.8461538461538461
+        }
+      }
+    },
+    "description": "Historical frozen labels over all 60 cases.",
+    "overall": {
+      "complete_evidence_rate": 0.7666666666666667,
+      "mrr_at_10": 0.7463888888888889,
+      "ndcg_at_5": 0.7312946455090498,
+      "precision_at_5": 0.2,
+      "query_count": 60,
+      "recall_at_5": 0.8416666666666667
+    }
+  },
+  "population": {
+    "corrected_text_only_case_count": 59,
+    "historical_case_count": 60,
+    "text_only_excluded_case_ids": [
+      "CV2-F-EL-01"
+    ]
+  },
+  "precision_at_5_ceiling_explanation": {
+    "corrected_text_only_label_density_ceiling": 0.2542372881355932,
+    "corrected_text_only_minimal_gold_units": 75,
+    "corrected_text_only_top_five_slots": 295,
+    "historical_label_density_ceiling": 0.25333333333333335,
+    "historical_minimal_gold_units": 76,
+    "historical_top_five_slots": 300,
+    "interpretation": "Strict Precision@5 counts only the small frozen set of authoritative units. A 20% strict score therefore does not imply that the other 80% of retrieved context is useless; useful-context rate separately counts directly helpful supporting units."
+  },
+  "retrieval_calls": 0,
+  "schema_version": "coursepilot-corpus-v2-corrected-retrieval-metrics-v1",
+  "strict_metrics_on_corrected_text_only_population": {
+    "breakdowns": {
+      "language": {
+        "arabic": {
+          "complete_evidence_rate": 1.0,
+          "mrr_at_10": 0.8666666666666667,
+          "ndcg_at_5": 0.8839441578296375,
+          "precision_at_5": 0.24000000000000002,
+          "query_count": 5,
+          "recall_at_5": 1.0
+        },
+        "english": {
+          "complete_evidence_rate": 0.7407407407407407,
+          "mrr_at_10": 0.7305555555555555,
+          "ndcg_at_5": 0.7121844063221259,
+          "precision_at_5": 0.1962962962962963,
+          "query_count": 54,
+          "recall_at_5": 0.8240740740740741
+        }
+      },
+      "source_scope": {
+        "cross_course": {
+          "complete_evidence_rate": 0.2,
+          "mrr_at_10": 0.6166666666666667,
+          "ndcg_at_5": 0.4841973248980149,
+          "precision_at_5": 0.24000000000000002,
+          "query_count": 5,
+          "recall_at_5": 0.6
+        },
+        "single_source": {
+          "complete_evidence_rate": 0.9302325581395349,
+          "mrr_at_10": 0.7585271317829457,
+          "ndcg_at_5": 0.7961404102397242,
+          "precision_at_5": 0.18604651162790697,
+          "query_count": 43,
+          "recall_at_5": 0.9302325581395349
+        },
+        "within_course_multi_document": {
+          "complete_evidence_rate": 0.36363636363636365,
+          "mrr_at_10": 0.7348484848484849,
+          "ndcg_at_5": 0.5656958605222523,
+          "precision_at_5": 0.2363636363636364,
+          "query_count": 11,
+          "recall_at_5": 0.5909090909090909
+        }
+      },
+      "visual_dependency": {
+        "non_visual": {
+          "complete_evidence_rate": 0.7941176470588235,
+          "mrr_at_10": 0.7313725490196078,
+          "ndcg_at_5": 0.7228161456666091,
+          "precision_at_5": 0.19411764705882353,
+          "query_count": 34,
+          "recall_at_5": 0.8382352941176471
+        },
+        "visual": {
+          "complete_evidence_rate": 0.72,
+          "mrr_at_10": 0.7566666666666667,
+          "ndcg_at_5": 0.7320771911151311,
+          "precision_at_5": 0.20800000000000002,
+          "query_count": 25,
+          "recall_at_5": 0.84
+        }
+      }
+    },
+    "description": "Original strict unit labels, excluding the visually answerable text-insufficient case.",
+    "overall": {
+      "complete_evidence_rate": 0.7627118644067796,
+      "mrr_at_10": 0.742090395480226,
+      "ndcg_at_5": 0.7267403174668303,
+      "precision_at_5": 0.2,
+      "query_count": 59,
+      "recall_at_5": 0.8389830508474576
+    }
+  },
+  "visual_case_handling": {
+    "multimodal_metrics": "eligible",
+    "query_id": "CV2-F-EL-01",
+    "reason": "page 4 is visually sufficient but indexed text does not preserve both relationships",
+    "text_only_metrics": "excluded"
+  }
+}

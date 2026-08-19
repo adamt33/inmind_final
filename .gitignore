@@ -1,0 +1,73 @@
+# Secrets and local environments
+.env
+evaluation/.env.qwen
+opencode.json
+data/google/
+credentials.json
+token.json
+.venv/
+.venv-qwen-asr/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+build/
+dist/
+
+# Test, coverage, and lint caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# IDE and operating-system files
+.idea/
+.vscode/
+Microsoft/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+~$*
+.pip-install.*
+
+# Generated data and private course material
+data/source_documents/*
+!data/source_documents/multilingual_smart_energy_notes.txt
+data/normalized_documents/
+data/uploads/
+data/extracted/
+data/chunks/
+data/qdrant/
+data/qdrant_corpus_v2_staging/
+data/corpus_v2_staging/
+data/docker_runtime/
+data/vision/
+data/multi_query/
+data/multimodal_runtime/
+data/document_routes.json
+data/page_images/
+data/rendered_pages/
+data/lab/
+*.pdf
+private_course_documents/
+private-course-documents/
+course_documents_private/
+
+# Local model weights and generated databases
+*.onnx
+*.safetensors
+!evaluation/models/coursepilot_intent_classifier_v1/model.safetensors
+*.sqlite
+*.sqlite3
+data/mastery.sqlite3
+
+# Private local ASR benchmark recordings
+evaluation/audio/asr_local_15/
+evaluation/runtime/

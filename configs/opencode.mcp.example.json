@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "coursepilot": {
+      "type": "local",
+      "command": ["python", "-m", "app.mcp_server"],
+      "enabled": true
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "experiment": "Exercise Generator Pedagogical Quality V1",
+  "timestamp": "2026-08-16T21:28:31.7357067+03:00",
+  "status": "failed_quality_gate_rolled_back",
+  "baseline": {
+    "exercise_generator_sha256": "6B05DDD946397677B333DA991E604EE61D26876329BF4BA1E18C7FA7AB41E100",
+    "exercise_generator_test_sha256": "18B26672506C9991D14D9B370C3EBE97ED2D6065BD42B94250A2BFC70B2C2A5C"
+  },
+  "candidate": {
+    "architecture": "immutable per-exercise blueprint with bounded pedagogical validation and one same-evidence semantic repair",
+    "signals_assignment_style_reused": false,
+    "signals_assignment_style_reason": "The available aggregate profile is coupled to the Exam Generator, so it was excluded from this bounded repair."
+  },
+  "deterministic_verification": {
+    "focused_exercise_generator": "44 passed",
+    "broad_regressions": "224 passed",
+    "complete_suite_candidate": "1275 passed, 3 skipped, 65 warnings",
+    "complete_suite_duration_seconds": 105.55,
+    "external_calls_during_tests": 0
+  },
+  "predeclared_live_cases": [
+    {
+      "case_id": "signals_inverse_fourier",
+      "request": "Generate three mixed exercises on the inverse Fourier transform for Signals and Systems.",
+      "status": "inconclusive",
+      "reason": "The isolated acceptance process was stopped before a response when its persistence isolation override was found missing. The request was not repeated."
+    },
+    {
+      "case_id": "signals_laplace",
+      "request": "Generate three mixed exercises on the Laplace transform for Signals and Systems.",
+      "status": "failed",
+      "exact_count": true,
+      "labels_and_progression": true,
+      "distinct_operations": true,
+      "citation_validation": true,
+      "failure_reasons": [
+        "The initial-condition explanation reduced differentiation to multiplication by s without the required initial-condition term.",
+        "The advanced hint told the student to review course materials instead of giving a useful first method."
+      ]
+    },
+    {
+      "case_id": "deep_learning_pooling",
+      "request": "Generate three mixed exercises on CNN pooling for Deep Learning.",
+      "status": "failed",
+      "exact_count": true,
+      "citation_validation": true,
+      "failure_reasons": [
+        "The intermediate item was labeled calculation but supplied no pooling kernel, stride, or computable output and asked only for a qualitative description.",
+        "The requested mixed progression was therefore not truthful in observable student work."
+      ]
+    },
+    {
+      "case_id": "database_normalization",
+      "request": "Generate three mixed exercises on database normalization for Database Systems.",
+      "status": "passed",
+      "exact_count": true,
+      "labels_and_progression": true,
+      "distinct_operations": true,
+      "citation_validation": true,
+      "question_answer_agreement": true,
+      "hint_usefulness": true,
+      "cross_course_leakage": false
+    }
+  ],
+  "quality_gate": {
+    "required_passing_sets": 3,
+    "passing_sets": 1,
+    "failed_sets": 2,
+    "inconclusive_sets": 1,
+    "passed": false,
+    "candidate_retained": false,
+    "transactional_rollback_completed": true
+  },
+  "before_after": {
+    "laplace_recall_heavy_pattern": "The candidate produced three distinct operations and real difficulty labels, but the set still failed because one answer was academically incomplete and one hint was pedagogically weak.",
+    "inverse_fourier_same_operation_pattern": "No valid after-result was obtained; the one attempt remained inconclusive and was not repeated."
+  },
+  "stored_content_policy": "No raw provider response, prompt, retrieved evidence text, credential, or personal path is stored."
+}

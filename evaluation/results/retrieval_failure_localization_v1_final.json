@@ -1,0 +1,341 @@
+{
+  "calls": {
+    "generation_or_provider_calls": 0,
+    "qdrant_read_only_retrievals": 60,
+    "query_embeddings": 60
+  },
+  "diagnostic_only": true,
+  "duplicate_slot_waste_case_count": 5,
+  "failure_category_summary": {
+    "candidate_generation_failure": {
+      "count": 1,
+      "denominator": 13,
+      "rate": 0.07692307692307693
+    },
+    "downstream_generation_or_abstention_failure": {
+      "count": 4,
+      "denominator": 10,
+      "rate": 0.4
+    },
+    "duplicate_slot_waste_any_top_five": {
+      "count": 5,
+      "denominator": 59,
+      "rate": 0.0847457627118644
+    },
+    "duplicate_slot_waste_as_dominant_failure": {
+      "count": 1,
+      "denominator": 13,
+      "rate": 0.07692307692307693
+    },
+    "extraction_chunk_quality_failure": {
+      "case": "CV2-F-EL-01",
+      "count": 1,
+      "denominator": 60,
+      "rate": 0.016666666666666666
+    },
+    "metadata_filter_failure": {
+      "count": 0,
+      "denominator": 13,
+      "rate": 0.0
+    },
+    "possible_benchmark_label_limitation": {
+      "count": 35,
+      "denominator": 59,
+      "rate": 0.5932203389830508
+    },
+    "query_formulation_failure": {
+      "count": 0,
+      "denominator": 13,
+      "rate": 0.0
+    },
+    "ranking_failure": {
+      "count": 11,
+      "denominator": 13,
+      "rate": 0.8461538461538461
+    }
+  },
+  "failure_counts": {
+    "candidate_generation_failure": 1,
+    "duplicate_slot_waste": 1,
+    "ranking_failure": 11
+  },
+  "historical_abstentions": {
+    "extraction_chunk_quality_failure": 1,
+    "generation_or_abstention_logic_failure": 4,
+    "historical_retrieval_changed_current_top5_complete": 1,
+    "ranking_failure": 4
+  },
+  "human_review_packet": {
+    "case_count": 20,
+    "csv": "evaluation/results/retrieval_failure_localization_v1_human_relevance_review.csv",
+    "grades_prefilled": false,
+    "json": "evaluation/results/retrieval_failure_localization_v1_human_relevance_review.json"
+  },
+  "hybrid": {
+    "candidate_failures_fixed": [],
+    "ranking_failures_fixed": [
+      "CV2-F-DB-03",
+      "CV2-F-SE-M01"
+    ],
+    "unchanged_count": 54,
+    "worsened": [
+      "CV2-F-NET-M01",
+      "CV2-F-XC-02",
+      "CV2-F-XC-05"
+    ]
+  },
+  "integrity": {
+    "benchmark_labels_modified": false,
+    "production_code_modified": false,
+    "protected_hashes_after": {
+      ".env": "8e1c1afd48c7b5cfa96c3fc077a72af4d42d25a34be208e8899c84f076956e4c",
+      "app/core/config.py": "3894e63b3cae1295ebbeabb287a6836549aa2896943f40d45fbc4e86b63423c1",
+      "app/document_routing.py": "10bc2d4252d3f0d18e84924e6aa873196420b102ad59af4f88b2bea336401f52",
+      "app/mcp_server.py": "049418ad74c65f664be4d9eae9c7ec668b456d0a620f05aec4c101f3a2f6ef56",
+      "app/retrieval_routing.py": "1155ec6d297794d6f388c32b544a31fff75a57a7400e8bd773e90af43a57d02d",
+      "app/vector_store.py": "3891e48a2f6062c77bf7752336aa97cc54ddaa9bb3a9b80f1fc505d366e70c74",
+      "data/corpus_v2_staging/chunks/*.json": "1003a2d3f8baf129aeb91a2135188ed22549c7ab29132791b4a9f87cd17a0137",
+      "data/corpus_v2_staging/extracted/*.json": "f086fbec33709fe7edb9aac7e75ab29b17a958e14c0837a0c70922372515612a",
+      "evaluation/datasets/coursepilot_corpus_v2_corrected_development_v1.json": "006085cb718bd4a935170a7bce5506a7c729f0b4ef855db42d97eb21602d5d77",
+      "evaluation/datasets/coursepilot_corpus_v2_formal_baseline.json": "fe4682ab445ad09be0b4ec61fe8a7094488b990404d0972b8c1fae3d7baee74b",
+      "evaluation/results/benchmark_quality_audit_v1.json": "21a05381993c4b9c87e0c828c8f484fb5d80110498e25be4271c76c89d41e7ce",
+      "evaluation/results/corpus_normalization_manifest.json": "cc666508bba168d539da7baba808261867a090152b9fd38c48278f9794bad041",
+      "evaluation/results/coursepilot_corpus_v2_corrected_development_v1_correction_log.json": "dbcfa13ace24b0faadda7fc72945617bd9b68479a8139767b21444523e023166",
+      "evaluation/results/coursepilot_corpus_v2_corrected_development_v1_manifest.json": "cbceb380b45354261ab6b45e4134c5b4236497b72e8f7781a0cd3ccab8187c97",
+      "evaluation/results/coursepilot_corpus_v2_corrected_development_v1_retrieval_metrics.json": "f82e3935b44a9328c39caa3e9e42f87536fb720008c28e4e96d7d4539ba61fae",
+      "evaluation/results/coursepilot_corpus_v2_corrected_development_v1_validation.json": "71aa9557e0800423884cf358933e958ae2a260449068c60529e7fe1aceb98d1b",
+      "evaluation/results/coursepilot_corpus_v2_manifest.json": "51b5fc84da9fbcadbf4d31d022801c771ae9bee8c4ee59498e16eb27ffbaa598",
+      "evaluation/results/coursepilot_corpus_v2_retrieval_baseline.json": "e34dd1e4434a9897da5bde1e06bc9fa30f5d183d2d4d5916b1b8459557c9d2b0",
+      "evaluation/results/coursepilot_corpus_v2_retrieval_baseline_scored.json": "fbe5e24d341851686226b4eb049ad64341b93471a6a45133f46a00a57a57d6b8",
+      "evaluation/results/coursepilot_v2_generation_outputs.jsonl": "87b610d7fff2c17b3753a5929ebfba79dcd9d58fcabf9deb3ccc1c659d687802",
+      "evaluation/results/hybrid_bm25_v1_aggregate_comparison.json": "1984c5b3fdbfafc058dd5de9920e03c6b9600e1b8ce89e0d93ef19d439a130db",
+      "evaluation/results/hybrid_bm25_v1_cases.json": "a8ef2f301945923f5eca2b9c280b1284dfcaf5d6cf4530c6b2fc1ce1cf8cff10",
+      "evaluation/results/hybrid_bm25_v1_contribution_analysis.json": "7b7663ce224c8dade7f9d762226c673a6ea6e7db0f3b422783017a03d6a7aaa0",
+      "evaluation/results/hybrid_bm25_v1_final_decision.json": "106efb469906367adaff143ff29b6453ced282249dcbb4d286045c76af5c8d08",
+      "evaluation/results/parent_neighbor_expansion_v1_final.json": "7d73131d37b40ad50cf72293ee920c3aabe5c41fb2fcbbe685616d6d9ebd8c6b"
+    },
+    "protected_hashes_before": {
+      ".env": "8e1c1afd48c7b5cfa96c3fc077a72af4d42d25a34be208e8899c84f076956e4c",
+      "app/core/config.py": "3894e63b3cae1295ebbeabb287a6836549aa2896943f40d45fbc4e86b63423c1",
+      "app/document_routing.py": "10bc2d4252d3f0d18e84924e6aa873196420b102ad59af4f88b2bea336401f52",
+      "app/mcp_server.py": "049418ad74c65f664be4d9eae9c7ec668b456d0a620f05aec4c101f3a2f6ef56",
+      "app/retrieval_routing.py": "1155ec6d297794d6f388c32b544a31fff75a57a7400e8bd773e90af43a57d02d",
+      "app/vector_store.py": "3891e48a2f6062c77bf7752336aa97cc54ddaa9bb3a9b80f1fc505d366e70c74",
+      "data/corpus_v2_staging/chunks/*.json": "1003a2d3f8baf129aeb91a2135188ed22549c7ab29132791b4a9f87cd17a0137",
+      "data/corpus_v2_staging/extracted/*.json": "f086fbec33709fe7edb9aac7e75ab29b17a958e14c0837a0c70922372515612a",
+      "evaluation/datasets/coursepilot_corpus_v2_corrected_development_v1.json": "006085cb718bd4a935170a7bce5506a7c729f0b4ef855db42d97eb21602d5d77",
+      "evaluation/datasets/coursepilot_corpus_v2_formal_baseline.json": "fe4682ab445ad09be0b4ec61fe8a7094488b990404d0972b8c1fae3d7baee74b",
+      "evaluation/results/benchmark_quality_audit_v1.json": "21a05381993c4b9c87e0c828c8f484fb5d80110498e25be4271c76c89d41e7ce",
+      "evaluation/results/corpus_normalization_manifest.json": "cc666508bba168d539da7baba808261867a090152b9fd38c48278f9794bad041",
+      "evaluation/results/coursepilot_corpus_v2_corrected_development_v1_correction_log.json": "dbcfa13ace24b0faadda7fc72945617bd9b68479a8139767b21444523e023166",
+      "evaluation/results/coursepilot_corpus_v2_corrected_development_v1_manifest.json": "cbceb380b45354261ab6b45e4134c5b4236497b72e8f7781a0cd3ccab8187c97",
+      "evaluation/results/coursepilot_corpus_v2_corrected_development_v1_retrieval_metrics.json": "f82e3935b44a9328c39caa3e9e42f87536fb720008c28e4e96d7d4539ba61fae",
+      "evaluation/results/coursepilot_corpus_v2_corrected_development_v1_validation.json": "71aa9557e0800423884cf358933e958ae2a260449068c60529e7fe1aceb98d1b",
+      "evaluation/results/coursepilot_corpus_v2_manifest.json": "51b5fc84da9fbcadbf4d31d022801c771ae9bee8c4ee59498e16eb27ffbaa598",
+      "evaluation/results/coursepilot_corpus_v2_retrieval_baseline.json": "e34dd1e4434a9897da5bde1e06bc9fa30f5d183d2d4d5916b1b8459557c9d2b0",
+      "evaluation/results/coursepilot_corpus_v2_retrieval_baseline_scored.json": "fbe5e24d341851686226b4eb049ad64341b93471a6a45133f46a00a57a57d6b8",
+      "evaluation/results/coursepilot_v2_generation_outputs.jsonl": "87b610d7fff2c17b3753a5929ebfba79dcd9d58fcabf9deb3ccc1c659d687802",
+      "evaluation/results/hybrid_bm25_v1_aggregate_comparison.json": "1984c5b3fdbfafc058dd5de9920e03c6b9600e1b8ce89e0d93ef19d439a130db",
+      "evaluation/results/hybrid_bm25_v1_cases.json": "a8ef2f301945923f5eca2b9c280b1284dfcaf5d6cf4530c6b2fc1ce1cf8cff10",
+      "evaluation/results/hybrid_bm25_v1_contribution_analysis.json": "7b7663ce224c8dade7f9d762226c673a6ea6e7db0f3b422783017a03d6a7aaa0",
+      "evaluation/results/hybrid_bm25_v1_final_decision.json": "106efb469906367adaff143ff29b6453ced282249dcbb4d286045c76af5c8d08",
+      "evaluation/results/parent_neighbor_expansion_v1_final.json": "7d73131d37b40ad50cf72293ee920c3aabe5c41fb2fcbbe685616d6d9ebd8c6b"
+    },
+    "protected_hashes_unchanged": true,
+    "qdrant_fingerprints_after": {
+      "coursepilot_corpus_v2_arabic_bge_m3": {
+        "collection_name": "coursepilot_corpus_v2_arabic_bge_m3",
+        "distance": "Cosine",
+        "point_count": 21,
+        "safe_payload_fingerprint_sha256": "ed0830608cfb06a1b0a68059b39869de3ab4c19842e75e29471173197005e8d2",
+        "vector_dimension": 1024
+      },
+      "coursepilot_corpus_v2_nomic": {
+        "collection_name": "coursepilot_corpus_v2_nomic",
+        "distance": "Cosine",
+        "point_count": 4092,
+        "safe_payload_fingerprint_sha256": "bdd729d647931c2c3de03d70fb4ff307f737fc012c2451f18e6ae9b55add3c1f",
+        "vector_dimension": 768
+      }
+    },
+    "qdrant_fingerprints_before": {
+      "coursepilot_corpus_v2_arabic_bge_m3": {
+        "collection_name": "coursepilot_corpus_v2_arabic_bge_m3",
+        "distance": "Cosine",
+        "point_count": 21,
+        "safe_payload_fingerprint_sha256": "ed0830608cfb06a1b0a68059b39869de3ab4c19842e75e29471173197005e8d2",
+        "vector_dimension": 1024
+      },
+      "coursepilot_corpus_v2_nomic": {
+        "collection_name": "coursepilot_corpus_v2_nomic",
+        "distance": "Cosine",
+        "point_count": 4092,
+        "safe_payload_fingerprint_sha256": "bdd729d647931c2c3de03d70fb4ff307f737fc012c2451f18e6ae9b55add3c1f",
+        "vector_dimension": 768
+      }
+    },
+    "qdrant_fingerprints_unchanged": true
+  },
+  "latency_ms": {
+    "mean": 3728.0894333333335,
+    "median": 3644.118,
+    "p95": 4304.19
+  },
+  "population": {
+    "excluded_text_case": "CV2-F-EL-01",
+    "integrity": 60,
+    "text_metrics": 59
+  },
+  "possible_benchmark_label_limitation_count": 35,
+  "recommendation": {
+    "evidence": {
+      "complete_evidence_at_5": 46,
+      "dominant_incomplete_case_counts": {
+        "candidate_generation_failure": 1,
+        "duplicate_slot_waste": 1,
+        "ranking_failure": 11
+      },
+      "duplicate_waste_cases": 5,
+      "historical_abstentions_with_exact_context_gold": 4,
+      "oracle_complete_evidence_from_top_20": 53,
+      "oracle_complete_evidence_from_top_50": 58
+    },
+    "experiment": "cross-encoder reranking experiment over the unchanged dense top-20 pool",
+    "rationale": "Gold candidate generation succeeds below rank five and the saved oracle pool has material complete-evidence headroom."
+  },
+  "retrieval": {
+    "at_10": {
+      "complete_evidence_cases": 47,
+      "complete_evidence_rate": 0.7966101694915254,
+      "precision": 0.10677966101694916,
+      "query_count": 59,
+      "recall": 0.8898305084745762
+    },
+    "at_20": {
+      "complete_evidence_cases": 53,
+      "complete_evidence_rate": 0.8983050847457628,
+      "precision": 0.05847457627118644,
+      "query_count": 59,
+      "recall": 0.940677966101695
+    },
+    "at_5": {
+      "complete_evidence_cases": 46,
+      "complete_evidence_rate": 0.7796610169491526,
+      "precision": 0.20677966101694917,
+      "query_count": 59,
+      "recall": 0.864406779661017
+    },
+    "at_50": {
+      "complete_evidence_cases": 58,
+      "complete_evidence_rate": 0.9830508474576272,
+      "precision": 0.025084745762711864,
+      "query_count": 59,
+      "recall": 0.9915254237288136
+    },
+    "oracle_from_top_20": {
+      "complete_evidence_cases": 53,
+      "complete_evidence_rate": 0.8983050847457628,
+      "precision_at_5": 0.23389830508474577,
+      "query_count": 59,
+      "recall_at_5": 0.940677966101695
+    },
+    "oracle_from_top_50": {
+      "complete_evidence_cases": 58,
+      "complete_evidence_rate": 0.9830508474576272,
+      "precision_at_5": 0.25084745762711863,
+      "query_count": 59,
+      "recall_at_5": 0.9915254237288136
+    },
+    "query_count": 59
+  },
+  "schema_version": "coursepilot-retrieval-failure-localization-v1-final",
+  "status": "PASS",
+  "strict_precision": {
+    "achieved_fraction_of_ceiling": 0.864406779661017,
+    "actual_strict_precision_at_5": 0.20677966101694917,
+    "query_count": 59,
+    "theoretical_strict_precision_at_5_ceiling": 0.2542372881355932
+  },
+  "ten_most_informative_cases": [
+    {
+      "complete_at_5": false,
+      "complete_at_50": false,
+      "failure_class": "candidate_generation_failure",
+      "historical_abstention": false,
+      "hybrid_changed": true,
+      "query_id": "CV2-F-ML-M01"
+    },
+    {
+      "complete_at_5": true,
+      "complete_at_50": true,
+      "failure_class": "retrieval_complete_at_5",
+      "historical_abstention": true,
+      "hybrid_changed": false,
+      "query_id": "CV2-F-EL-01"
+    },
+    {
+      "complete_at_5": false,
+      "complete_at_50": true,
+      "failure_class": "duplicate_slot_waste",
+      "historical_abstention": false,
+      "hybrid_changed": true,
+      "query_id": "CV2-F-NET-M01"
+    },
+    {
+      "complete_at_5": false,
+      "complete_at_50": true,
+      "failure_class": "ranking_failure",
+      "historical_abstention": true,
+      "hybrid_changed": true,
+      "query_id": "CV2-F-EL-M01"
+    },
+    {
+      "complete_at_5": false,
+      "complete_at_50": true,
+      "failure_class": "ranking_failure",
+      "historical_abstention": true,
+      "hybrid_changed": true,
+      "query_id": "CV2-F-SS-04"
+    },
+    {
+      "complete_at_5": false,
+      "complete_at_50": true,
+      "failure_class": "ranking_failure",
+      "historical_abstention": true,
+      "hybrid_changed": true,
+      "query_id": "CV2-F-XC-01"
+    },
+    {
+      "complete_at_5": false,
+      "complete_at_50": true,
+      "failure_class": "ranking_failure",
+      "historical_abstention": true,
+      "hybrid_changed": true,
+      "query_id": "CV2-F-XC-04"
+    },
+    {
+      "complete_at_5": false,
+      "complete_at_50": true,
+      "failure_class": "ranking_failure",
+      "historical_abstention": false,
+      "hybrid_changed": true,
+      "query_id": "CV2-F-DB-03"
+    },
+    {
+      "complete_at_5": false,
+      "complete_at_50": true,
+      "failure_class": "ranking_failure",
+      "historical_abstention": false,
+      "hybrid_changed": true,
+      "query_id": "CV2-F-SE-M01"
+    },
+    {
+      "complete_at_5": false,
+      "complete_at_50": true,
+      "failure_class": "ranking_failure",
+      "historical_abstention": false,
+      "hybrid_changed": true,
+      "query_id": "CV2-F-DB-M01"
+    }
+  ]
+}

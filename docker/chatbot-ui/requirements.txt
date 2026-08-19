@@ -1,0 +1,8 @@
+google-genai==2.14.0
+httpx==0.28.1
+langchain-mcp-adapters==0.3.1
+langgraph==1.2.10
+mcp==1.29.0
+pydantic==2.13.4
+pydantic-settings==2.14.2
+streamlit==1.61.1

@@ -1,0 +1,64 @@
+{
+  "dataset_sha256": "d937382f3dea73f3750a393189e9b4d3b000f9fb01e5b9a22d4c729534ad671e",
+  "evaluation_role": "one-time untouched final retrieval holdout",
+  "freeze_sha256": "4d2387df26b739c826d3a389d61d07c9be7fe51b846e3ec2e5db00f645b5c500",
+  "metric_policy": {
+    "binary_relevance_rule": "A unique retrieved unit is relevant only when its content directly supports at least one required fact or supplies necessary definitional, explanatory, or derivational context needed to form the source-verified answer. Merely sharing the topic is insufficient.",
+    "blind_judging_rule": "After the final retriever is frozen and run once, Codex will judge each saved top-five unit against this policy without seeing configuration identity or retrieval scores.",
+    "complete_evidence": "all frozen required facts are covered within the top five",
+    "course_purity": "fraction of top-five units whose canonical course is one of the expected courses",
+    "duplicate_rule": "Only the first occurrence of an identical canonical unit can count as relevant; later duplicates are wasted positions.",
+    "headline_precision_name": "AI-judged contextual Precision@5",
+    "mrr": "reciprocal rank of the first contextually relevant unit",
+    "ndcg_at_5": "binary contextual relevance at ranks one through five",
+    "precision_denominator": "five positions per query; an absent result is irrelevant",
+    "publication": "all per-result binary relevance decisions and concise evidence-based reasons must be saved",
+    "recall_at_5": "fraction of frozen required facts directly covered by at least one top-five unit"
+  },
+  "metric_policy_sha256": "1c70c884db4590b0e3dbab031e06087bda12a793a2123497f46c7c72c2dfc239",
+  "no_post_result_tuning": true,
+  "production_source_sha256_before": {
+    "app/core/config.py": "3894e63b3cae1295ebbeabb287a6836549aa2896943f40d45fbc4e86b63423c1",
+    "app/document_routing.py": "10bc2d4252d3f0d18e84924e6aa873196420b102ad59af4f88b2bea336401f52",
+    "app/mcp_server.py": "049418ad74c65f664be4d9eae9c7ec668b456d0a620f05aec4c101f3a2f6ef56",
+    "app/vector_store.py": "3891e48a2f6062c77bf7752336aa97cc54ddaa9bb3a9b80f1fc505d366e70c74"
+  },
+  "qdrant_before": {
+    "coursepilot_corpus_v2_arabic_bge_m3": {
+      "collection_name": "coursepilot_corpus_v2_arabic_bge_m3",
+      "distance": "Cosine",
+      "point_count": 21,
+      "safe_payload_fingerprint_sha256": "ed0830608cfb06a1b0a68059b39869de3ab4c19842e75e29471173197005e8d2",
+      "vector_dimension": 1024
+    },
+    "coursepilot_corpus_v2_nomic": {
+      "collection_name": "coursepilot_corpus_v2_nomic",
+      "distance": "Cosine",
+      "point_count": 4092,
+      "safe_payload_fingerprint_sha256": "bdd729d647931c2c3de03d70fb4ff307f737fc012c2451f18e6ae9b55add3c1f",
+      "vector_dimension": 768
+    }
+  },
+  "question_count": 60,
+  "retrieval_contract": {
+    "arabic_course": {
+      "collection": "coursepilot_corpus_v2_arabic_bge_m3",
+      "model": "bge-m3:latest",
+      "query_prefix": ""
+    },
+    "bm25": false,
+    "boundary": "production MCP retrieve_course_evidence implementation",
+    "cross_course_filter": null,
+    "multi_query": false,
+    "non_arabic": {
+      "collection": "coursepilot_corpus_v2_nomic",
+      "model": "nomic-embed-text:latest",
+      "query_prefix": "search_query: "
+    },
+    "parent_neighbor": false,
+    "reranker": null,
+    "single_course_filter": "frozen primary course",
+    "top_k": 5
+  },
+  "schema_version": "coursepilot-retrieval-final-holdout-v1-execution-configuration"
+}

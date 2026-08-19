@@ -1,0 +1,2 @@
+nomic-embed-text:latest
+bge-m3:latest

@@ -1,0 +1,168 @@
+{
+  "fact_to_evidence_mapping": {
+    "all_cases_mapped": true,
+    "mapping_policy": "one verified required fact to its exact frozen authoritative unit",
+    "multi_evidence_cases_mapped": 16
+  },
+  "independent_review": {
+    "case_count": 15,
+    "decisions_per_case": 4,
+    "description": "Independent review completed while blinded to benchmark correction output.",
+    "labels_path": "evaluation/benchmark_quality_manual_labels_v1_completed.csv",
+    "labels_sha256": "7536965e380318509ad5b27ab16af22a5516ced35b56b44102b5e26ced6e3691",
+    "rows": [
+      {
+        "case_id": "CV2-F-AR-02",
+        "gold_evidence_complete": "yes",
+        "notes": "The Arabic question is clear, and the cited section explicitly supports the contrast between objective and subjective narration.",
+        "question_valid": "yes",
+        "reference_answer_correct": "yes",
+        "required_facts_complete": "yes"
+      },
+      {
+        "case_id": "CV2-F-CP-02",
+        "gold_evidence_complete": "yes",
+        "notes": "The lecture directly states that Math methods are static and callable through the class name without an object.",
+        "question_valid": "yes",
+        "reference_answer_correct": "yes",
+        "required_facts_complete": "yes"
+      },
+      {
+        "case_id": "CV2-F-CP-M01",
+        "gold_evidence_complete": "yes",
+        "notes": "The two cited sources jointly cover encapsulation's external services and the abstract methods implemented from a Java interface.",
+        "question_valid": "yes",
+        "reference_answer_correct": "yes",
+        "required_facts_complete": "yes"
+      },
+      {
+        "case_id": "CV2-F-DS-04",
+        "gold_evidence_complete": "yes",
+        "notes": "The cited slide explicitly gives both the queue-based method and the A, B, C, D, E, F visit order.",
+        "question_valid": "yes",
+        "reference_answer_correct": "yes",
+        "required_facts_complete": "yes"
+      },
+      {
+        "case_id": "CV2-F-DB-M01",
+        "gold_evidence_complete": "yes",
+        "notes": "The reference answer is incomplete because it does not explicitly name the destination table. The cited rule says the many-side primary key is copied as a foreign key into the one-side table.",
+        "question_valid": "yes",
+        "reference_answer_correct": "no",
+        "required_facts_complete": "yes"
+      },
+      {
+        "case_id": "CV2-F-DL-M01",
+        "gold_evidence_complete": "yes",
+        "notes": "The two cited pages jointly support the repeated-multiplication cause of vanishing gradients and the LSTM memory-cell and gate remedy.",
+        "question_valid": "yes",
+        "reference_answer_correct": "yes",
+        "required_facts_complete": "yes"
+      },
+      {
+        "case_id": "CV2-F-EL-01",
+        "gold_evidence_complete": "no",
+        "notes": "The academic question and facts are valid, but the frozen indexed excerpt is layout-corrupted and does not preserve the Rs-to-zero and Rs-to-infinity relations. The gold unit is not self-sufficient as stored.",
+        "question_valid": "yes",
+        "reference_answer_correct": "yes",
+        "required_facts_complete": "yes"
+      },
+      {
+        "case_id": "CV2-F-LLM-04",
+        "gold_evidence_complete": "yes",
+        "notes": "The cited page explicitly presents the full RAG sequence from ingestion and chunking through grounded generation.",
+        "question_valid": "yes",
+        "reference_answer_correct": "yes",
+        "required_facts_complete": "yes"
+      },
+      {
+        "case_id": "CV2-F-ML-M01",
+        "gold_evidence_complete": "yes",
+        "notes": "The two cited pages jointly support K-means distortion minimization and Ward linkage's minimum-WCSS-increase merge rule.",
+        "question_valid": "yes",
+        "reference_answer_correct": "yes",
+        "required_facts_complete": "yes"
+      },
+      {
+        "case_id": "CV2-F-NET-03",
+        "gold_evidence_complete": "yes",
+        "notes": "The CRC slide directly supports sender divisibility by G and receiver detection from a nonzero remainder.",
+        "question_valid": "yes",
+        "reference_answer_correct": "yes",
+        "required_facts_complete": "yes"
+      },
+      {
+        "case_id": "CV2-F-SS-04",
+        "gold_evidence_complete": "yes",
+        "notes": "The source clearly shows that the identical algebraic transform is distinguished by opposite regions of convergence.",
+        "question_valid": "yes",
+        "reference_answer_correct": "yes",
+        "required_facts_complete": "yes"
+      },
+      {
+        "case_id": "CV2-F-SE-M01",
+        "gold_evidence_complete": "yes",
+        "notes": "The Waterfall and Agile sources jointly support late discovery versus iterative feedback and response to change.",
+        "question_valid": "yes",
+        "reference_answer_correct": "yes",
+        "required_facts_complete": "yes"
+      },
+      {
+        "case_id": "CV2-F-XC-01",
+        "gold_evidence_complete": "yes",
+        "notes": "The two course sources correctly distinguish continuous-time convolution from learned sliding CNN filters and feature maps.",
+        "question_valid": "yes",
+        "reference_answer_correct": "yes",
+        "required_facts_complete": "yes"
+      },
+      {
+        "case_id": "CV2-F-XC-03",
+        "gold_evidence_complete": "yes",
+        "notes": "The Transformer and LSTM sources jointly support attention without recurrence, sequential LSTM processing, limited parallelism, and the time and memory trade-off.",
+        "question_valid": "yes",
+        "reference_answer_correct": "yes",
+        "required_facts_complete": "yes"
+      },
+      {
+        "case_id": "CV2-F-XC-05",
+        "gold_evidence_complete": "yes",
+        "notes": "The two cited sources clearly define UML multiplicity and ER min/max cardinality as related relationship-count constraints.",
+        "question_valid": "yes",
+        "reference_answer_correct": "yes",
+        "required_facts_complete": "yes"
+      }
+    ]
+  },
+  "material_corrections": [
+    {
+      "action": "completed_the_lecture_specific_mapping_direction",
+      "corrected_value": "For an (x,n)-(x,1) binary relationship, the primary key of the table produced from the (x,n) participant is duplicated as a foreign key in the table produced from the (x,1) participant.",
+      "field": "concise_reference_answer",
+      "query_id": "CV2-F-DB-M01"
+    },
+    {
+      "action": "qualified_as_visual_only_for_required_relationships",
+      "field": "gold_evidence_status",
+      "query_id": "CV2-F-EL-01",
+      "visual_inspection": {
+        "document": "Lecture 1(1) (1).pdf",
+        "finding": "The lower-right note clearly states Thevenin Rs approaches zero and Norton Rs approaches infinity, both ideally.",
+        "indexed_text_diagnostic": {
+          "infinity_relationship_preserved": false,
+          "model_names_present": true,
+          "native_text_characters": 2511,
+          "relationship_arrows_preserved": false
+        },
+        "multimodal_evaluation": "eligible",
+        "page": 4,
+        "text_only_evaluation": "excluded"
+      }
+    }
+  ],
+  "metadata_added_to_all_cases": [
+    "language",
+    "answerability",
+    "source_scope"
+  ],
+  "schema_version": "coursepilot-corpus-v2-correction-log-v1"
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "expected_rows": 26,
+  "rows_in_denominator": 26,
+  "valid_rows": 26,
+  "invalid_rows": 0,
+  "dimensions": {
+    "faithfulness": {
+      "mean": 4.846153846153846,
+      "distribution": {
+        "1": 1,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 25
+      }
+    },
+    "correctness": {
+      "mean": 4.115384615384615,
+      "distribution": {
+        "1": 5,
+        "2": 0,
+        "3": 0,
+        "4": 3,
+        "5": 18
+      }
+    },
+    "relevance": {
+      "mean": 4.384615384615385,
+      "distribution": {
+        "1": 1,
+        "2": 4,
+        "3": 0,
+        "4": 0,
+        "5": 21
+      }
+    }
+  },
+  "abstention_count": 5,
+  "calls": 27,
+  "retries": 1,
+  "usage": {
+    "input_tokens": 226357,
+    "output_tokens": 6397,
+    "total_tokens": 232754
+  },
+  "latency_seconds": {
+    "mean": 12.274617138461998,
+    "median": 9.668944700038992,
+    "p95": 14.734070600010455
+  },
+  "estimated_cost_usd": 0.100778,
+  "provider_capability": {
+    "model": "qwen3.7-plus-2026-05-26",
+    "region": "Singapore",
+    "image_input": true,
+    "structured_output_non_thinking": true,
+    "verified_from_official_model_documentation": true
+  }
+}

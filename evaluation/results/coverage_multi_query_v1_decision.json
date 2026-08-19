@@ -1,0 +1,343 @@
+{
+  "comparison": {
+    "breakdowns": {
+      "all_academic": {
+        "baseline": {
+          "case_count": 33,
+          "complete_evidence_success_count": 21,
+          "complete_evidence_success_rate": 0.6363636363636364,
+          "course_purity_at_5": 1.0,
+          "latency_seconds": {
+            "mean": 0.36207942424242423,
+            "median": 0.239505,
+            "p95": 1.036302
+          },
+          "mrr_at_10": 0.7383838383838384,
+          "precision_at_5": 0.2181818181818182,
+          "recall_at_5": 0.7878787878787878,
+          "wrong_course_evidence_count": 0
+        },
+        "candidate": {
+          "case_count": 33,
+          "complete_evidence_success_count": 21,
+          "complete_evidence_success_rate": 0.6363636363636364,
+          "course_purity_at_5": 1.0,
+          "latency_seconds": {
+            "mean": 2.0301367575757574,
+            "median": 1.900632,
+            "p95": 3.007768
+          },
+          "mrr_at_10": 0.7383838383838384,
+          "precision_at_5": 0.2181818181818182,
+          "recall_at_5": 0.7878787878787878,
+          "wrong_course_evidence_count": 0
+        },
+        "delta": {
+          "mrr_at_10": 0.0,
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "cross_course": {
+        "baseline": {
+          "case_count": 5,
+          "complete_evidence_success_count": 1,
+          "complete_evidence_success_rate": 0.2,
+          "course_purity_at_5": 1.0,
+          "latency_seconds": {
+            "mean": 0.2306534,
+            "median": 0.231877,
+            "p95": 0.237258
+          },
+          "mrr_at_10": 0.6166666666666667,
+          "precision_at_5": 0.24000000000000002,
+          "recall_at_5": 0.6,
+          "wrong_course_evidence_count": 0
+        },
+        "candidate": {
+          "case_count": 5,
+          "complete_evidence_success_count": 1,
+          "complete_evidence_success_rate": 0.2,
+          "course_purity_at_5": 1.0,
+          "latency_seconds": {
+            "mean": 1.8110888,
+            "median": 1.814037,
+            "p95": 1.945506
+          },
+          "mrr_at_10": 0.6166666666666667,
+          "precision_at_5": 0.24000000000000002,
+          "recall_at_5": 0.6,
+          "wrong_course_evidence_count": 0
+        },
+        "delta": {
+          "mrr_at_10": 0.0,
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "single_source_controls": {
+        "baseline": {
+          "case_count": 11,
+          "complete_evidence_success_count": 11,
+          "complete_evidence_success_rate": 1,
+          "course_purity_at_5": 1.0,
+          "latency_seconds": {
+            "mean": 0.5775000909090909,
+            "median": 0.245194,
+            "p95": 3.13678
+          },
+          "mrr_at_10": 0.7954545454545454,
+          "precision_at_5": 0.2,
+          "recall_at_5": 1.0,
+          "wrong_course_evidence_count": 0
+        },
+        "candidate": {
+          "case_count": 11,
+          "complete_evidence_success_count": 11,
+          "complete_evidence_success_rate": 1,
+          "course_purity_at_5": 1.0,
+          "latency_seconds": {
+            "mean": 2.172194272727273,
+            "median": 2.020503,
+            "p95": 3.007768
+          },
+          "mrr_at_10": 0.7954545454545454,
+          "precision_at_5": 0.2,
+          "recall_at_5": 1.0,
+          "wrong_course_evidence_count": 0
+        },
+        "delta": {
+          "mrr_at_10": 0.0,
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "source_answerable_abstention": {
+        "baseline": {
+          "case_count": 10,
+          "complete_evidence_success_count": 6,
+          "complete_evidence_success_rate": 0.6,
+          "course_purity_at_5": 1.0,
+          "latency_seconds": {
+            "mean": 0.2671855,
+            "median": 0.25225549999999997,
+            "p95": 0.350606
+          },
+          "mrr_at_10": 0.7083333333333334,
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.75,
+          "wrong_course_evidence_count": 0
+        },
+        "candidate": {
+          "case_count": 10,
+          "complete_evidence_success_count": 6,
+          "complete_evidence_success_rate": 0.6,
+          "course_purity_at_5": 1.0,
+          "latency_seconds": {
+            "mean": 2.0240423,
+            "median": 1.925208,
+            "p95": 3.034347
+          },
+          "mrr_at_10": 0.7083333333333334,
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.75,
+          "wrong_course_evidence_count": 0
+        },
+        "delta": {
+          "mrr_at_10": 0.0,
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "within_course_multi_document": {
+        "baseline": {
+          "case_count": 11,
+          "complete_evidence_success_count": 4,
+          "complete_evidence_success_rate": 0.36363636363636365,
+          "course_purity_at_5": 1.0,
+          "latency_seconds": {
+            "mean": 0.24594909090909092,
+            "median": 0.238754,
+            "p95": 0.314664
+          },
+          "mrr_at_10": 0.7303030303030303,
+          "precision_at_5": 0.2545454545454546,
+          "recall_at_5": 0.6363636363636364,
+          "wrong_course_evidence_count": 0
+        },
+        "candidate": {
+          "case_count": 11,
+          "complete_evidence_success_count": 4,
+          "complete_evidence_success_rate": 0.36363636363636365,
+          "course_purity_at_5": 1.0,
+          "latency_seconds": {
+            "mean": 1.9213993636363638,
+            "median": 1.69453,
+            "p95": 2.805984
+          },
+          "mrr_at_10": 0.7303030303030303,
+          "precision_at_5": 0.2545454545454546,
+          "recall_at_5": 0.6363636363636364,
+          "wrong_course_evidence_count": 0
+        },
+        "delta": {
+          "mrr_at_10": 0.0,
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0
+        }
+      }
+    },
+    "case_changes": {
+      "improved": 0,
+      "unchanged": 33,
+      "worsened": 0
+    },
+    "evidence_gain_origin": {
+      "already_present_in_baseline_top_5": 36,
+      "newly_retrieved_from_absent_top_20": 0,
+      "selected_from_original_ranks_6_to_20": 0
+    },
+    "planner": {
+      "calls": 66,
+      "completion_tokens": 0,
+      "cost_basis": "not captured for the configured Gemini preview model",
+      "estimated_cost_usd": null,
+      "fallbacks": 33,
+      "multi_query_plans": 0,
+      "prompt_tokens": 0,
+      "retries": 33,
+      "single_query_plans": 33,
+      "successes": 0,
+      "total_tokens": 0
+    },
+    "qdrant_mutations": 0,
+    "retrieval_calls": 66
+  },
+  "decision": "not_promoted_feature_retained_disabled",
+  "diagnostic": {
+    "implementation_gate": {
+      "minimum_cases": 3,
+      "observed_cases": 12,
+      "passed": true
+    },
+    "latency_seconds": {
+      "mean": 0.5083026363636364,
+      "median": 0.289666,
+      "p95": 1.412815
+    },
+    "plausibly_addressable_case_count": 12,
+    "required_evidence_classification": {
+      "absent_top_20": 6,
+      "present_ranks_6_to_20": 7,
+      "present_top_5": 25
+    },
+    "strata": {
+      "all_unique_cases": {
+        "case_count": 22,
+        "complete_evidence_at_20": 16,
+        "complete_evidence_at_5": 10,
+        "coverage_or_selection_weakness_cases": 12
+      },
+      "cross_course": {
+        "case_count": 5,
+        "complete_evidence_at_20": 3,
+        "complete_evidence_at_5": 1,
+        "coverage_or_selection_weakness_cases": 4
+      },
+      "single_source": {
+        "case_count": 6,
+        "complete_evidence_at_20": 5,
+        "complete_evidence_at_5": 5,
+        "coverage_or_selection_weakness_cases": 1
+      },
+      "source_answerable_abstention": {
+        "case_count": 10,
+        "complete_evidence_at_20": 7,
+        "complete_evidence_at_5": 6,
+        "coverage_or_selection_weakness_cases": 4
+      },
+      "within_course_multi_document": {
+        "case_count": 11,
+        "complete_evidence_at_20": 8,
+        "complete_evidence_at_5": 4,
+        "coverage_or_selection_weakness_cases": 7
+      }
+    }
+  },
+  "gates": {
+    "complex_complete_evidence_gain": {
+      "observed": 0,
+      "passed": false,
+      "required": 2
+    },
+    "cross_course_leakage": {
+      "maximum": 0,
+      "observed": 0,
+      "passed": true
+    },
+    "false_abstention_recoveries": {
+      "observed": null,
+      "passed": false,
+      "required": 3,
+      "status": "not_evaluated_because_retrieval_gate_failed"
+    },
+    "negative_refusal_preservation": {
+      "observed_candidate": null,
+      "passed": false,
+      "preserved_baseline_passed": 9,
+      "required": 9,
+      "status": "candidate_not_evaluated_because_retrieval_gate_failed"
+    },
+    "single_source_recall_regression": {
+      "maximum": 0.02,
+      "observed": 0.0,
+      "passed": true
+    },
+    "within_course_multi_document_recall_delta": {
+      "observed": 0.0,
+      "passed": false,
+      "required": 0.1
+    }
+  },
+  "generation_safety_evaluation": {
+    "citation_and_academic_judging": "not measured",
+    "false_abstention_recovery": "not measured",
+    "generation_calls": 0,
+    "status": "not_run_because_retrieval_gate_failed"
+  },
+  "input_sha256": {
+    "evaluation/results/coursepilot_negative_refusal_v1_results.json": "209969fe7bd723e9dad7055f5a9f069d675c0578c61b448d8cf45104191fbc44",
+    "evaluation/results/coverage_multi_query_diagnostic_v1.json": "1c328402cf20e3ae4042f0e0cfc7b4893a97865500ad56823ee34d5b54e6c9d7",
+    "evaluation/results/coverage_multi_query_v1_retrieval.json": "20115dea2a2e3161debd5912c1620a1fcab117e502fb79b243f8b35e7101192a",
+    "evaluation/results/coverage_multi_query_v1_retrieval_network_retry.json": "c7021022a44477e6d9753dc5f98059e950dcff47db1acd10a62cf2c7e175f866"
+  },
+  "manual_acceptance": "not_authorized_by_promotion_gates",
+  "planner_execution": {
+    "bounded_technical_retries": 33,
+    "estimated_cost_usd": null,
+    "primary_calls": 33,
+    "primary_failure_categories": {
+      "ConnectError": 33
+    },
+    "retry_failure_categories": {
+      "ClientError": 33
+    },
+    "successful_plans": 0,
+    "tokens": "not captured because no request produced a valid response",
+    "total_calls": 66
+  },
+  "preservation": {
+    "calendar_gmail_tutorconnect_calls": 0,
+    "environment_file_changes": 0,
+    "qdrant_mutations": 0,
+    "source_document_changes": 0
+  },
+  "production_default": false,
+  "provider_compatibility": {
+    "diagnosis": "Gemini request schema included unsupported additionalProperties",
+    "offline_repair": "provider wire schema now removes additionalProperties while canonical Pydantic validation remains strict",
+    "post_repair_live_calls": 0,
+    "status": "offline_repaired_but_not_re_evaluated"
+  },
+  "schema_version": "coverage-multi-query-decision-v1"
+}

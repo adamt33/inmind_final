@@ -1,0 +1,2227 @@
+{
+  "schema_version": 1,
+  "name": "CoursePilot Corpus v2 formal held-out baseline",
+  "purpose": "Frozen formal retrieval/generation benchmark constructed before observing candidate performance.",
+  "construction_policy": {
+    "qdrant_queried": false,
+    "retrieval_results_observed": false,
+    "questions_tuned_for_embedding_model": false,
+    "external_model_calls": 0,
+    "source_of_truth": "Frozen canonical academic files and authoritative page/slide/section units from Corpus v2.",
+    "smoke_questions_reused": false
+  },
+  "corpus_manifest": {
+    "path": "evaluation/results/coursepilot_corpus_v2_manifest.json",
+    "sha256": "51b5fc84da9fbcadbf4d31d022801c771ae9bee8c4ee59498e16eb27ffbaa598"
+  },
+  "counts": {
+    "total": 60,
+    "single_source": 44,
+    "within_course_multi_document": 11,
+    "cross_course": 5
+  },
+  "questions": [
+    {
+      "query_id": "CV2-F-AR-01",
+      "question": "ما الوظائف التي يؤديها الوصف داخل النص الروائي؟",
+      "question_type": "single_source_direct",
+      "expected_courses": [
+        "Arabic Narrative Elements"
+      ],
+      "expected_document_ids": [
+        "cp2-60c77206-a7ef-5ddd-afa1-a82fb6c4e9c6"
+      ],
+      "expected_filenames": [
+        "الفضاء-الوصف-الحبكة-المنظور (3).docx"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-60c77206-a7ef-5ddd-afa1-a82fb6c4e9c6",
+          "filename": "الفضاء-الوصف-الحبكة-المنظور (3).docx",
+          "course": "Arabic Narrative Elements",
+          "source_course": "Arabic Narrative Elements",
+          "citation_unit": "section",
+          "unit_number": 1
+        }
+      ],
+      "reference_factual_claims": [
+        "الوصف يؤدي وظائف واقعية ومعرفية وسردية وجمالية وإيقاعية."
+      ],
+      "concise_reference_answer": "يمنح الوصف النص وظيفة واقعية ومعرفية وسردية وجمالية وإيقاعية؛ فهو يقدّم العالم والشخصيات ويزوّد القارئ بالمعلومات ويساعد الحبكة ويصنع الإيقاع.",
+      "visual_dependency": false,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "easy",
+      "verification_notes": "القائمة الخماسية واردة صراحة في قسم وظائف الوصف."
+    },
+    {
+      "query_id": "CV2-F-AR-02",
+      "question": "كيف يختلف السرد الموضوعي عن السرد الذاتي في مقدار معرفة القارئ بالأحداث والشخصيات؟",
+      "question_type": "single_source_paraphrased",
+      "expected_courses": [
+        "Arabic Narrative Elements"
+      ],
+      "expected_document_ids": [
+        "cp2-80e8c832-9abc-586d-957c-8aea778f04e3"
+      ],
+      "expected_filenames": [
+        "المدخل إلى الفنّ القصصيّ (4) (AutoRecovered).docx"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-80e8c832-9abc-586d-957c-8aea778f04e3",
+          "filename": "المدخل إلى الفنّ القصصيّ (4) (AutoRecovered).docx",
+          "course": "Arabic Narrative Elements",
+          "source_course": "Arabic Narrative Elements",
+          "citation_unit": "section",
+          "unit_number": 1
+        }
+      ],
+      "reference_factual_claims": [
+        "في السرد الموضوعي يكون الكاتب مطلعًا على كل شيء، بينما لا تُقدّم الأحداث في السرد الذاتي إلا من زاوية الراوي وتأويله."
+      ],
+      "concise_reference_answer": "السرد الموضوعي يتيح عرضًا أوسع من راوٍ مطلع، أما السرد الذاتي فيقيّد الأحداث بزاوية الراوي وتأويله الذي يقدّمه للقارئ.",
+      "visual_dependency": false,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "medium",
+      "verification_notes": "القسم يعرّف نمطي السرد الموضوعي والذاتي ويقارن زاوية المعرفة فيهما."
+    },
+    {
+      "query_id": "CV2-F-AR-03",
+      "question": "لماذا يمكن قراءة الأقصوصة عادةً في جلسة واحدة، وما السمات البنيوية التي تحقق ذلك؟",
+      "question_type": "single_source_technical",
+      "expected_courses": [
+        "Arabic Narrative Elements"
+      ],
+      "expected_document_ids": [
+        "cp2-80e8c832-9abc-586d-957c-8aea778f04e3"
+      ],
+      "expected_filenames": [
+        "المدخل إلى الفنّ القصصيّ (4) (AutoRecovered).docx"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-80e8c832-9abc-586d-957c-8aea778f04e3",
+          "filename": "المدخل إلى الفنّ القصصيّ (4) (AutoRecovered).docx",
+          "course": "Arabic Narrative Elements",
+          "source_course": "Arabic Narrative Elements",
+          "citation_unit": "section",
+          "unit_number": 1
+        }
+      ],
+      "reference_factual_claims": [
+        "الأقصوصة قصيرة وتركز على حادث واحد وعقدة واحدة وموضوع واحد وشخصيات قليلة وتقتصد في التفاصيل."
+      ],
+      "concise_reference_answer": "لأنها تبني حدثًا وعقدة وموضوعًا واحدًا بشخصيات محدودة واقتصاد في التفاصيل، فتظل قصيرة بما يسمح بقراءتها في جلسة واحدة.",
+      "visual_dependency": false,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "medium",
+      "verification_notes": "تعريف الأقصوصة وسماتها مجتمعة في القسم نفسه."
+    },
+    {
+      "query_id": "CV2-F-AR-04",
+      "question": "إذا أراد الراوي تسريع سنوات من الحكاية أو إبطاء لحظة حوارية، فما التقنيات الزمنية المناسبة؟",
+      "question_type": "single_source_challenging",
+      "expected_courses": [
+        "Arabic Narrative Elements"
+      ],
+      "expected_document_ids": [
+        "cp2-a7def064-f58f-5df0-b3c5-50e5c141a1ba"
+      ],
+      "expected_filenames": [
+        "عناصر السّرد(1) (2)(1).docx"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-a7def064-f58f-5df0-b3c5-50e5c141a1ba",
+          "filename": "عناصر السّرد(1) (2)(1).docx",
+          "course": "Arabic Narrative Elements",
+          "source_course": "Arabic Narrative Elements",
+          "citation_unit": "section",
+          "unit_number": 1
+        }
+      ],
+      "reference_factual_claims": [
+        "الخلاصة والحذف يسرعان السرد، بينما المشهد والوقفة يبطئانه أو يعطلانه."
+      ],
+      "concise_reference_answer": "يستخدم الخلاصة أو الحذف لتسريع الزمن، والمشهد لعرض الحوار بتفصيل والوقفة لإبطاء السرد عبر الوصف.",
+      "visual_dependency": false,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "hard",
+      "verification_notes": "قسم المدة يقسم التقنيات الأربع إلى تسريع وإبطاء مع تعريف كل تقنية."
+    },
+    {
+      "query_id": "CV2-F-AR-M01",
+      "question": "كيف تتكامل زاوية الراوي مع التبئير في تحديد ما يعرفه القارئ عن الشخصية؟",
+      "question_type": "within_course_multi_document",
+      "expected_courses": [
+        "Arabic Narrative Elements"
+      ],
+      "expected_document_ids": [
+        "cp2-80e8c832-9abc-586d-957c-8aea778f04e3",
+        "cp2-60c77206-a7ef-5ddd-afa1-a82fb6c4e9c6"
+      ],
+      "expected_filenames": [
+        "المدخل إلى الفنّ القصصيّ (4) (AutoRecovered).docx",
+        "الفضاء-الوصف-الحبكة-المنظور (3).docx"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-80e8c832-9abc-586d-957c-8aea778f04e3",
+          "filename": "المدخل إلى الفنّ القصصيّ (4) (AutoRecovered).docx",
+          "course": "Arabic Narrative Elements",
+          "source_course": "Arabic Narrative Elements",
+          "citation_unit": "section",
+          "unit_number": 1
+        },
+        {
+          "document_id": "cp2-60c77206-a7ef-5ddd-afa1-a82fb6c4e9c6",
+          "filename": "الفضاء-الوصف-الحبكة-المنظور (3).docx",
+          "course": "Arabic Narrative Elements",
+          "source_course": "Arabic Narrative Elements",
+          "citation_unit": "section",
+          "unit_number": 1
+        }
+      ],
+      "reference_factual_claims": [
+        "السرد الذاتي يقدّم الأحداث من زاوية الراوي.",
+        "التبئير الخارجي يجعل الراوي أقل معرفة من الشخصية، والداخلي يحصر علمه بما تعرفه الشخصية."
+      ],
+      "concise_reference_answer": "زاوية الراوي تحدد مصدر عرض الأحداث، بينما يحدد التبئير مقدار المعرفة المتاحة: الخارجي يكتم الداخل، والداخلي يلازم معرفة الشخصية.",
+      "visual_dependency": false,
+      "multi_document": true,
+      "cross_course": false,
+      "difficulty": "hard",
+      "verification_notes": "تم التحقق من تعريف السرد الذاتي في مدخل الفن القصصي ومن درجات التبئير في وثيقة الفضاء والمنظور."
+    },
+    {
+      "query_id": "CV2-F-CP-01",
+      "question": "What is a Java interface, and what contract does it establish for a class?",
+      "question_type": "single_source_direct",
+      "expected_courses": [
+        "Computer Programming"
+      ],
+      "expected_document_ids": [
+        "cp2-f4947b1a-bf49-531f-88ab-b867f069f79b"
+      ],
+      "expected_filenames": [
+        "COE211_Lecture14_Spr24.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-f4947b1a-bf49-531f-88ab-b867f069f79b",
+          "filename": "COE211_Lecture14_Spr24.pdf",
+          "course": "Computer Programming",
+          "source_course": "Computer Programming",
+          "citation_unit": "page",
+          "unit_number": 1
+        }
+      ],
+      "reference_factual_claims": [
+        "A Java interface is a collection of abstract methods and constants.",
+        "It establishes methods that an implementing class must provide."
+      ],
+      "concise_reference_answer": "A Java interface declares abstract operations and constants, defining the method contract that implementing classes must satisfy.",
+      "visual_dependency": false,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "easy",
+      "verification_notes": "Slide 1 defines interfaces and their role explicitly."
+    },
+    {
+      "query_id": "CV2-F-CP-02",
+      "question": "Why can Math.cos or Math.sqrt be called without first constructing a Math object?",
+      "question_type": "single_source_paraphrased",
+      "expected_courses": [
+        "Computer Programming"
+      ],
+      "expected_document_ids": [
+        "cp2-2aaf95bc-fd4a-5eda-aadf-d303b771412d"
+      ],
+      "expected_filenames": [
+        "COE211_Lecture7.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-2aaf95bc-fd4a-5eda-aadf-d303b771412d",
+          "filename": "COE211_Lecture7.pdf",
+          "course": "Computer Programming",
+          "source_course": "Computer Programming",
+          "citation_unit": "page",
+          "unit_number": 8
+        }
+      ],
+      "reference_factual_claims": [
+        "Math methods are static and can be invoked through the class name without an object instance."
+      ],
+      "concise_reference_answer": "They are static methods, so Java invokes them through the Math class name rather than an instantiated object.",
+      "visual_dependency": false,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "medium",
+      "verification_notes": "Slide 8 connects static methods directly to class-name invocation."
+    },
+    {
+      "query_id": "CV2-F-CP-03",
+      "question": "What happens when Java evaluates an array access whose index is outside the valid range?",
+      "question_type": "single_source_technical",
+      "expected_courses": [
+        "Computer Programming"
+      ],
+      "expected_document_ids": [
+        "cp2-7fd9975c-116c-5e60-9c8e-8296497b160f"
+      ],
+      "expected_filenames": [
+        "COE211_Lecture15.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-7fd9975c-116c-5e60-9c8e-8296497b160f",
+          "filename": "COE211_Lecture15.pdf",
+          "course": "Computer Programming",
+          "source_course": "Computer Programming",
+          "citation_unit": "page",
+          "unit_number": 15
+        }
+      ],
+      "reference_factual_claims": [
+        "Java checks an array index whenever an element is referenced.",
+        "An out-of-bounds index causes an exception."
+      ],
+      "concise_reference_answer": "Java performs automatic bounds checking and issues an out-of-bounds exception when the index is invalid.",
+      "visual_dependency": false,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "medium",
+      "verification_notes": "Slide 15 gives the height[index] bounds-checking example."
+    },
+    {
+      "query_id": "CV2-F-CP-04",
+      "question": "A variable holds an object rather than a primitive value. What does that variable actually identify, and how are the object's services invoked?",
+      "question_type": "single_source_challenging",
+      "expected_courses": [
+        "Computer Programming"
+      ],
+      "expected_document_ids": [
+        "cp2-fa7d4698-1b6b-5275-99aa-848a1877d294"
+      ],
+      "expected_filenames": [
+        "COE211_Lecture6.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-fa7d4698-1b6b-5275-99aa-848a1877d294",
+          "filename": "COE211_Lecture6.pdf",
+          "course": "Computer Programming",
+          "source_course": "Computer Programming",
+          "citation_unit": "page",
+          "unit_number": 4
+        }
+      ],
+      "reference_factual_claims": [
+        "An object reference variable points to the created object's location in memory.",
+        "The dot operator accesses its methods."
+      ],
+      "concise_reference_answer": "It stores a reference to the object's memory location, and the dot operator is used to invoke the object's methods.",
+      "visual_dependency": false,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "hard",
+      "verification_notes": "Slide 4 describes an object reference and dot-operator method access."
+    },
+    {
+      "query_id": "CV2-F-CP-M01",
+      "question": "How do encapsulation and a Java interface hide implementation choices while preserving usable services?",
+      "question_type": "within_course_multi_document",
+      "expected_courses": [
+        "Computer Programming"
+      ],
+      "expected_document_ids": [
+        "cp2-456d924c-6064-5a19-b974-8cc4a808e70c",
+        "cp2-f4947b1a-bf49-531f-88ab-b867f069f79b"
+      ],
+      "expected_filenames": [
+        "COE211_Lecture9_0m1asyT.pdf",
+        "COE211_Lecture14_Spr24.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-456d924c-6064-5a19-b974-8cc4a808e70c",
+          "filename": "COE211_Lecture9_0m1asyT.pdf",
+          "course": "Computer Programming",
+          "source_course": "Computer Programming",
+          "citation_unit": "page",
+          "unit_number": 22
+        },
+        {
+          "document_id": "cp2-f4947b1a-bf49-531f-88ab-b867f069f79b",
+          "filename": "COE211_Lecture14_Spr24.pdf",
+          "course": "Computer Programming",
+          "source_course": "Computer Programming",
+          "citation_unit": "page",
+          "unit_number": 1
+        }
+      ],
+      "reference_factual_claims": [
+        "Encapsulation separates internal variables/methods from the external services an object provides.",
+        "An interface declares abstract methods that implementing classes provide."
+      ],
+      "concise_reference_answer": "Encapsulation hides an object's internal representation behind services; an interface formalizes the externally required operations without supplying their bodies.",
+      "visual_dependency": false,
+      "multi_document": true,
+      "cross_course": false,
+      "difficulty": "hard",
+      "verification_notes": "The encapsulation slide distinguishes internal and external views; the interface slide defines the abstract method contract."
+    },
+    {
+      "query_id": "CV2-F-DS-01",
+      "question": "How is a singly linked list connected, and what marks the end of the list?",
+      "question_type": "single_source_direct",
+      "expected_courses": [
+        "Data Structures"
+      ],
+      "expected_document_ids": [
+        "cp2-e1879738-7fd2-5908-94c5-077fc8e732fb"
+      ],
+      "expected_filenames": [
+        "COE312_Lecture13.pptx"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-e1879738-7fd2-5908-94c5-077fc8e732fb",
+          "filename": "COE312_Lecture13.pptx",
+          "course": "Data Structures",
+          "source_course": "Data structures",
+          "citation_unit": "slide",
+          "unit_number": 4
+        }
+      ],
+      "reference_factual_claims": [
+        "Nodes are self-referential objects connected by reference links.",
+        "The last node's link is null."
+      ],
+      "concise_reference_answer": "Reference links connect self-referential nodes from the head onward, and a null link in the last node marks the end.",
+      "visual_dependency": false,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "easy",
+      "verification_notes": "Slide 4 defines the node links, head/tail access, and null terminal link."
+    },
+    {
+      "query_id": "CV2-F-DS-02",
+      "question": "What determines the removal order in Java's PriorityQueue, and how can that ordering be changed?",
+      "question_type": "single_source_paraphrased",
+      "expected_courses": [
+        "Data Structures"
+      ],
+      "expected_document_ids": [
+        "cp2-5a1cc1c3-b70d-553b-acc1-0bc8c4a51889"
+      ],
+      "expected_filenames": [
+        "COE312_Lecture7.pptx"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-5a1cc1c3-b70d-553b-acc1-0bc8c4a51889",
+          "filename": "COE312_Lecture7.pptx",
+          "course": "Data Structures",
+          "source_course": "Data structures",
+          "citation_unit": "slide",
+          "unit_number": 8
+        }
+      ],
+      "reference_factual_claims": [
+        "PriorityQueue uses natural ascending order by default.",
+        "Comparator can define a different ordering."
+      ],
+      "concise_reference_answer": "It uses natural order by default; supplying Comparator rules changes the ordering.",
+      "visual_dependency": false,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "medium",
+      "verification_notes": "Slide 8 states both the natural-order default and Comparator alternative."
+    },
+    {
+      "query_id": "CV2-F-DS-03",
+      "question": "In the recursive binary-search pseudocode, how are the bounds changed after comparing A[mid] with the key?",
+      "question_type": "single_source_technical",
+      "expected_courses": [
+        "Data Structures"
+      ],
+      "expected_document_ids": [
+        "cp2-745fa6ea-d7c8-54d5-a2e0-906a9a5e4d77"
+      ],
+      "expected_filenames": [
+        "COE312_lecture10.pptx"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-745fa6ea-d7c8-54d5-a2e0-906a9a5e4d77",
+          "filename": "COE312_lecture10.pptx",
+          "course": "Data Structures",
+          "source_course": "Data structures",
+          "citation_unit": "slide",
+          "unit_number": 6
+        }
+      ],
+      "reference_factual_claims": [
+        "If A[mid] is greater than the key, recursion uses start through mid-1.",
+        "Otherwise it uses mid+1 through end; equality returns true and end <= start returns false."
+      ],
+      "concise_reference_answer": "Equality returns true; a larger midpoint value recurses on [start, mid-1], otherwise on [mid+1, end], with the terminal bound check returning false.",
+      "visual_dependency": false,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "medium",
+      "verification_notes": "Slide 6 contains the complete recursive binary-search branches."
+    },
+    {
+      "query_id": "CV2-F-DS-04",
+      "question": "Which auxiliary structure makes level-order binary-tree traversal iterative, and what visit order is shown?",
+      "question_type": "single_source_challenging",
+      "expected_courses": [
+        "Data Structures"
+      ],
+      "expected_document_ids": [
+        "cp2-739835da-0e69-53fc-8c4d-8ecd2a13751f"
+      ],
+      "expected_filenames": [
+        "COE312_Lecture16.pptx"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-739835da-0e69-53fc-8c4d-8ecd2a13751f",
+          "filename": "COE312_Lecture16.pptx",
+          "course": "Data Structures",
+          "source_course": "Data structures",
+          "citation_unit": "slide",
+          "unit_number": 3
+        }
+      ],
+      "reference_factual_claims": [
+        "Breadth-first/level-order traversal uses a queue.",
+        "The shown order is A, B, C, D, E, F."
+      ],
+      "concise_reference_answer": "A queue supports the iterative level-order traversal, producing A, B, C, D, E, F in the shown tree.",
+      "visual_dependency": true,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "hard",
+      "verification_notes": "Slide 3 pairs the tree layout with the queue-based traversal sequence."
+    },
+    {
+      "query_id": "CV2-F-DS-M01",
+      "question": "How can a linked-list implementation provide queue operations, and how does that differ from the ordering policy of PriorityQueue?",
+      "question_type": "within_course_multi_document",
+      "expected_courses": [
+        "Data Structures"
+      ],
+      "expected_document_ids": [
+        "cp2-e1879738-7fd2-5908-94c5-077fc8e732fb",
+        "cp2-5a1cc1c3-b70d-553b-acc1-0bc8c4a51889"
+      ],
+      "expected_filenames": [
+        "COE312_Lecture13.pptx",
+        "COE312_Lecture7.pptx"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-e1879738-7fd2-5908-94c5-077fc8e732fb",
+          "filename": "COE312_Lecture13.pptx",
+          "course": "Data Structures",
+          "source_course": "Data structures",
+          "citation_unit": "slide",
+          "unit_number": 6
+        },
+        {
+          "document_id": "cp2-5a1cc1c3-b70d-553b-acc1-0bc8c4a51889",
+          "filename": "COE312_Lecture7.pptx",
+          "course": "Data Structures",
+          "source_course": "Data structures",
+          "citation_unit": "slide",
+          "unit_number": 8
+        }
+      ],
+      "reference_factual_claims": [
+        "SinglyLinkedList methods support an SListBasedQueue implementation.",
+        "PriorityQueue orders elements naturally or through Comparator rules."
+      ],
+      "concise_reference_answer": "A linked-list queue builds FIFO operations from head/tail insertion and removal methods; PriorityQueue instead selects elements by natural or comparator-defined priority.",
+      "visual_dependency": false,
+      "multi_document": true,
+      "cross_course": false,
+      "difficulty": "hard",
+      "verification_notes": "The linked-list slide names SListBasedQueue; the collections slide defines PriorityQueue ordering."
+    },
+    {
+      "query_id": "CV2-F-DB-01",
+      "question": "What restrictions do entity integrity and referential integrity place on keys?",
+      "question_type": "single_source_direct",
+      "expected_courses": [
+        "Database Systems"
+      ],
+      "expected_document_ids": [
+        "cp2-463f103d-6220-539b-a9c7-7e5f65cf8e8c"
+      ],
+      "expected_filenames": [
+        "DBSys - Chap. 3 - LDM-RM.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-463f103d-6220-539b-a9c7-7e5f65cf8e8c",
+          "filename": "DBSys - Chap. 3 - LDM-RM.pdf",
+          "course": "Database Systems",
+          "source_course": "Database",
+          "citation_unit": "page",
+          "unit_number": 57
+        }
+      ],
+      "reference_factual_claims": [
+        "Primary-key attributes cannot be null.",
+        "A foreign key must match an origin primary-key value or be null."
+      ],
+      "concise_reference_answer": "Entity integrity forbids null primary-key attributes; referential integrity requires each foreign key to match an existing referenced primary key or be null.",
+      "visual_dependency": false,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "easy",
+      "verification_notes": "Page 57 states both integrity constraints side by side."
+    },
+    {
+      "query_id": "CV2-F-DB-02",
+      "question": "A relation has six attributes and forty tuples. Which number is its degree and which is its cardinality?",
+      "question_type": "single_source_paraphrased",
+      "expected_courses": [
+        "Database Systems"
+      ],
+      "expected_document_ids": [
+        "cp2-463f103d-6220-539b-a9c7-7e5f65cf8e8c"
+      ],
+      "expected_filenames": [
+        "DBSys - Chap. 3 - LDM-RM.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-463f103d-6220-539b-a9c7-7e5f65cf8e8c",
+          "filename": "DBSys - Chap. 3 - LDM-RM.pdf",
+          "course": "Database Systems",
+          "source_course": "Database",
+          "citation_unit": "page",
+          "unit_number": 14
+        }
+      ],
+      "reference_factual_claims": [
+        "Relation degree is the number of header attributes.",
+        "Relation cardinality is the number of body tuples."
+      ],
+      "concise_reference_answer": "Its degree is 6 and its cardinality is 40.",
+      "visual_dependency": false,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "medium",
+      "verification_notes": "Page 14 defines relation degree and cardinality."
+    },
+    {
+      "query_id": "CV2-F-DB-03",
+      "question": "When an ER entity is converted to the relational model, what happens to its attributes, primary key, and relationships?",
+      "question_type": "single_source_technical",
+      "expected_courses": [
+        "Database Systems"
+      ],
+      "expected_document_ids": [
+        "cp2-463f103d-6220-539b-a9c7-7e5f65cf8e8c"
+      ],
+      "expected_filenames": [
+        "DBSys - Chap. 3 - LDM-RM.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-463f103d-6220-539b-a9c7-7e5f65cf8e8c",
+          "filename": "DBSys - Chap. 3 - LDM-RM.pdf",
+          "course": "Database Systems",
+          "source_course": "Database",
+          "citation_unit": "page",
+          "unit_number": 31
+        }
+      ],
+      "reference_factual_claims": [
+        "Entities become relations, attributes become relation attributes, and the entity primary key remains the table primary key.",
+        "Relationships become joins while respecting cardinalities."
+      ],
+      "concise_reference_answer": "The entity becomes a table, its attributes become columns, its primary key is retained, and relationships are represented through relational joins according to cardinality rules.",
+      "visual_dependency": false,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "medium",
+      "verification_notes": "Page 31 summarizes the CDM-to-RDM transformation rules."
+    },
+    {
+      "query_id": "CV2-F-DB-04",
+      "question": "A transaction's updates should become permanent, or instead be discarded. Which SQL transaction statements perform those outcomes?",
+      "question_type": "single_source_challenging",
+      "expected_courses": [
+        "Database Systems"
+      ],
+      "expected_document_ids": [
+        "cp2-ae38af70-13d8-5da4-9495-0d6bd61bcc21"
+      ],
+      "expected_filenames": [
+        "DBSys - Chap. 5 - SQL - Data Manip.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-ae38af70-13d8-5da4-9495-0d6bd61bcc21",
+          "filename": "DBSys - Chap. 5 - SQL - Data Manip.pdf",
+          "course": "Database Systems",
+          "source_course": "Database",
+          "citation_unit": "page",
+          "unit_number": 101
+        }
+      ],
+      "reference_factual_claims": [
+        "COMMIT makes transaction changes permanent.",
+        "ROLLBACK aborts the last transaction and removes its changes."
+      ],
+      "concise_reference_answer": "COMMIT makes the updates permanent; ROLLBACK aborts the transaction and eliminates its changes.",
+      "visual_dependency": false,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "hard",
+      "verification_notes": "Page 101 defines START TRANSACTION, COMMIT, and ROLLBACK behavior."
+    },
+    {
+      "query_id": "CV2-F-DB-M01",
+      "question": "How does an ER cardinality of many-to-one determine where the foreign key is placed in the relational model?",
+      "question_type": "within_course_multi_document",
+      "expected_courses": [
+        "Database Systems"
+      ],
+      "expected_document_ids": [
+        "cp2-b1981903-6cde-5de4-9f9e-6d5704623920",
+        "cp2-463f103d-6220-539b-a9c7-7e5f65cf8e8c"
+      ],
+      "expected_filenames": [
+        "DBSys - Chap. 2 - CDM-ER.pdf",
+        "DBSys - Chap. 3 - LDM-RM.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-b1981903-6cde-5de4-9f9e-6d5704623920",
+          "filename": "DBSys - Chap. 2 - CDM-ER.pdf",
+          "course": "Database Systems",
+          "source_course": "Database",
+          "citation_unit": "page",
+          "unit_number": 34
+        },
+        {
+          "document_id": "cp2-463f103d-6220-539b-a9c7-7e5f65cf8e8c",
+          "filename": "DBSys - Chap. 3 - LDM-RM.pdf",
+          "course": "Database Systems",
+          "source_course": "Database",
+          "citation_unit": "page",
+          "unit_number": 34
+        }
+      ],
+      "reference_factual_claims": [
+        "ER cardinality records optional/mandatory and single/multiple participation ranges.",
+        "For an (x,n)-(x,1) binary relationship, the primary key from the many-side table is duplicated as a foreign key in the one-side participant's table according to the lecture's stated rule."
+      ],
+      "concise_reference_answer": "The ER min/max cardinalities identify the many and one participants; the transformation rule materializes that relationship by adding the corresponding primary-key value as a foreign key in the table specified by the lecture's (x,n)-(x,1) mapping rule.",
+      "visual_dependency": true,
+      "multi_document": true,
+      "cross_course": false,
+      "difficulty": "hard",
+      "verification_notes": "Page 34 of the ER chapter defines cardinality ranges; page 34 of the relational chapter gives the explicit foreign-key placement rule and diagram."
+    },
+    {
+      "query_id": "CV2-F-DL-01",
+      "question": "How does dropout reduce overfitting during neural-network training, and is it active during prediction?",
+      "question_type": "single_source_direct",
+      "expected_courses": [
+        "Deep Learning"
+      ],
+      "expected_document_ids": [
+        "cp2-4632f07e-0634-5dcd-bf18-eff2b88b6d0c"
+      ],
+      "expected_filenames": [
+        "L2- Fundamentals of Neural Networks(1).pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-4632f07e-0634-5dcd-bf18-eff2b88b6d0c",
+          "filename": "L2- Fundamentals of Neural Networks(1).pdf",
+          "course": "Deep Learning",
+          "source_course": "Deep learning",
+          "citation_unit": "page",
+          "unit_number": 74
+        }
+      ],
+      "reference_factual_claims": [
+        "Dropout randomly removes a fraction of units during training.",
+        "It is inactive during prediction, when all units are used."
+      ],
+      "concise_reference_answer": "Dropout trains the network with randomly omitted units so it cannot rely on any one unit; it is disabled at prediction time.",
+      "visual_dependency": false,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "easy",
+      "verification_notes": "Page 74 describes dropout behavior in training and prediction."
+    },
+    {
+      "query_id": "CV2-F-DL-02",
+      "question": "In transfer learning, which features are normally reused and what does fine-tuning change?",
+      "question_type": "single_source_paraphrased",
+      "expected_courses": [
+        "Deep Learning"
+      ],
+      "expected_document_ids": [
+        "cp2-d316ed28-be0c-58e7-8561-d9745100dbc3"
+      ],
+      "expected_filenames": [
+        "L6- Transfer Learning.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-d316ed28-be0c-58e7-8561-d9745100dbc3",
+          "filename": "L6- Transfer Learning.pdf",
+          "course": "Deep Learning",
+          "source_course": "Deep learning",
+          "citation_unit": "page",
+          "unit_number": 5
+        }
+      ],
+      "reference_factual_claims": [
+        "Early layers learn reusable edges and textures; later layers are task-specific.",
+        "Fine-tuning retrains selected trainable layers while frozen layers retain prior weights."
+      ],
+      "concise_reference_answer": "Early universal features are reused, while selected later layers are made trainable and adjusted to the new task during fine-tuning.",
+      "visual_dependency": false,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "medium",
+      "verification_notes": "Page 5 distinguishes early, middle, and task-specific layers and defines frozen/trainable layers."
+    },
+    {
+      "query_id": "CV2-F-DL-03",
+      "question": "For input size N, filter size F, padding P, and stride S, what output-size equation does the CNN lecture use, and how do filters affect depth?",
+      "question_type": "single_source_technical",
+      "expected_courses": [
+        "Deep Learning"
+      ],
+      "expected_document_ids": [
+        "cp2-5b8d0a8e-3bd5-5d63-8676-a98c608d0f22"
+      ],
+      "expected_filenames": [
+        "L5- Convolutional Neural Network.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-5b8d0a8e-3bd5-5d63-8676-a98c608d0f22",
+          "filename": "L5- Convolutional Neural Network.pdf",
+          "course": "Deep Learning",
+          "source_course": "Deep learning",
+          "citation_unit": "page",
+          "unit_number": 30
+        }
+      ],
+      "reference_factual_claims": [
+        "The lecture uses Output = (N - F + 2P) / S + 1.",
+        "The number of filters determines output depth."
+      ],
+      "concise_reference_answer": "The spatial output is (N - F + 2P)/S + 1, while output depth equals the number of filters.",
+      "visual_dependency": true,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "medium",
+      "verification_notes": "Page 30 presents the equation and the three controlling hyperparameters."
+    },
+    {
+      "query_id": "CV2-F-DL-04",
+      "question": "Why does an autoencoder's bottleneck prevent simple identity copying, and what path reconstructs the input?",
+      "question_type": "single_source_challenging",
+      "expected_courses": [
+        "Deep Learning"
+      ],
+      "expected_document_ids": [
+        "cp2-78c7c6eb-dac5-5192-bfca-0c80c8fc39c5"
+      ],
+      "expected_filenames": [
+        "L9- Unsupervised Deep Learning(1).pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-78c7c6eb-dac5-5192-bfca-0c80c8fc39c5",
+          "filename": "L9- Unsupervised Deep Learning(1).pdf",
+          "course": "Deep Learning",
+          "source_course": "Deep learning",
+          "citation_unit": "page",
+          "unit_number": 9
+        }
+      ],
+      "reference_factual_claims": [
+        "The encoder compresses input into a latent bottleneck that retains relevant features.",
+        "The decoder reconstructs an output approximately equal to the input."
+      ],
+      "concise_reference_answer": "The path input→encoder→latent bottleneck→decoder forces a compressed representation containing relevant features, from which the decoder reconstructs the input.",
+      "visual_dependency": true,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "hard",
+      "verification_notes": "Page 9 shows the encoder–latent-space–decoder flow and explains the bottleneck constraint."
+    },
+    {
+      "query_id": "CV2-F-DL-M01",
+      "question": "Why do vanilla RNNs lose long-range information, and how do LSTM-style memory controls address that failure?",
+      "question_type": "within_course_multi_document",
+      "expected_courses": [
+        "Deep Learning"
+      ],
+      "expected_document_ids": [
+        "cp2-89d5ad81-077c-58d1-84df-e094b2a8cf97",
+        "cp2-25b7f325-f8a2-567d-a542-115d606e4ffa"
+      ],
+      "expected_filenames": [
+        "L7- Recurrent Neural Network.pdf",
+        "L8- LSTM and GRU.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-89d5ad81-077c-58d1-84df-e094b2a8cf97",
+          "filename": "L7- Recurrent Neural Network.pdf",
+          "course": "Deep Learning",
+          "source_course": "Deep learning",
+          "citation_unit": "page",
+          "unit_number": 51
+        },
+        {
+          "document_id": "cp2-25b7f325-f8a2-567d-a542-115d606e4ffa",
+          "filename": "L8- LSTM and GRU.pdf",
+          "course": "Deep Learning",
+          "source_course": "Deep learning",
+          "citation_unit": "page",
+          "unit_number": 5
+        }
+      ],
+      "reference_factual_claims": [
+        "Repeated multiplication through time can make gradients vanish, stopping long-term learning.",
+        "LSTM uses a memory cell and gates to forget, add, and output information."
+      ],
+      "concise_reference_answer": "Vanishing gradients shrink through repeated time-step multiplication, so vanilla RNNs stop learning distant dependencies; LSTM gates regulate a persistent memory cell to retain what matters.",
+      "visual_dependency": false,
+      "multi_document": true,
+      "cross_course": false,
+      "difficulty": "hard",
+      "verification_notes": "The RNN lecture diagnoses gradient behavior; the LSTM lecture gives the gated-memory remedy."
+    },
+    {
+      "query_id": "CV2-F-EL-01",
+      "question": "What source-resistance limits correspond to ideal Thevenin and Norton source models?",
+      "question_type": "single_source_direct",
+      "expected_courses": [
+        "Electronics"
+      ],
+      "expected_document_ids": [
+        "cp2-ccdc8747-427c-5343-bec3-632c1f5c4491"
+      ],
+      "expected_filenames": [
+        "Lecture 1(1) (1).pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-ccdc8747-427c-5343-bec3-632c1f5c4491",
+          "filename": "Lecture 1(1) (1).pdf",
+          "course": "Electronics",
+          "source_course": "Electronics",
+          "citation_unit": "page",
+          "unit_number": 4
+        }
+      ],
+      "reference_factual_claims": [
+        "An ideal Thevenin voltage source has source resistance approaching zero.",
+        "An ideal Norton current source has source resistance approaching infinity."
+      ],
+      "concise_reference_answer": "Ideal Thevenin uses Rs→0, whereas ideal Norton uses Rs→∞.",
+      "visual_dependency": true,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "easy",
+      "verification_notes": "Page 4 shows both source circuits and states the two limiting source resistances."
+    },
+    {
+      "query_id": "CV2-F-EL-02",
+      "question": "How is common-mode rejection ratio defined from differential and common-mode gain, and what limit describes an ideal difference amplifier?",
+      "question_type": "single_source_paraphrased",
+      "expected_courses": [
+        "Electronics"
+      ],
+      "expected_document_ids": [
+        "cp2-b20a1470-54fa-5788-a10d-c10f0c374c27"
+      ],
+      "expected_filenames": [
+        "Lecture 3 - Difference Amplifiers (1).pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-b20a1470-54fa-5788-a10d-c10f0c374c27",
+          "filename": "Lecture 3 - Difference Amplifiers (1).pdf",
+          "course": "Electronics",
+          "source_course": "Electronics",
+          "citation_unit": "page",
+          "unit_number": 4
+        }
+      ],
+      "reference_factual_claims": [
+        "CMRR = 20 log(|Ad|/|Acm|).",
+        "An ideal difference amplifier has CMRR tending to infinity."
+      ],
+      "concise_reference_answer": "CMRR is 20 log(|Ad|/|Acm|); for an ideal difference amplifier it tends to infinity because common-mode gain is rejected.",
+      "visual_dependency": true,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "medium",
+      "verification_notes": "Page 4 visually presents Ad, Acm, the CMRR equation, and the ideal limit."
+    },
+    {
+      "query_id": "CV2-F-EL-03",
+      "question": "How does the center-tapped full-wave rectifier use the two input half-cycles to produce a unipolar output?",
+      "question_type": "single_source_technical",
+      "expected_courses": [
+        "Electronics"
+      ],
+      "expected_document_ids": [
+        "cp2-968733c0-c83d-5268-b72d-97da985b46de"
+      ],
+      "expected_filenames": [
+        "Lecture 7 - Rectifier Circuits.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-968733c0-c83d-5268-b72d-97da985b46de",
+          "filename": "Lecture 7 - Rectifier Circuits.pdf",
+          "course": "Electronics",
+          "source_course": "Electronics",
+          "citation_unit": "page",
+          "unit_number": 7
+        }
+      ],
+      "reference_factual_claims": [
+        "The full-wave rectifier uses both halves of the input sinusoid.",
+        "The two diodes conduct on alternate half-cycles so both halves appear with the same output polarity."
+      ],
+      "concise_reference_answer": "The center tap and alternating diodes route each sinusoidal half-cycle through the load in the same polarity, producing a full-wave unipolar output.",
+      "visual_dependency": true,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "medium",
+      "verification_notes": "Page 7 contains the center-tapped circuit and aligned input/output waveforms."
+    },
+    {
+      "query_id": "CV2-F-EL-04",
+      "question": "From the BJT junction-bias table, which EBJ/CBJ bias combinations correspond to cutoff, active, and saturation modes?",
+      "question_type": "single_source_challenging",
+      "expected_courses": [
+        "Electronics"
+      ],
+      "expected_document_ids": [
+        "cp2-4818fe39-3f06-5801-8d6d-a5809a75b7db"
+      ],
+      "expected_filenames": [
+        "Lecture 10 - BJTs.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-4818fe39-3f06-5801-8d6d-a5809a75b7db",
+          "filename": "Lecture 10 - BJTs.pdf",
+          "course": "Electronics",
+          "source_course": "Electronics",
+          "citation_unit": "page",
+          "unit_number": 4
+        }
+      ],
+      "reference_factual_claims": [
+        "Cutoff: EBJ reverse, CBJ reverse.",
+        "Active: EBJ forward, CBJ reverse.",
+        "Saturation: EBJ forward, CBJ forward."
+      ],
+      "concise_reference_answer": "Cutoff is reverse/reverse, active is forward/reverse, and saturation is forward/forward for EBJ/CBJ respectively.",
+      "visual_dependency": true,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "hard",
+      "verification_notes": "Page 4's modes-of-operation table supplies all three combinations."
+    },
+    {
+      "query_id": "CV2-F-EL-M01",
+      "question": "How do alternating diode conduction in a full-wave rectifier and the two-junction bias states of a BJT use junction direction to control current?",
+      "question_type": "within_course_multi_document",
+      "expected_courses": [
+        "Electronics"
+      ],
+      "expected_document_ids": [
+        "cp2-968733c0-c83d-5268-b72d-97da985b46de",
+        "cp2-4818fe39-3f06-5801-8d6d-a5809a75b7db"
+      ],
+      "expected_filenames": [
+        "Lecture 7 - Rectifier Circuits.pdf",
+        "Lecture 10 - BJTs.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-968733c0-c83d-5268-b72d-97da985b46de",
+          "filename": "Lecture 7 - Rectifier Circuits.pdf",
+          "course": "Electronics",
+          "source_course": "Electronics",
+          "citation_unit": "page",
+          "unit_number": 7
+        },
+        {
+          "document_id": "cp2-4818fe39-3f06-5801-8d6d-a5809a75b7db",
+          "filename": "Lecture 10 - BJTs.pdf",
+          "course": "Electronics",
+          "source_course": "Electronics",
+          "citation_unit": "page",
+          "unit_number": 4
+        }
+      ],
+      "reference_factual_claims": [
+        "Rectifier diodes alternate conduction so both sinusoid halves drive the load with one polarity.",
+        "BJT cutoff, active, and saturation are selected by EBJ/CBJ reverse or forward bias combinations."
+      ],
+      "concise_reference_answer": "The rectifier alternates which diode is forward conducting to preserve output polarity; the BJT uses the combined EBJ/CBJ bias state to select no-current, amplification, or saturation operation.",
+      "visual_dependency": true,
+      "multi_document": true,
+      "cross_course": false,
+      "difficulty": "hard",
+      "verification_notes": "The rectifier circuit/waveform and BJT bias-state table were inspected directly."
+    },
+    {
+      "query_id": "CV2-F-LLM-01",
+      "question": "How do stemming and lemmatization differ in the form of the root they return?",
+      "question_type": "single_source_direct",
+      "expected_courses": [
+        "Large Language Models"
+      ],
+      "expected_document_ids": [
+        "cp2-1380b6ec-aed0-5ada-b7df-119f6010e7c4"
+      ],
+      "expected_filenames": [
+        "COE548_L5_3.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-1380b6ec-aed0-5ada-b7df-119f6010e7c4",
+          "filename": "COE548_L5_3.pdf",
+          "course": "Large Language Models",
+          "source_course": "LLMs",
+          "citation_unit": "page",
+          "unit_number": 19
+        }
+      ],
+      "reference_factual_claims": [
+        "Stemming may chop a word to a non-word root.",
+        "Lemmatization returns a valid base word."
+      ],
+      "concise_reference_answer": "Stemming applies crude affix removal and may yield an invalid word; lemmatization normalizes to a valid lemma.",
+      "visual_dependency": false,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "easy",
+      "verification_notes": "Page 19 contrasts the two normalization methods explicitly."
+    },
+    {
+      "query_id": "CV2-F-LLM-02",
+      "question": "Why does a Transformer need positional encoding if attention processes all tokens together?",
+      "question_type": "single_source_paraphrased",
+      "expected_courses": [
+        "Large Language Models"
+      ],
+      "expected_document_ids": [
+        "cp2-bd13c356-75d5-5de5-99c8-b8565974291e"
+      ],
+      "expected_filenames": [
+        "COE548_L11.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-bd13c356-75d5-5de5-99c8-b8565974291e",
+          "filename": "COE548_L11.pdf",
+          "course": "Large Language Models",
+          "source_course": "LLMs",
+          "citation_unit": "page",
+          "unit_number": 15
+        }
+      ],
+      "reference_factual_claims": [
+        "Without positional encoding, attention has no word-order information and is invariant to token order.",
+        "Positional encoding supplies each token's location."
+      ],
+      "concise_reference_answer": "Because parallel attention alone does not encode sequence order, positional encoding adds token-location information so reordered sentences are distinguishable.",
+      "visual_dependency": false,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "medium",
+      "verification_notes": "Page 15 explains order invariance and the role of positional encoding."
+    },
+    {
+      "query_id": "CV2-F-LLM-03",
+      "question": "What is prompt engineering optimizing when the underlying language model is accessed through an API?",
+      "question_type": "single_source_technical",
+      "expected_courses": [
+        "Large Language Models"
+      ],
+      "expected_document_ids": [
+        "cp2-764f1e29-86e6-5436-a892-6e1d7daf1544"
+      ],
+      "expected_filenames": [
+        "COE548_L7(1) (1).pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-764f1e29-86e6-5436-a892-6e1d7daf1544",
+          "filename": "COE548_L7(1) (1).pdf",
+          "course": "Large Language Models",
+          "source_course": "LLMs",
+          "citation_unit": "page",
+          "unit_number": 13
+        }
+      ],
+      "reference_factual_claims": [
+        "Prompt engineering focuses on how an instruction is communicated, not only what is said."
+      ],
+      "concise_reference_answer": "It optimizes the formulation and presentation of instructions—the way a request is communicated to the model through the API.",
+      "visual_dependency": false,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "medium",
+      "verification_notes": "Page 13 introduces prompt engineering as how, rather than only what, one tells an LLM."
+    },
+    {
+      "query_id": "CV2-F-LLM-04",
+      "question": "Trace the stages that turn stored course documents into a grounded response in a retrieval-augmented generation pipeline.",
+      "question_type": "single_source_challenging",
+      "expected_courses": [
+        "Large Language Models"
+      ],
+      "expected_document_ids": [
+        "cp2-764f1e29-86e6-5436-a892-6e1d7daf1544"
+      ],
+      "expected_filenames": [
+        "COE548_L7(1) (1).pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-764f1e29-86e6-5436-a892-6e1d7daf1544",
+          "filename": "COE548_L7(1) (1).pdf",
+          "course": "Large Language Models",
+          "source_course": "LLMs",
+          "citation_unit": "page",
+          "unit_number": 21
+        }
+      ],
+      "reference_factual_claims": [
+        "Documents are ingested, chunked, embedded, and stored in a vector database.",
+        "The query is embedded, similar chunks are retrieved, context augments the prompt, and the LLM generates a grounded response."
+      ],
+      "concise_reference_answer": "RAG ingests and chunks documents, embeds and stores them, embeds the query for similarity retrieval, combines retrieved context with the prompt, and generates a grounded answer.",
+      "visual_dependency": true,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "hard",
+      "verification_notes": "Page 21 lists the complete ingestion-to-generation pipeline in order."
+    },
+    {
+      "query_id": "CV2-F-LLM-M01",
+      "question": "How do subword tokenization and positional encoding solve different input-representation problems for a Transformer?",
+      "question_type": "within_course_multi_document",
+      "expected_courses": [
+        "Large Language Models"
+      ],
+      "expected_document_ids": [
+        "cp2-3768e3d5-9123-5813-9a79-da828b1c61f2",
+        "cp2-bd13c356-75d5-5de5-99c8-b8565974291e"
+      ],
+      "expected_filenames": [
+        "COE548_L4(1) (1).pdf",
+        "COE548_L11.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-3768e3d5-9123-5813-9a79-da828b1c61f2",
+          "filename": "COE548_L4(1) (1).pdf",
+          "course": "Large Language Models",
+          "source_course": "LLMs",
+          "citation_unit": "page",
+          "unit_number": 18
+        },
+        {
+          "document_id": "cp2-bd13c356-75d5-5de5-99c8-b8565974291e",
+          "filename": "COE548_L11.pdf",
+          "course": "Large Language Models",
+          "source_course": "LLMs",
+          "citation_unit": "page",
+          "unit_number": 15
+        }
+      ],
+      "reference_factual_claims": [
+        "WordPiece/BPE handle out-of-vocabulary words and rich morphology with subwords.",
+        "Positional encoding restores token-order information absent from parallel attention."
+      ],
+      "concise_reference_answer": "Subword tokenization gives robust vocabulary coverage by composing words from pieces; positional encoding separately tells the Transformer where those pieces occur in the sequence.",
+      "visual_dependency": false,
+      "multi_document": true,
+      "cross_course": false,
+      "difficulty": "hard",
+      "verification_notes": "The tokenization lecture addresses vocabulary coverage; the Transformer lecture addresses order."
+    },
+    {
+      "query_id": "CV2-F-ML-01",
+      "question": "What makes the support vectors special in a maximum-margin classifier?",
+      "question_type": "single_source_direct",
+      "expected_courses": [
+        "Machine Learning"
+      ],
+      "expected_document_ids": [
+        "cp2-e0d4ceb1-66c8-5467-82f3-e1c0b52f4dd4"
+      ],
+      "expected_filenames": [
+        "ML-7-SVM.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-e0d4ceb1-66c8-5467-82f3-e1c0b52f4dd4",
+          "filename": "ML-7-SVM.pdf",
+          "course": "Machine Learning",
+          "source_course": "Machine Learning",
+          "citation_unit": "page",
+          "unit_number": 6
+        }
+      ],
+      "reference_factual_claims": [
+        "Support vectors are the examples closest to the separator.",
+        "The maximum-margin separator lies at the midpoint of the margin."
+      ],
+      "concise_reference_answer": "They are the nearest training examples to the decision boundary and therefore define the widest separating margin.",
+      "visual_dependency": true,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "easy",
+      "verification_notes": "Page 6 labels the margin, separator, and circled support vectors."
+    },
+    {
+      "query_id": "CV2-F-ML-02",
+      "question": "What transformation does PCA apply to correlated variables, and what property do the resulting components maximize?",
+      "question_type": "single_source_paraphrased",
+      "expected_courses": [
+        "Machine Learning"
+      ],
+      "expected_document_ids": [
+        "cp2-6c232a55-f88d-5e4d-9374-8024dc3d7525"
+      ],
+      "expected_filenames": [
+        "ML-10- Dimensionality Reduction (1).pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-6c232a55-f88d-5e4d-9374-8024dc3d7525",
+          "filename": "ML-10- Dimensionality Reduction (1).pdf",
+          "course": "Machine Learning",
+          "source_course": "Machine Learning",
+          "citation_unit": "page",
+          "unit_number": 26
+        }
+      ],
+      "reference_factual_claims": [
+        "PCA uses an orthogonal transformation to create linearly uncorrelated principal components.",
+        "The components capture maximum variance."
+      ],
+      "concise_reference_answer": "PCA orthogonally transforms correlated features into uncorrelated principal components ordered to capture maximum variance.",
+      "visual_dependency": false,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "medium",
+      "verification_notes": "Page 26 defines PCA and the variance captured by principal components."
+    },
+    {
+      "query_id": "CV2-F-ML-03",
+      "question": "How does ID3 choose the feature placed at its current decision-tree node?",
+      "question_type": "single_source_technical",
+      "expected_courses": [
+        "Machine Learning"
+      ],
+      "expected_document_ids": [
+        "cp2-fba3cb3c-d9ae-5a10-8c93-bf0c48a8de43"
+      ],
+      "expected_filenames": [
+        "ML-5 - Decision Tree and Random Forest.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-fba3cb3c-d9ae-5a10-8c93-bf0c48a8de43",
+          "filename": "ML-5 - Decision Tree and Random Forest.pdf",
+          "course": "Machine Learning",
+          "source_course": "Machine Learning",
+          "citation_unit": "page",
+          "unit_number": 8
+        }
+      ],
+      "reference_factual_claims": [
+        "ID3 computes dataset entropy and information gain for each feature.",
+        "It selects the feature with highest information gain."
+      ],
+      "concise_reference_answer": "ID3 evaluates entropy reduction for every candidate feature and chooses the one with the greatest information gain.",
+      "visual_dependency": false,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "medium",
+      "verification_notes": "Page 8 enumerates the ID3 selection steps."
+    },
+    {
+      "query_id": "CV2-F-ML-04",
+      "question": "After random centroid initialization, what two operations repeat in K-means until the clusters settle?",
+      "question_type": "single_source_challenging",
+      "expected_courses": [
+        "Machine Learning"
+      ],
+      "expected_document_ids": [
+        "cp2-dc5baf9b-be4c-5a0a-9b3d-4cf641efe644"
+      ],
+      "expected_filenames": [
+        "ML-9-Unsupervised Learning _Part1 (1).pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-dc5baf9b-be4c-5a0a-9b3d-4cf641efe644",
+          "filename": "ML-9-Unsupervised Learning _Part1 (1).pdf",
+          "course": "Machine Learning",
+          "source_course": "Machine Learning",
+          "citation_unit": "page",
+          "unit_number": 16
+        }
+      ],
+      "reference_factual_claims": [
+        "Assign each example to its nearest centroid.",
+        "Move each centroid to the average of its assigned points."
+      ],
+      "concise_reference_answer": "K-means alternates nearest-centroid assignment with recomputing each centroid as the mean of its assigned points.",
+      "visual_dependency": true,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "hard",
+      "verification_notes": "Page 16 illustrates the assignment and centroid-update cycle."
+    },
+    {
+      "query_id": "CV2-F-ML-M01",
+      "question": "How do K-means and Ward-linkage clustering both use within-cluster squared error while making different structural decisions?",
+      "question_type": "within_course_multi_document",
+      "expected_courses": [
+        "Machine Learning"
+      ],
+      "expected_document_ids": [
+        "cp2-dc5baf9b-be4c-5a0a-9b3d-4cf641efe644",
+        "cp2-6ad78ef6-1489-54d7-a700-47ed714b9091"
+      ],
+      "expected_filenames": [
+        "ML-9-Unsupervised Learning _Part1 (1).pdf",
+        "ML-9-Unsupervised Learning _ Part 2 (1).pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-dc5baf9b-be4c-5a0a-9b3d-4cf641efe644",
+          "filename": "ML-9-Unsupervised Learning _Part1 (1).pdf",
+          "course": "Machine Learning",
+          "source_course": "Machine Learning",
+          "citation_unit": "page",
+          "unit_number": 22
+        },
+        {
+          "document_id": "cp2-6ad78ef6-1489-54d7-a700-47ed714b9091",
+          "filename": "ML-9-Unsupervised Learning _ Part 2 (1).pdf",
+          "course": "Machine Learning",
+          "source_course": "Machine Learning",
+          "citation_unit": "page",
+          "unit_number": 13
+        }
+      ],
+      "reference_factual_claims": [
+        "K-means minimizes a distortion/WCSS objective through assignments and centroid updates.",
+        "Ward linkage merges the pair of clusters causing the smallest increase in total WCSS."
+      ],
+      "concise_reference_answer": "K-means partitions points by iteratively minimizing centroid-based distortion; Ward hierarchical clustering instead merges clusters greedily by the smallest WCSS increase.",
+      "visual_dependency": true,
+      "multi_document": true,
+      "cross_course": false,
+      "difficulty": "hard",
+      "verification_notes": "Part 1 gives the K-means distortion objective; Part 2 defines Ward's WCSS merge rule."
+    },
+    {
+      "query_id": "CV2-F-NET-01",
+      "question": "What resources are reserved in circuit switching, and what service property does that reservation provide?",
+      "question_type": "single_source_direct",
+      "expected_courses": [
+        "Networks"
+      ],
+      "expected_document_ids": [
+        "cp2-09e65156-c481-5566-a539-f29b63a7f559"
+      ],
+      "expected_filenames": [
+        "COE431_Lecture3.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-09e65156-c481-5566-a539-f29b63a7f559",
+          "filename": "COE431_Lecture3.pdf",
+          "course": "Networks",
+          "source_course": "Networks",
+          "citation_unit": "page",
+          "unit_number": 19
+        }
+      ],
+      "reference_factual_claims": [
+        "End-to-end link bandwidth and switch capacity are reserved for the call.",
+        "Dedicated resources provide circuit-like guaranteed performance and require call setup."
+      ],
+      "concise_reference_answer": "Circuit switching reserves end-to-end bandwidth and switch capacity, yielding dedicated, predictable service after call setup.",
+      "visual_dependency": true,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "easy",
+      "verification_notes": "Slide 19 presents the circuit-switched network and its reservation properties."
+    },
+    {
+      "query_id": "CV2-F-NET-02",
+      "question": "Why is UDP described as a bare-bones transport service, and what delivery guarantees does it omit?",
+      "question_type": "single_source_paraphrased",
+      "expected_courses": [
+        "Networks"
+      ],
+      "expected_document_ids": [
+        "cp2-dfaec809-2776-5b39-a6ad-b715739f6b06"
+      ],
+      "expected_filenames": [
+        "COE431_Lecture12.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-dfaec809-2776-5b39-a6ad-b715739f6b06",
+          "filename": "COE431_Lecture12.pdf",
+          "course": "Networks",
+          "source_course": "Networks",
+          "citation_unit": "page",
+          "unit_number": 15
+        }
+      ],
+      "reference_factual_claims": [
+        "UDP has no connection establishment or connection state and a small header.",
+        "It is best-effort: segments can be lost or delivered out of order, with no congestion control."
+      ],
+      "concise_reference_answer": "UDP avoids connection setup and state and keeps a small header, but offers no reliable ordering, loss recovery, or congestion control.",
+      "visual_dependency": false,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "medium",
+      "verification_notes": "Slide 15 lists UDP's connectionless design and omitted guarantees."
+    },
+    {
+      "query_id": "CV2-F-NET-03",
+      "question": "How does the receiver use the agreed CRC generator to detect a corrupted frame?",
+      "question_type": "single_source_technical",
+      "expected_courses": [
+        "Networks"
+      ],
+      "expected_document_ids": [
+        "cp2-205036e6-b4d2-5e31-87ee-0e076c280f30"
+      ],
+      "expected_filenames": [
+        "COE431_Lecture22.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-205036e6-b4d2-5e31-87ee-0e076c280f30",
+          "filename": "COE431_Lecture22.pdf",
+          "course": "Networks",
+          "source_course": "Networks",
+          "citation_unit": "page",
+          "unit_number": 18
+        }
+      ],
+      "reference_factual_claims": [
+        "Sender chooses CRC bits so the transmitted bit sequence is divisible by generator G modulo 2.",
+        "Receiver divides by G; a nonzero remainder signals an error."
+      ],
+      "concise_reference_answer": "The sender appends a remainder that makes the frame divisible by G; the receiver repeats modulo-2 division and treats any nonzero remainder as corruption.",
+      "visual_dependency": true,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "medium",
+      "verification_notes": "Slide 18 displays the D, G, R construction and receiver remainder test."
+    },
+    {
+      "query_id": "CV2-F-NET-04",
+      "question": "HTTP is stateless, yet a shopping site recognizes a returning browser. Which four components maintain that state?",
+      "question_type": "single_source_challenging",
+      "expected_courses": [
+        "Networks"
+      ],
+      "expected_document_ids": [
+        "cp2-af0889c4-1938-59ff-b89f-15101cee77f9"
+      ],
+      "expected_filenames": [
+        "COE431_Lecture9.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-af0889c4-1938-59ff-b89f-15101cee77f9",
+          "filename": "COE431_Lecture9.pdf",
+          "course": "Networks",
+          "source_course": "Networks",
+          "citation_unit": "page",
+          "unit_number": 2
+        }
+      ],
+      "reference_factual_claims": [
+        "Cookie header in the HTTP response.",
+        "Cookie header in later requests.",
+        "Browser-managed cookie file.",
+        "Web-site back-end database."
+      ],
+      "concise_reference_answer": "State comes from a response Set-Cookie header, request Cookie headers, the browser's cookie file, and a server-side database entry.",
+      "visual_dependency": true,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "hard",
+      "verification_notes": "Slide 2's client/server layout enumerates the four cookie components."
+    },
+    {
+      "query_id": "CV2-F-NET-M01",
+      "question": "How does the general connectionless-service model appear concretely in UDP, including addressing and reliability trade-offs?",
+      "question_type": "within_course_multi_document",
+      "expected_courses": [
+        "Networks"
+      ],
+      "expected_document_ids": [
+        "cp2-a65a26fd-5c83-54f6-b40d-3f409a445047",
+        "cp2-dfaec809-2776-5b39-a6ad-b715739f6b06"
+      ],
+      "expected_filenames": [
+        "COE431_Lecture6.pdf",
+        "COE431_Lecture12.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-a65a26fd-5c83-54f6-b40d-3f409a445047",
+          "filename": "COE431_Lecture6.pdf",
+          "course": "Networks",
+          "source_course": "Networks",
+          "citation_unit": "page",
+          "unit_number": 13
+        },
+        {
+          "document_id": "cp2-dfaec809-2776-5b39-a6ad-b715739f6b06",
+          "filename": "COE431_Lecture12.pdf",
+          "course": "Networks",
+          "source_course": "Networks",
+          "citation_unit": "page",
+          "unit_number": 15
+        }
+      ],
+      "reference_factual_claims": [
+        "Connectionless service routes each independent data unit using its complete destination address.",
+        "UDP has no handshake or connection state and may lose or reorder segments."
+      ],
+      "concise_reference_answer": "In a connectionless network each unit carries destination information and is routed independently; UDP realizes that approach without setup/state, accepting possible loss and reordering.",
+      "visual_dependency": false,
+      "multi_document": true,
+      "cross_course": false,
+      "difficulty": "hard",
+      "verification_notes": "Lecture 6 defines the model; Lecture 12 describes UDP as its transport implementation."
+    },
+    {
+      "query_id": "CV2-F-SS-01",
+      "question": "How is the energy of a continuous-time signal defined, and what physical interpretation is given for a one-ohm load?",
+      "question_type": "single_source_direct",
+      "expected_courses": [
+        "Signals and Systems"
+      ],
+      "expected_document_ids": [
+        "cp2-94ee3d97-a14e-5361-bc8d-e8333264f609"
+      ],
+      "expected_filenames": [
+        "Lecture04_Energy and Power.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-94ee3d97-a14e-5361-bc8d-e8333264f609",
+          "filename": "Lecture04_Energy and Power.pdf",
+          "course": "Signals and Systems",
+          "source_course": "Signals and Systems",
+          "citation_unit": "page",
+          "unit_number": 2
+        }
+      ],
+      "reference_factual_claims": [
+        "E is the integral from minus to plus infinity of |s(t)| squared.",
+        "For voltage across one ohm, it equals dissipated electrical energy."
+      ],
+      "concise_reference_answer": "E=∫|s(t)|²dt over all time; for a voltage applied to 1 Ω, this is the dissipated electrical energy.",
+      "visual_dependency": true,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "easy",
+      "verification_notes": "Page 2 displays the integral and one-ohm interpretation."
+    },
+    {
+      "query_id": "CV2-F-SS-02",
+      "question": "What experiment with a delayed input determines whether a system is time invariant?",
+      "question_type": "single_source_paraphrased",
+      "expected_courses": [
+        "Signals and Systems"
+      ],
+      "expected_document_ids": [
+        "cp2-b7754a21-e775-587e-9e99-a0cbf8ce41e4"
+      ],
+      "expected_filenames": [
+        "Lecture03_System Characteristics.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-b7754a21-e775-587e-9e99-a0cbf8ce41e4",
+          "filename": "Lecture03_System Characteristics.pdf",
+          "course": "Signals and Systems",
+          "source_course": "Signals and Systems",
+          "citation_unit": "page",
+          "unit_number": 5
+        }
+      ],
+      "reference_factual_claims": [
+        "If x(t) gives y(t), then x(t-t0) must give y(t-t0) for arbitrary t0."
+      ],
+      "concise_reference_answer": "Delay the input by any t0; the system is time invariant only if its output is the same original output delayed by t0.",
+      "visual_dependency": false,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "medium",
+      "verification_notes": "Page 5 states the input/output delay test symbolically."
+    },
+    {
+      "query_id": "CV2-F-SS-03",
+      "question": "State Parseval's theorem for the continuous Fourier transform and evaluate the lecture's integral of sinc squared.",
+      "question_type": "single_source_technical",
+      "expected_courses": [
+        "Signals and Systems"
+      ],
+      "expected_document_ids": [
+        "cp2-1fbbd694-2227-5b5e-85db-c44015b95725"
+      ],
+      "expected_filenames": [
+        "Lecture11_Fourier Transform 2.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-1fbbd694-2227-5b5e-85db-c44015b95725",
+          "filename": "Lecture11_Fourier Transform 2.pdf",
+          "course": "Signals and Systems",
+          "source_course": "Signals and Systems",
+          "citation_unit": "page",
+          "unit_number": 10
+        }
+      ],
+      "reference_factual_claims": [
+        "The integral of |x(t)| squared equals the integral of |X(f)| squared.",
+        "Using sinc(t) ↔ rect(f), the integral of sinc²(t) is 1."
+      ],
+      "concise_reference_answer": "Parseval equates total time-domain and frequency-domain energy; since sinc(t) transforms to rect(f), ∫sinc²(t)dt=1.",
+      "visual_dependency": true,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "medium",
+      "verification_notes": "Page 10 contains the theorem and the complete sinc/rect example."
+    },
+    {
+      "query_id": "CV2-F-SS-04",
+      "question": "Two signals have the same algebraic Laplace-transform expression 1/(s+α). What additional information distinguishes the right-sided and left-sided signals?",
+      "question_type": "single_source_challenging",
+      "expected_courses": [
+        "Signals and Systems"
+      ],
+      "expected_document_ids": [
+        "cp2-27249174-0b3a-558f-8726-e8db706d30d6"
+      ],
+      "expected_filenames": [
+        "Lecture14_Laplace Transform 1.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-27249174-0b3a-558f-8726-e8db706d30d6",
+          "filename": "Lecture14_Laplace Transform 1.pdf",
+          "course": "Signals and Systems",
+          "source_course": "Signals and Systems",
+          "citation_unit": "page",
+          "unit_number": 8
+        }
+      ],
+      "reference_factual_claims": [
+        "The region of convergence is part of the Laplace transform definition.",
+        "e^-αt u(t) has Re(s)>-α, while -e^-αt u(-t) has Re(s)<-α."
+      ],
+      "concise_reference_answer": "Their regions of convergence distinguish them: the right-sided signal uses Re(s)>-α and the left-sided signal uses Re(s)<-α.",
+      "visual_dependency": true,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "hard",
+      "verification_notes": "Page 8 juxtaposes the two signals, identical expressions, and different ROCs."
+    },
+    {
+      "query_id": "CV2-F-SS-M01",
+      "question": "How does Parseval's theorem express conservation in Fourier-series and Fourier-transform representations?",
+      "question_type": "within_course_multi_document",
+      "expected_courses": [
+        "Signals and Systems"
+      ],
+      "expected_document_ids": [
+        "cp2-df4543b3-13eb-5685-8bfc-97e6f9d5ded0",
+        "cp2-1fbbd694-2227-5b5e-85db-c44015b95725"
+      ],
+      "expected_filenames": [
+        "Lecture07_Fourier Series 1.pdf",
+        "Lecture11_Fourier Transform 2.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-df4543b3-13eb-5685-8bfc-97e6f9d5ded0",
+          "filename": "Lecture07_Fourier Series 1.pdf",
+          "course": "Signals and Systems",
+          "source_course": "Signals and Systems",
+          "citation_unit": "page",
+          "unit_number": 31
+        },
+        {
+          "document_id": "cp2-1fbbd694-2227-5b5e-85db-c44015b95725",
+          "filename": "Lecture11_Fourier Transform 2.pdf",
+          "course": "Signals and Systems",
+          "source_course": "Signals and Systems",
+          "citation_unit": "page",
+          "unit_number": 10
+        }
+      ],
+      "reference_factual_claims": [
+        "For periodic signals, average power equals the sum of squared Fourier-series coefficient magnitudes.",
+        "For nonperiodic Fourier transforms, total energy equals the integral of squared spectral magnitude."
+      ],
+      "concise_reference_answer": "Fourier series preserves periodic-signal average power as Σ|X[k]|², while the Fourier transform preserves total energy as ∫|X(f)|²df.",
+      "visual_dependency": true,
+      "multi_document": true,
+      "cross_course": false,
+      "difficulty": "hard",
+      "verification_notes": "The two lectures state the discrete-coefficient power and continuous-spectrum energy forms separately."
+    },
+    {
+      "query_id": "CV2-F-SE-01",
+      "question": "How do functional and non-functional requirements divide the properties of a proposed system?",
+      "question_type": "single_source_direct",
+      "expected_courses": [
+        "Software Engineering"
+      ],
+      "expected_document_ids": [
+        "cp2-557a876b-789f-5b64-bb17-fff3a4f89540"
+      ],
+      "expected_filenames": [
+        "COE416-Ch6A-ReqEngVV-Spring2026.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-557a876b-789f-5b64-bb17-fff3a4f89540",
+          "filename": "COE416-Ch6A-ReqEngVV-Spring2026.pdf",
+          "course": "Software Engineering",
+          "source_course": "software engineering",
+          "citation_unit": "page",
+          "unit_number": 3
+        }
+      ],
+      "reference_factual_claims": [
+        "Functional requirements state what the system does.",
+        "Non-functional requirements state how it performs, including security, maintainability, efficiency, reliability, safety, and availability."
+      ],
+      "concise_reference_answer": "Functional requirements define behavior; non-functional requirements constrain quality and operation, such as security, efficiency, maintainability, and dependability.",
+      "visual_dependency": false,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "easy",
+      "verification_notes": "Page 3 separates product properties into the two categories with examples."
+    },
+    {
+      "query_id": "CV2-F-SE-02",
+      "question": "Why is a fork node not interchangeable with a decision node in a UML activity diagram?",
+      "question_type": "single_source_paraphrased",
+      "expected_courses": [
+        "Software Engineering"
+      ],
+      "expected_document_ids": [
+        "cp2-68984d98-25ee-59c7-9b73-f6af02d71679"
+      ],
+      "expected_filenames": [
+        "COE416-Ch5B-UML-ActivityDiagram-Spring2026 (1).pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-68984d98-25ee-59c7-9b73-f6af02d71679",
+          "filename": "COE416-Ch5B-UML-ActivityDiagram-Spring2026 (1).pdf",
+          "course": "Software Engineering",
+          "source_course": "software engineering",
+          "citation_unit": "page",
+          "unit_number": 8
+        }
+      ],
+      "reference_factual_claims": [
+        "A fork splits one flow into two or more concurrent threads.",
+        "Both branches execute; no decision is made."
+      ],
+      "concise_reference_answer": "A fork starts concurrent branches that all execute, whereas a decision selects among alternatives; the fork therefore cannot represent conditional choice.",
+      "visual_dependency": true,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "medium",
+      "verification_notes": "Page 8 defines the thick-bar fork and explicitly says no decision occurs."
+    },
+    {
+      "query_id": "CV2-F-SE-03",
+      "question": "In a UML class diagram, what information is carried by a class box, a relationship arrow, and multiplicity?",
+      "question_type": "single_source_technical",
+      "expected_courses": [
+        "Software Engineering"
+      ],
+      "expected_document_ids": [
+        "cp2-9c83a354-7d05-5de3-95f0-41a23436475a"
+      ],
+      "expected_filenames": [
+        "COE416-Ch5C-UML-ClassDiagram-Spring2026 (1).pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-9c83a354-7d05-5de3-95f0-41a23436475a",
+          "filename": "COE416-Ch5C-UML-ClassDiagram-Spring2026 (1).pdf",
+          "course": "Software Engineering",
+          "source_course": "software engineering",
+          "citation_unit": "page",
+          "unit_number": 5
+        }
+      ],
+      "reference_factual_claims": [
+        "A class box has name, attributes, and operations/methods.",
+        "Arrows represent relationships.",
+        "Multiplicity gives how many instances can be linked."
+      ],
+      "concise_reference_answer": "The box records class name, attributes, and methods; arrows connect related classes; multiplicity specifies the allowed number of linked instances.",
+      "visual_dependency": true,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "medium",
+      "verification_notes": "Page 5 labels all three class-diagram elements."
+    },
+    {
+      "query_id": "CV2-F-SE-04",
+      "question": "A Kanban team has too many unfinished tasks. How does a WIP limit change when new work may be pulled?",
+      "question_type": "single_source_challenging",
+      "expected_courses": [
+        "Software Engineering"
+      ],
+      "expected_document_ids": [
+        "cp2-5cbb29a8-1b14-5536-8f1f-c34d4f4a2f42"
+      ],
+      "expected_filenames": [
+        "COE416-Ch4C-AgileSoftwareDev-KANBAN-Spring2026.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-5cbb29a8-1b14-5536-8f1f-c34d4f4a2f42",
+          "filename": "COE416-Ch4C-AgileSoftwareDev-KANBAN-Spring2026.pdf",
+          "course": "Software Engineering",
+          "source_course": "software engineering",
+          "citation_unit": "page",
+          "unit_number": 7
+        }
+      ],
+      "reference_factual_claims": [
+        "WIP is the number of items in a stage and its limit caps that count.",
+        "The team pulls a new backlog task only when capacity is available."
+      ],
+      "concise_reference_answer": "The WIP limit blocks additional work once the stage reaches its cap; a new task is pulled only after capacity opens, exposing bottlenecks and preventing overload.",
+      "visual_dependency": false,
+      "multi_document": false,
+      "cross_course": false,
+      "difficulty": "hard",
+      "verification_notes": "Page 7 defines WIP/WIP limits and the capacity-based pull rule."
+    },
+    {
+      "query_id": "CV2-F-SE-M01",
+      "question": "Why does a Waterfall project discover requirement misunderstandings later than an Agile/Scrum project?",
+      "question_type": "within_course_multi_document",
+      "expected_courses": [
+        "Software Engineering"
+      ],
+      "expected_document_ids": [
+        "cp2-d9850e89-3630-524e-ae23-8b0b48bab0e4",
+        "cp2-988638de-fff3-5298-b07a-1c159a1fe180"
+      ],
+      "expected_filenames": [
+        "COE416-Ch2A-SoftwareProcessesPlanDriven-Spring2026.pdf",
+        "COE416-Ch4A-AgileSoftwareDev_SCRUM-Spring2026.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-d9850e89-3630-524e-ae23-8b0b48bab0e4",
+          "filename": "COE416-Ch2A-SoftwareProcessesPlanDriven-Spring2026.pdf",
+          "course": "Software Engineering",
+          "source_course": "software engineering",
+          "citation_unit": "page",
+          "unit_number": 26
+        },
+        {
+          "document_id": "cp2-988638de-fff3-5298-b07a-1c159a1fe180",
+          "filename": "COE416-Ch4A-AgileSoftwareDev_SCRUM-Spring2026.pdf",
+          "course": "Software Engineering",
+          "source_course": "software engineering",
+          "citation_unit": "page",
+          "unit_number": 10
+        }
+      ],
+      "reference_factual_claims": [
+        "Waterfall has customer involvement mainly at the beginning and end, with no intermediate validation.",
+        "Agile emphasizes iterative working software, frequent feedback, customer interaction, and responding to change."
+      ],
+      "concise_reference_answer": "Waterfall defers customer review until late, so misunderstandings persist; Agile/Scrum exposes increments frequently and incorporates feedback and change throughout development.",
+      "visual_dependency": false,
+      "multi_document": true,
+      "cross_course": false,
+      "difficulty": "hard",
+      "verification_notes": "The Waterfall disadvantages page and Agile-versus-Scrum page provide the contrasting feedback models."
+    },
+    {
+      "query_id": "CV2-F-XC-01",
+      "question": "How is convolution used differently in an LTI signals model and in a CNN image layer?",
+      "question_type": "cross_course_synthesis",
+      "expected_courses": [
+        "Signals and Systems",
+        "Deep Learning"
+      ],
+      "expected_document_ids": [
+        "cp2-88b1f3b4-b077-5a5f-828b-bfb7ed8e3d81",
+        "cp2-5b8d0a8e-3bd5-5d63-8676-a98c608d0f22"
+      ],
+      "expected_filenames": [
+        "Lecture06_Linear Systems.pdf",
+        "L5- Convolutional Neural Network.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-88b1f3b4-b077-5a5f-828b-bfb7ed8e3d81",
+          "filename": "Lecture06_Linear Systems.pdf",
+          "course": "Signals and Systems",
+          "source_course": "Signals and Systems",
+          "citation_unit": "page",
+          "unit_number": 2
+        },
+        {
+          "document_id": "cp2-5b8d0a8e-3bd5-5d63-8676-a98c608d0f22",
+          "filename": "L5- Convolutional Neural Network.pdf",
+          "course": "Deep Learning",
+          "source_course": "Deep learning",
+          "citation_unit": "page",
+          "unit_number": 24
+        }
+      ],
+      "reference_factual_claims": [
+        "Continuous-time convolution is y(t)=∫x(τ)h(t-τ)dτ.",
+        "A CNN applies learned sliding kernels to pixel matrices, with each filter producing a feature map."
+      ],
+      "concise_reference_answer": "Signals and Systems defines convolution as an integral combining two time functions; a CNN applies the analogous sliding operation with learned image filters to extract pattern-specific feature maps.",
+      "visual_dependency": true,
+      "multi_document": true,
+      "cross_course": true,
+      "difficulty": "hard",
+      "verification_notes": "The Signals page gives the integral; the Deep Learning page defines the sliding kernel and feature maps."
+    },
+    {
+      "query_id": "CV2-F-XC-02",
+      "question": "PCA and an autoencoder can both reduce dimensionality. What representation does each produce, and how is it obtained?",
+      "question_type": "cross_course_synthesis",
+      "expected_courses": [
+        "Machine Learning",
+        "Deep Learning"
+      ],
+      "expected_document_ids": [
+        "cp2-6c232a55-f88d-5e4d-9374-8024dc3d7525",
+        "cp2-78c7c6eb-dac5-5192-bfca-0c80c8fc39c5"
+      ],
+      "expected_filenames": [
+        "ML-10- Dimensionality Reduction (1).pdf",
+        "L9- Unsupervised Deep Learning(1).pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-6c232a55-f88d-5e4d-9374-8024dc3d7525",
+          "filename": "ML-10- Dimensionality Reduction (1).pdf",
+          "course": "Machine Learning",
+          "source_course": "Machine Learning",
+          "citation_unit": "page",
+          "unit_number": 26
+        },
+        {
+          "document_id": "cp2-78c7c6eb-dac5-5192-bfca-0c80c8fc39c5",
+          "filename": "L9- Unsupervised Deep Learning(1).pdf",
+          "course": "Deep Learning",
+          "source_course": "Deep learning",
+          "citation_unit": "page",
+          "unit_number": 9
+        }
+      ],
+      "reference_factual_claims": [
+        "PCA creates linearly uncorrelated principal components through an orthogonal transformation that captures variance.",
+        "An autoencoder learns a nonlinear encoder bottleneck and decoder by minimizing reconstruction error."
+      ],
+      "concise_reference_answer": "PCA computes orthogonal variance-maximizing components; an autoencoder learns a compressed latent bottleneck through encoder–decoder reconstruction training.",
+      "visual_dependency": true,
+      "multi_document": true,
+      "cross_course": true,
+      "difficulty": "hard",
+      "verification_notes": "The PCA definition and autoencoder flow support the two mechanisms without assuming equivalence."
+    },
+    {
+      "query_id": "CV2-F-XC-03",
+      "question": "Why can a Transformer process sequence positions more in parallel than an LSTM, and what trade-off does the LSTM lecture identify?",
+      "question_type": "cross_course_synthesis",
+      "expected_courses": [
+        "Large Language Models",
+        "Deep Learning"
+      ],
+      "expected_document_ids": [
+        "cp2-bd13c356-75d5-5de5-99c8-b8565974291e",
+        "cp2-25b7f325-f8a2-567d-a542-115d606e4ffa"
+      ],
+      "expected_filenames": [
+        "COE548_L11.pdf",
+        "L8- LSTM and GRU.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-bd13c356-75d5-5de5-99c8-b8565974291e",
+          "filename": "COE548_L11.pdf",
+          "course": "Large Language Models",
+          "source_course": "LLMs",
+          "citation_unit": "page",
+          "unit_number": 2
+        },
+        {
+          "document_id": "cp2-25b7f325-f8a2-567d-a542-115d606e4ffa",
+          "filename": "L8- LSTM and GRU.pdf",
+          "course": "Deep Learning",
+          "source_course": "Deep learning",
+          "citation_unit": "page",
+          "unit_number": 14
+        }
+      ],
+      "reference_factual_claims": [
+        "A Transformer is attention-only, has no recurrence, and trains efficiently.",
+        "LSTM processing is sequential, limits parallelism, and is slower and more memory-intensive."
+      ],
+      "concise_reference_answer": "Transformers remove recurrence and use attention across tokens, enabling efficient parallel training; LSTMs advance sequentially through memory states, limiting parallelism and increasing time and memory cost.",
+      "visual_dependency": false,
+      "multi_document": true,
+      "cross_course": true,
+      "difficulty": "hard",
+      "verification_notes": "The LLM slide states attention-only/no recurrence; the Deep Learning slide states the sequential limitation."
+    },
+    {
+      "query_id": "CV2-F-XC-04",
+      "question": "How do a non-ideal op-amp's finite bandwidth and an LTI system's frequency response describe frequency-dependent behavior?",
+      "question_type": "cross_course_synthesis",
+      "expected_courses": [
+        "Electronics",
+        "Signals and Systems"
+      ],
+      "expected_document_ids": [
+        "cp2-3dc9e591-3a6b-5b69-b7d5-bcf77f1636d8",
+        "cp2-f7348e7f-f097-52f5-b35d-a7eee39e54c9"
+      ],
+      "expected_filenames": [
+        "Lecture 4 - Non Ideal Op Amp(1).pdf",
+        "Lecture12_Fourier Transform 3.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-3dc9e591-3a6b-5b69-b7d5-bcf77f1636d8",
+          "filename": "Lecture 4 - Non Ideal Op Amp(1).pdf",
+          "course": "Electronics",
+          "source_course": "Electronics",
+          "citation_unit": "page",
+          "unit_number": 6
+        },
+        {
+          "document_id": "cp2-f7348e7f-f097-52f5-b35d-a7eee39e54c9",
+          "filename": "Lecture12_Fourier Transform 3.pdf",
+          "course": "Signals and Systems",
+          "source_course": "Signals and Systems",
+          "citation_unit": "page",
+          "unit_number": 5
+        }
+      ],
+      "reference_factual_claims": [
+        "Internal capacitances give a non-ideal op-amp finite 3-dB and unity-gain bandwidths.",
+        "An LTI frequency response H(f) is the Fourier transform of its impulse response h(t)."
+      ],
+      "concise_reference_answer": "The op-amp slide gives a physical instance whose gain falls with frequency and is summarized by bandwidth; Signals and Systems represents such frequency dependence generally by H(f)=F{h(t)}.",
+      "visual_dependency": true,
+      "multi_document": true,
+      "cross_course": true,
+      "difficulty": "hard",
+      "verification_notes": "The Electronics page identifies finite bandwidth; the Signals page defines frequency response from impulse response."
+    },
+    {
+      "query_id": "CV2-F-XC-05",
+      "question": "How are multiplicity in a UML class diagram and cardinality in an ER model related, and what does each notation constrain?",
+      "question_type": "cross_course_synthesis",
+      "expected_courses": [
+        "Software Engineering",
+        "Database Systems"
+      ],
+      "expected_document_ids": [
+        "cp2-9c83a354-7d05-5de3-95f0-41a23436475a",
+        "cp2-b1981903-6cde-5de4-9f9e-6d5704623920"
+      ],
+      "expected_filenames": [
+        "COE416-Ch5C-UML-ClassDiagram-Spring2026 (1).pdf",
+        "DBSys - Chap. 2 - CDM-ER.pdf"
+      ],
+      "required_units": [
+        {
+          "document_id": "cp2-9c83a354-7d05-5de3-95f0-41a23436475a",
+          "filename": "COE416-Ch5C-UML-ClassDiagram-Spring2026 (1).pdf",
+          "course": "Software Engineering",
+          "source_course": "software engineering",
+          "citation_unit": "page",
+          "unit_number": 5
+        },
+        {
+          "document_id": "cp2-b1981903-6cde-5de4-9f9e-6d5704623920",
+          "filename": "DBSys - Chap. 2 - CDM-ER.pdf",
+          "course": "Database Systems",
+          "source_course": "Database",
+          "citation_unit": "page",
+          "unit_number": 34
+        }
+      ],
+      "reference_factual_claims": [
+        "UML multiplicity states how many instances of one class can link to one instance of another.",
+        "ER cardinality gives the min/max occurrences of an entity participating in a relationship."
+      ],
+      "concise_reference_answer": "Both constrain relationship counts: UML multiplicity limits linked class instances, while ER cardinality records the minimum and maximum entity occurrences participating in a relationship.",
+      "visual_dependency": true,
+      "multi_document": true,
+      "cross_course": true,
+      "difficulty": "hard",
+      "verification_notes": "The two pages independently define multiplicity and min/max cardinality."
+    }
+  ]
+}

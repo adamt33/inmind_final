@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "pricing_snapshot_version": "google-gemini-api-pricing-2026-08-17",
+  "captured_date": "2026-08-17",
+  "currency": "USD",
+  "source": {
+    "provider": "Google",
+    "title": "Gemini Developer API pricing",
+    "url": "https://ai.google.dev/gemini-api/docs/pricing"
+  },
+  "prices": {
+    "gemini-3.5-flash-lite": {
+      "service_tier": "standard_paid",
+      "unit": "per_1_million_tokens",
+      "input_text_usd": 0.3,
+      "output_usd_including_thinking_tokens": 2.5,
+      "cached_input_usd": 0.03,
+      "cache_storage_usd_per_1_million_tokens_per_hour": 1.0
+    }
+  },
+  "calculation_policy": {
+    "uses_provider_reported_tokens_only": true,
+    "uncached_input_only": true,
+    "thinking_tokens_billed_as_output_when_reported": true,
+    "actual_billed_cost_available": false,
+    "note": "The evaluation does not enable context caching. Estimated cost uses published standard paid-tier list prices; actual billing is not available."
+  }
+}

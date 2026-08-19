@@ -1,0 +1,43 @@
+{
+  "additional_gates": {
+    "apparent_improvements_have_canonical_required_evidence": true,
+    "hybrid_outperforms_bm25_only_overall": true,
+    "within_course_multi_document_complete_rate_does_not_regress": true,
+    "within_course_multi_document_recall_does_not_regress": true
+  },
+  "conditional_generation_artifact": "evaluation/results/hybrid_bm25_v1_generation_comparison.json",
+  "conditional_generation_evaluation": "COMPLETED",
+  "decision": "PASS_FOR_GENERATION_EVALUATION",
+  "dense_to_hybrid_deltas": {
+    "complete_evidence_rate": 0.0,
+    "mrr_at_10": 0.056705676620930845,
+    "ndcg_at_5": 0.04078998044881588,
+    "recall_at_5": 0.008474576271186418,
+    "useful_context_rate_at_5": -0.016949152542372836
+  },
+  "generation_evaluation_authorized": true,
+  "material_quality_gates": {
+    "at_least_two_additional_complete_evidence_cases": false,
+    "mrr_improves_at_least_0_03": true,
+    "ndcg_improves_at_least_0_03": true,
+    "recall_improves_at_least_0_03": false
+  },
+  "mean_added_latency_ms": 36.29238983050891,
+  "parent_neighbor_v1_decision": "REJECT",
+  "production_enabled": false,
+  "safety_gates": {
+    "all_citations_resolve_to_canonical_units": true,
+    "complete_evidence_rate_drop_at_most_0_01": true,
+    "course_purity_remains_100_percent": true,
+    "cross_course_leakage_remains_zero": true,
+    "deterministic_under_frozen_configuration": true,
+    "frozen_sources_unchanged": true,
+    "mean_added_latency_at_most_250_ms": true,
+    "mrr_drop_at_most_0_01": true,
+    "ndcg_drop_at_most_0_01": true,
+    "qdrant_unchanged": true,
+    "recall_drop_at_most_0_01": true,
+    "useful_context_drop_at_most_0_03": true
+  },
+  "schema_version": "coursepilot-hybrid-bm25-v1-decision-gates"
+}

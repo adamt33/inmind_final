@@ -1,0 +1,51 @@
+{
+  "checks": {
+    "all_courses_represented": true,
+    "all_facts_mapped": true,
+    "all_units_resolve_and_hashes_match": true,
+    "difficulty_distribution": {
+      "easy": 15,
+      "hard": 20,
+      "medium": 25
+    },
+    "exactly_60_unique_questions": true,
+    "language_distribution": {
+      "arabic": 4,
+      "english": 56
+    },
+    "no_historical_question_duplicates": true,
+    "primary_course_distribution": {
+      "Arabic Narrative Elements": 5,
+      "Computer Programming": 5,
+      "Data Structures": 5,
+      "Database Systems": 6,
+      "Deep Learning": 6,
+      "Electronics": 5,
+      "Large Language Models": 6,
+      "Machine Learning": 5,
+      "Networks": 6,
+      "Signals and Systems": 5,
+      "Software Engineering": 6
+    },
+    "retrieval_or_model_calls": 0,
+    "scope_distribution": {
+      "cross_course": 5,
+      "single_source": 44,
+      "within_course_multi_document": 11
+    },
+    "visual_dependency_count": 12,
+    "visual_source_review_passed": true,
+    "visual_source_units_inspected": 11
+  },
+  "dataset": {
+    "path": "evaluation/datasets/coursepilot_retrieval_final_holdout_v1.json",
+    "sha256": "d937382f3dea73f3750a393189e9b4d3b000f9fb01e5b9a22d4c729534ad671e"
+  },
+  "errors": [],
+  "schema_version": "coursepilot-retrieval-final-holdout-v1-validation",
+  "source_hashes": {
+    "evaluation/datasets/coursepilot_corpus_v2_corrected_development_v1.json": "006085cb718bd4a935170a7bce5506a7c729f0b4ef855db42d97eb21602d5d77",
+    "evaluation/results/coursepilot_corpus_v2_manifest.json": "51b5fc84da9fbcadbf4d31d022801c771ae9bee8c4ee59498e16eb27ffbaa598"
+  },
+  "status": "pass"
+}

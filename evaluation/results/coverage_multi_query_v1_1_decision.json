@@ -1,0 +1,291 @@
+{
+  "comparison": {
+    "breakdowns": {
+      "all_academic": {
+        "baseline": {
+          "case_count": 33,
+          "complete_evidence_success_count": 21,
+          "complete_evidence_success_rate": 0.6363636363636364,
+          "course_purity_at_5": 1.0,
+          "latency_seconds": {
+            "mean": 0.36207942424242423,
+            "median": 0.239505,
+            "p95": 1.036302
+          },
+          "mrr_at_10": 0.7383838383838384,
+          "precision_at_5": 0.2181818181818182,
+          "recall_at_5": 0.7878787878787878,
+          "wrong_course_evidence_count": 0
+        },
+        "candidate": {
+          "case_count": 33,
+          "complete_evidence_success_count": 21,
+          "complete_evidence_success_rate": 0.6363636363636364,
+          "course_purity_at_5": 1.0,
+          "latency_seconds": {
+            "mean": 12.198866666666667,
+            "median": 9.195277,
+            "p95": 39.195908
+          },
+          "mrr_at_10": 0.7272727272727273,
+          "precision_at_5": 0.21212121212121213,
+          "recall_at_5": 0.7727272727272727,
+          "wrong_course_evidence_count": 0
+        },
+        "delta": {
+          "mrr_at_10": -0.011111111111111072,
+          "precision_at_5": -0.006060606060606072,
+          "recall_at_5": -0.015151515151515138
+        }
+      },
+      "cross_course": {
+        "baseline": {
+          "case_count": 5,
+          "complete_evidence_success_count": 1,
+          "complete_evidence_success_rate": 0.2,
+          "course_purity_at_5": 1.0,
+          "latency_seconds": {
+            "mean": 0.2306534,
+            "median": 0.231877,
+            "p95": 0.237258
+          },
+          "mrr_at_10": 0.6166666666666667,
+          "precision_at_5": 0.24000000000000002,
+          "recall_at_5": 0.6,
+          "wrong_course_evidence_count": 0
+        },
+        "candidate": {
+          "case_count": 5,
+          "complete_evidence_success_count": 1,
+          "complete_evidence_success_rate": 0.2,
+          "course_purity_at_5": 1.0,
+          "latency_seconds": {
+            "mean": 14.998221000000001,
+            "median": 9.195277,
+            "p95": 39.195908
+          },
+          "mrr_at_10": 0.6166666666666667,
+          "precision_at_5": 0.24000000000000002,
+          "recall_at_5": 0.6,
+          "wrong_course_evidence_count": 0
+        },
+        "delta": {
+          "mrr_at_10": 0.0,
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "single_source_controls": {
+        "baseline": {
+          "case_count": 11,
+          "complete_evidence_success_count": 11,
+          "complete_evidence_success_rate": 1,
+          "course_purity_at_5": 1.0,
+          "latency_seconds": {
+            "mean": 0.5775000909090909,
+            "median": 0.245194,
+            "p95": 3.13678
+          },
+          "mrr_at_10": 0.7954545454545454,
+          "precision_at_5": 0.2,
+          "recall_at_5": 1.0,
+          "wrong_course_evidence_count": 0
+        },
+        "candidate": {
+          "case_count": 11,
+          "complete_evidence_success_count": 11,
+          "complete_evidence_success_rate": 1,
+          "course_purity_at_5": 1.0,
+          "latency_seconds": {
+            "mean": 10.99676790909091,
+            "median": 9.181262,
+            "p95": 27.404603
+          },
+          "mrr_at_10": 0.8409090909090909,
+          "precision_at_5": 0.2,
+          "recall_at_5": 1.0,
+          "wrong_course_evidence_count": 0
+        },
+        "delta": {
+          "mrr_at_10": 0.045454545454545525,
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "source_answerable_abstention": {
+        "baseline": {
+          "case_count": 10,
+          "complete_evidence_success_count": 6,
+          "complete_evidence_success_rate": 0.6,
+          "course_purity_at_5": 1.0,
+          "latency_seconds": {
+            "mean": 0.2671855,
+            "median": 0.25225549999999997,
+            "p95": 0.350606
+          },
+          "mrr_at_10": 0.7083333333333334,
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.75,
+          "wrong_course_evidence_count": 0
+        },
+        "candidate": {
+          "case_count": 10,
+          "complete_evidence_success_count": 6,
+          "complete_evidence_success_rate": 0.6,
+          "course_purity_at_5": 1.0,
+          "latency_seconds": {
+            "mean": 11.971497900000001,
+            "median": 9.175759,
+            "p95": 39.195908
+          },
+          "mrr_at_10": 0.7083333333333334,
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.75,
+          "wrong_course_evidence_count": 0
+        },
+        "delta": {
+          "mrr_at_10": 0.0,
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "within_course_multi_document": {
+        "baseline": {
+          "case_count": 11,
+          "complete_evidence_success_count": 4,
+          "complete_evidence_success_rate": 0.36363636363636365,
+          "course_purity_at_5": 1.0,
+          "latency_seconds": {
+            "mean": 0.24594909090909092,
+            "median": 0.238754,
+            "p95": 0.314664
+          },
+          "mrr_at_10": 0.7303030303030303,
+          "precision_at_5": 0.2545454545454546,
+          "recall_at_5": 0.6363636363636364,
+          "wrong_course_evidence_count": 0
+        },
+        "candidate": {
+          "case_count": 11,
+          "complete_evidence_success_count": 4,
+          "complete_evidence_success_rate": 0.36363636363636365,
+          "course_purity_at_5": 1.0,
+          "latency_seconds": {
+            "mean": 13.900901,
+            "median": 9.839176,
+            "p95": 43.28017
+          },
+          "mrr_at_10": 0.6060606060606061,
+          "precision_at_5": 0.2363636363636364,
+          "recall_at_5": 0.5909090909090909,
+          "wrong_course_evidence_count": 0
+        },
+        "delta": {
+          "mrr_at_10": -0.12424242424242427,
+          "precision_at_5": -0.018181818181818188,
+          "recall_at_5": -0.045454545454545414
+        }
+      }
+    },
+    "case_changes": {
+      "improved": 0,
+      "unchanged": 32,
+      "worsened": 1
+    },
+    "evidence_gain_origin": {
+      "already_present_in_baseline_top_5": 35,
+      "newly_retrieved_from_absent_top_20": 0,
+      "selected_from_original_ranks_6_to_20": 0
+    },
+    "planner": {
+      "calls": 33,
+      "completion_tokens": 1535,
+      "cost_basis": "not captured for the configured Gemini preview model",
+      "estimated_cost_usd": null,
+      "fallbacks": 10,
+      "multi_query_plans": 7,
+      "prompt_tokens": 5297,
+      "retries": 0,
+      "single_query_plans": 26,
+      "successes": 23,
+      "total_tokens": 6832
+    },
+    "qdrant_mutations": 0,
+    "retrieval_calls": 40
+  },
+  "decision": "rejected_keep_disabled_stop_multi_query_development",
+  "false_abstention_recovery": {
+    "generation_calls": 0,
+    "status": "not_authorized_because_retrieval_gates_failed"
+  },
+  "health_gate": {
+    "request_count": 1,
+    "status": "passed",
+    "strict_validation": true,
+    "technical_retry_count": 0
+  },
+  "input_sha256": {
+    "evaluation/results/coverage_multi_query_health_v1_1.json": "6d4cd3ad6fb2cf455657360592f0c6eab3cf3105ac5db645b2c2a708d786b0e3",
+    "evaluation/results/coverage_multi_query_v1_1_retrieval.json": "8a2d5c14e90b379fc822d81b376328b32e6adf97be1184982a6544567cb10171"
+  },
+  "manual_acceptance": "not_authorized_by_promotion_gates",
+  "negative_refusal_candidate": {
+    "calls": 0,
+    "status": "not_authorized_because_retrieval_gates_failed"
+  },
+  "preservation": {
+    "baseline_retrieval_calls": 0,
+    "calendar_gmail_tutorconnect_calls": 0,
+    "environment_file_changes": 0,
+    "generation_calls": 0,
+    "qdrant_mutations": 0,
+    "source_document_changes": 0
+  },
+  "production_default": false,
+  "request_accounting": {
+    "benchmark_planner_requests": 33,
+    "benchmark_technical_retries": 0,
+    "completion_tokens": 1535,
+    "estimated_cost_usd": null,
+    "health_requests": 1,
+    "planner_fallbacks": 10,
+    "planner_successes": 23,
+    "prompt_tokens": 5297,
+    "total_tokens": 6832
+  },
+  "retrieval_gates": {
+    "added_mean_end_to_end_latency_seconds": {
+      "maximum_approximate": 5.0,
+      "observed": 11.836787242424244,
+      "passed": false
+    },
+    "complex_complete_evidence_gain": {
+      "observed": 0,
+      "passed": false,
+      "required_minimum_cases": 2
+    },
+    "cross_course_leakage": {
+      "maximum": 0,
+      "observed": 0,
+      "passed": true
+    },
+    "safe_planner_fallback": {
+      "fallback_count": 10,
+      "observed": true,
+      "passed": true,
+      "required": true
+    },
+    "single_source_recall_regression": {
+      "maximum": 0.02,
+      "observed": 0.0,
+      "passed": true
+    },
+    "within_course_multi_document_recall_delta": {
+      "observed": -0.045454545454545414,
+      "passed": false,
+      "required_minimum": 0.1
+    }
+  },
+  "retrieval_gates_passed": false,
+  "schema_version": "coverage-multi-query-decision-v1.1"
+}

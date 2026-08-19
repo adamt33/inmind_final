@@ -1,0 +1,506 @@
+{
+  "schema_version": "1.0",
+  "calibration_version": "reviewer-agreement-calibration-v1",
+  "status": "complete",
+  "inputs": {
+    "sample_case_count": 30,
+    "rating_dimensions": [
+      "faithfulness",
+      "correctness",
+      "relevance"
+    ],
+    "total_rating_pairs": 90,
+    "source_hashes_before": {
+      "evaluation/human_calibration_v1/sample_manifest.json": "27ce6b26b21c12aca257cc00cfe06c75e38519f6c11333f768a00e13fe9539f2",
+      "evaluation/human_calibration_v1/blind_cases.json": "bb14a9c71c1dfa3a021af9521dd8fd63e15bc3b6db07df62455843016f3983fe",
+      "evaluation/human_calibration_v1/human_labels.csv": "d88d9a157015fa408d8f0da873796d2f6ab839d8b2d3acc86f8a1856e5f6a6ad",
+      "evaluation/results/coursepilot_v2_generation_judgments_v4.jsonl": "1aa77395ef8e166f26843b86173950cbb220eed8dc3a22c22b8ee5188377821d"
+    },
+    "frozen_dataset_sha256": "fe4682ab445ad09be0b4ec61fe8a7094488b990404d0972b8c1fae3d7baee74b",
+    "frozen_corpus_manifest_sha256": "51b5fc84da9fbcadbf4d31d022801c771ae9bee8c4ee59498e16eb27ffbaa598"
+  },
+  "validation": {
+    "status": "PASS",
+    "label_rows": 30,
+    "unique_case_ids": 30,
+    "complete_rating_cells": 90,
+    "ratings_are_integers_1_to_5": true,
+    "unknown_case_ids": 0,
+    "missing_sample_case_ids": 0,
+    "duplicate_label_case_ids": 0,
+    "missing_qwen_case_ids": 0,
+    "strict_join_key": "case_id"
+  },
+  "interpretation_policy": {
+    "status": "predeclared_before_score_inspection",
+    "bands": {
+      "strong practical agreement": {
+        "overall_exact_agreement_min_percent": 70.0,
+        "overall_within_one_min_percent": 95.0,
+        "overall_mean_absolute_difference_max": 0.35,
+        "overall_major_disagreement_max_percent": 5.0,
+        "each_dimension_within_one_min_percent": 90.0
+      },
+      "acceptable agreement with identifiable differences": {
+        "overall_exact_agreement_min_percent": 40.0,
+        "overall_within_one_min_percent": 80.0,
+        "overall_mean_absolute_difference_max": 0.75,
+        "overall_major_disagreement_max_percent": 15.0,
+        "each_dimension_within_one_min_percent": 70.0
+      }
+    },
+    "fallback": "weak agreement requiring judge scores to be treated cautiously"
+  },
+  "per_dimension": {
+    "faithfulness": {
+      "rating_pair_count": 30,
+      "qwen_mean_score": 4.9667,
+      "reviewer_2_mean_score": 4.9667,
+      "exact_agreement": {
+        "count": 28,
+        "percentage": 93.3333
+      },
+      "within_one_point_agreement": {
+        "count": 30,
+        "percentage": 100.0
+      },
+      "mean_absolute_score_difference": 0.0667,
+      "major_disagreement": {
+        "count": 0,
+        "percentage": 0.0,
+        "definition": "absolute score difference >= 2"
+      }
+    },
+    "correctness": {
+      "rating_pair_count": 30,
+      "qwen_mean_score": 4.0667,
+      "reviewer_2_mean_score": 3.8333,
+      "exact_agreement": {
+        "count": 24,
+        "percentage": 80.0
+      },
+      "within_one_point_agreement": {
+        "count": 29,
+        "percentage": 96.6667
+      },
+      "mean_absolute_score_difference": 0.2333,
+      "major_disagreement": {
+        "count": 1,
+        "percentage": 3.3333,
+        "definition": "absolute score difference >= 2"
+      }
+    },
+    "relevance": {
+      "rating_pair_count": 30,
+      "qwen_mean_score": 4.3333,
+      "reviewer_2_mean_score": 4.2,
+      "exact_agreement": {
+        "count": 24,
+        "percentage": 80.0
+      },
+      "within_one_point_agreement": {
+        "count": 30,
+        "percentage": 100.0
+      },
+      "mean_absolute_score_difference": 0.2,
+      "major_disagreement": {
+        "count": 0,
+        "percentage": 0.0,
+        "definition": "absolute score difference >= 2"
+      }
+    }
+  },
+  "overall_all_90_rating_pairs": {
+    "rating_pair_count": 90,
+    "qwen_mean_score": 4.4556,
+    "reviewer_2_mean_score": 4.3333,
+    "exact_agreement": {
+      "count": 76,
+      "percentage": 84.4444
+    },
+    "within_one_point_agreement": {
+      "count": 89,
+      "percentage": 98.8889
+    },
+    "mean_absolute_score_difference": 0.1667,
+    "major_disagreement": {
+      "count": 1,
+      "percentage": 1.1111,
+      "definition": "absolute score difference >= 2"
+    }
+  },
+  "score_comparison_tables": {
+    "faithfulness": {
+      "rows_are_qwen_scores": true,
+      "columns_are_reviewer_2_scores": true,
+      "columns": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rows": [
+        {
+          "qwen_score": 1,
+          "reviewer_2_score_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          }
+        },
+        {
+          "qwen_score": 2,
+          "reviewer_2_score_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          }
+        },
+        {
+          "qwen_score": 3,
+          "reviewer_2_score_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          }
+        },
+        {
+          "qwen_score": 4,
+          "reviewer_2_score_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 1
+          }
+        },
+        {
+          "qwen_score": 5,
+          "reviewer_2_score_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 28
+          }
+        }
+      ]
+    },
+    "correctness": {
+      "rows_are_qwen_scores": true,
+      "columns_are_reviewer_2_scores": true,
+      "columns": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rows": [
+        {
+          "qwen_score": 1,
+          "reviewer_2_score_counts": {
+            "1": 5,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          }
+        },
+        {
+          "qwen_score": 2,
+          "reviewer_2_score_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          }
+        },
+        {
+          "qwen_score": 3,
+          "reviewer_2_score_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 0
+          }
+        },
+        {
+          "qwen_score": 4,
+          "reviewer_2_score_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 4,
+            "4": 2,
+            "5": 0
+          }
+        },
+        {
+          "qwen_score": 5,
+          "reviewer_2_score_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 1,
+            "5": 16
+          }
+        }
+      ]
+    },
+    "relevance": {
+      "rows_are_qwen_scores": true,
+      "columns_are_reviewer_2_scores": true,
+      "columns": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rows": [
+        {
+          "qwen_score": 1,
+          "reviewer_2_score_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          }
+        },
+        {
+          "qwen_score": 2,
+          "reviewer_2_score_counts": {
+            "1": 0,
+            "2": 5,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          }
+        },
+        {
+          "qwen_score": 3,
+          "reviewer_2_score_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 0
+          }
+        },
+        {
+          "qwen_score": 4,
+          "reviewer_2_score_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 2,
+            "4": 0,
+            "5": 1
+          }
+        },
+        {
+          "qwen_score": 5,
+          "reviewer_2_score_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 3,
+            "5": 18
+          }
+        }
+      ]
+    }
+  },
+  "major_disagreements": [
+    {
+      "case_id": "CV2-F-XC-02",
+      "dimension": "correctness",
+      "qwen_score": 5,
+      "reviewer_2_score": 3,
+      "absolute_difference": 2,
+      "student_question": "PCA and an autoencoder can both reduce dimensionality. What representation does each produce, and how is it obtained?",
+      "reference_answer": "PCA computes orthogonal variance-maximizing components; an autoencoder learns a compressed latent bottleneck through encoder–decoder reconstruction training.",
+      "required_facts_checklist": [
+        "PCA creates linearly uncorrelated principal components through an orthogonal transformation that captures variance.",
+        "An autoencoder learns a nonlinear encoder bottleneck and decoder by minimizing reconstruction error."
+      ],
+      "coursepilot_response": "Principal Component Analysis (PCA) produces a set of linearly uncorrelated features called principal components, which are obtained through orthogonal transformation to capture the maximum variance in the data, assuming linear relationships. Autoencoders produce a compressed representation in the code size or latent dimension (bottleneck), which is obtained by using nonlinear activation functions and layers that allow them to capture complex non-linear correlations.",
+      "retrieved_evidence_source_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "reviewer_note": "Correct representations but omits reconstruction training for the autoencoder"
+    }
+  ],
+  "major_disagreement_count": 1,
+  "representative_disagreement_analyses": [
+    {
+      "case_id": "CV2-F-XC-02",
+      "classification": "major disagreement",
+      "student_question": "PCA and an autoencoder can both reduce dimensionality. What representation does each produce, and how is it obtained?",
+      "reference_answer": "PCA computes orthogonal variance-maximizing components; an autoencoder learns a compressed latent bottleneck through encoder–decoder reconstruction training.",
+      "required_facts_checklist": [
+        "PCA creates linearly uncorrelated principal components through an orthogonal transformation that captures variance.",
+        "An autoencoder learns a nonlinear encoder bottleneck and decoder by minimizing reconstruction error."
+      ],
+      "retrieved_evidence_source_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "coursepilot_response": "Principal Component Analysis (PCA) produces a set of linearly uncorrelated features called principal components, which are obtained through orthogonal transformation to capture the maximum variance in the data, assuming linear relationships. Autoencoders produce a compressed representation in the code size or latent dimension (bottleneck), which is obtained by using nonlinear activation functions and layers that allow them to capture complex non-linear correlations.",
+      "scores": {
+        "faithfulness": {
+          "qwen": 5,
+          "reviewer_2": 5
+        },
+        "correctness": {
+          "qwen": 5,
+          "reviewer_2": 3
+        },
+        "relevance": {
+          "qwen": 5,
+          "reviewer_2": 4
+        }
+      },
+      "reviewer_note": "Correct representations but omits reconstruction training for the autoencoder",
+      "analysis": {
+        "fact_or_evidence_focus": "The answer correctly contrasted PCA's linear principal components with an autoencoder's nonlinear bottleneck, but it omitted the required fact that the encoder and decoder learn that representation by minimizing reconstruction error.",
+        "relative_strictness": "Qwen appears more lenient on correctness: it awarded 5 while Reviewer 2 awarded 3 for the missing training mechanism.",
+        "effect_on_system_conclusion": "This is the only two-point disagreement in all 90 rating pairs, so it does not change the overall agreement conclusion. It does show that Qwen may under-penalize an omitted required fact in a two-part answer."
+      }
+    },
+    {
+      "case_id": "CV2-F-EL-03",
+      "classification": "one-point disagreement",
+      "student_question": "How does the center-tapped full-wave rectifier use the two input half-cycles to produce a unipolar output?",
+      "reference_answer": "The center tap and alternating diodes route each sinusoidal half-cycle through the load in the same polarity, producing a full-wave unipolar output.",
+      "required_facts_checklist": [
+        "The full-wave rectifier uses both halves of the input sinusoid.",
+        "The two diodes conduct on alternate half-cycles so both halves appear with the same output polarity."
+      ],
+      "retrieved_evidence_source_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "coursepilot_response": "The center-tapped full-wave rectifier utilizes both halves of the input sinusoid to produce a unipolar output waveform. It allows current to flow in the same direction during both positive and negative input half-cycles, resulting in a continuous unipolar output.",
+      "scores": {
+        "faithfulness": {
+          "qwen": 4,
+          "reviewer_2": 5
+        },
+        "correctness": {
+          "qwen": 4,
+          "reviewer_2": 3
+        },
+        "relevance": {
+          "qwen": 5,
+          "reviewer_2": 4
+        }
+      },
+      "reviewer_note": "Correct same-polarity result but omits alternate diode conduction mechanism",
+      "analysis": {
+        "fact_or_evidence_focus": "The response gave the correct same-polarity output result, but did not state that the two diodes conduct on alternate half-cycles, which was an explicit required fact and was visible in the retrieved evidence.",
+        "relative_strictness": "Reviewer 2 was stricter on correctness and relevance, while Qwen was slightly stricter on faithfulness. The differences are all one point.",
+        "effect_on_system_conclusion": "This identifies a small difference in how completeness is weighted; it does not overturn the shared judgment that the response was useful but incomplete."
+      }
+    },
+    {
+      "case_id": "CV2-F-NET-03",
+      "classification": "one-point disagreement",
+      "student_question": "How does the receiver use the agreed CRC generator to detect a corrupted frame?",
+      "reference_answer": "The sender appends a remainder that makes the frame divisible by G; the receiver repeats modulo-2 division and treats any nonzero remainder as corruption.",
+      "required_facts_checklist": [
+        "Sender chooses CRC bits so the transmitted bit sequence is divisible by generator G modulo 2.",
+        "Receiver divides by G; a nonzero remainder signals an error."
+      ],
+      "retrieved_evidence_source_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "coursepilot_response": "The receiver uses the agreed-upon CRC generator polynomial to divide the check-summed frame or data bits combined with the CRC bits. If the division results in a non-zero remainder or any remainder, an error is detected in the frame.",
+      "scores": {
+        "faithfulness": {
+          "qwen": 5,
+          "reviewer_2": 4
+        },
+        "correctness": {
+          "qwen": 4,
+          "reviewer_2": 3
+        },
+        "relevance": {
+          "qwen": 5,
+          "reviewer_2": 5
+        }
+      },
+      "reviewer_note": "Correct receiver method but omits sender construction and uses imprecise remainder wording",
+      "analysis": {
+        "fact_or_evidence_focus": "The response described the receiver dividing by the agreed generator, but omitted the sender's construction of CRC bits that makes the frame divisible by G. Its phrase 'non-zero remainder or any remainder' was also less precise than the required nonzero-remainder condition.",
+        "relative_strictness": "Qwen appears one point more lenient on both faithfulness and correctness; both reviewers agreed fully on relevance.",
+        "effect_on_system_conclusion": "The disagreement is minor and concerns completeness and precision, not the core receiver-side CRC method, so it does not change the overall system conclusion."
+      }
+    },
+    {
+      "case_id": "CV2-F-LLM-03",
+      "classification": "one-point disagreement",
+      "student_question": "What is prompt engineering optimizing when the underlying language model is accessed through an API?",
+      "reference_answer": "It optimizes the formulation and presentation of instructions—the way a request is communicated to the model through the API.",
+      "required_facts_checklist": [
+        "Prompt engineering focuses on how an instruction is communicated, not only what is said."
+      ],
+      "retrieved_evidence_source_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "coursepilot_response": "When the underlying language model is accessed through an API, prompt engineering involves utilizing systematic strategies and iterative techniques to refine and optimize prompts. This process aims to maximize the accuracy and effectiveness of the model's outputs without updating its actual weights.",
+      "scores": {
+        "faithfulness": {
+          "qwen": 5,
+          "reviewer_2": 5
+        },
+        "correctness": {
+          "qwen": 4,
+          "reviewer_2": 4
+        },
+        "relevance": {
+          "qwen": 4,
+          "reviewer_2": 5
+        }
+      },
+      "reviewer_note": "Correct prompt optimization idea with minor omission of the how-versus-what distinction",
+      "analysis": {
+        "fact_or_evidence_focus": "The response accurately described refining prompts without changing model weights, but did not explicitly state the lecture's distinction that optimization concerns how the request is communicated rather than only what is said.",
+        "relative_strictness": "Qwen was stricter on relevance (4 versus 5); both reviewers gave the same faithfulness and correctness scores.",
+        "effect_on_system_conclusion": "This is a small difference about directness. Both reviewers still treated the answer as strong, so it does not change the overall conclusion."
+      }
+    }
+  ],
+  "representative_selection_note": "Only one major disagreement exists. The report analyzes that case plus three deterministic one-point disagreements without describing the minor cases as major.",
+  "conclusion": {
+    "description": "strong practical agreement",
+    "justification": "Across all 90 rating pairs, exact agreement was 84.44%, within-one-point agreement was 98.89%, mean absolute difference was 0.1667, and 1 pair had a difference of at least two points."
+  }
+}

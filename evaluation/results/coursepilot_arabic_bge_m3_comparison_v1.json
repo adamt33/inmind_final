@@ -1,0 +1,587 @@
+{
+  "schema_version": "coursepilot-arabic-bge-m3-comparison-result-v1",
+  "dataset": {
+    "path": "evaluation/datasets/coursepilot_arabic_bge_m3_comparison_v1.json",
+    "sha256": "743c9144594eb3888cd026fffec6ec4c99d68f80e2ad8fd9e3fe4f2a2a897f3b"
+  },
+  "fixed_course": "Arabic Narrative Elements",
+  "collection_metadata": {
+    "nomic": {
+      "collection_name": "coursepilot_corpus_v2_nomic",
+      "point_count": 4092,
+      "vector_dimension": 768,
+      "distance": "Cosine",
+      "dimension_valid": true
+    },
+    "bge_m3": {
+      "collection_name": "coursepilot_corpus_v2_arabic_bge_m3",
+      "point_count": 21,
+      "vector_dimension": 1024,
+      "distance": "Cosine",
+      "dimension_valid": true
+    }
+  },
+  "models": {
+    "nomic": {
+      "model": "nomic-embed-text:latest",
+      "collection": "coursepilot_corpus_v2_nomic",
+      "metrics": {
+        "precision_at_5": 0.38888888888888884,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 0.8055555555555555,
+        "course_purity": 1.0,
+        "complete_evidence_success_rate": 1.0,
+        "wrong_course_count": 0,
+        "citation_metadata_valid_rate": 1.0,
+        "mean_latency_ms": 3119.9498333333336,
+        "p95_latency_ms": 4091.488,
+        "case_count": 6,
+        "ar_mrr_at_10": 0.8666666666666666,
+        "en_mrr_at_10": 0.5
+      },
+      "rows": [
+        {
+          "query_id": "CV2-F-AR-01",
+          "query_language": "ar",
+          "latency_ms": 4091.488,
+          "precision_at_5": 0.3333333333333333,
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_10": 1.0,
+          "complete_evidence_success": true,
+          "course_purity": 1.0,
+          "wrong_course_count": 0,
+          "citation_metadata_valid": true,
+          "first_relevant_rank": 1,
+          "top_10": [
+            {
+              "rank": 1,
+              "document_id": "cp2-60c77206-a7ef-5ddd-afa1-a82fb6c4e9c6",
+              "filename": "الفضاء-الوصف-الحبكة-المنظور (3).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.774249162741969
+            },
+            {
+              "rank": 2,
+              "document_id": "cp2-a7def064-f58f-5df0-b3c5-50e5c141a1ba",
+              "filename": "عناصر السّرد(1) (2)(1).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.755966403709584
+            },
+            {
+              "rank": 3,
+              "document_id": "cp2-80e8c832-9abc-586d-957c-8aea778f04e3",
+              "filename": "المدخل إلى الفنّ القصصيّ (4) (AutoRecovered).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.7389485308313152
+            }
+          ]
+        },
+        {
+          "query_id": "CV2-F-AR-02",
+          "query_language": "ar",
+          "latency_ms": 2810.651,
+          "precision_at_5": 0.3333333333333333,
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_10": 0.3333333333333333,
+          "complete_evidence_success": true,
+          "course_purity": 1.0,
+          "wrong_course_count": 0,
+          "citation_metadata_valid": true,
+          "first_relevant_rank": 3,
+          "top_10": [
+            {
+              "rank": 1,
+              "document_id": "cp2-60c77206-a7ef-5ddd-afa1-a82fb6c4e9c6",
+              "filename": "الفضاء-الوصف-الحبكة-المنظور (3).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.8184135424797383
+            },
+            {
+              "rank": 2,
+              "document_id": "cp2-a7def064-f58f-5df0-b3c5-50e5c141a1ba",
+              "filename": "عناصر السّرد(1) (2)(1).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.7930840994452835
+            },
+            {
+              "rank": 3,
+              "document_id": "cp2-80e8c832-9abc-586d-957c-8aea778f04e3",
+              "filename": "المدخل إلى الفنّ القصصيّ (4) (AutoRecovered).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.7724161848526782
+            }
+          ]
+        },
+        {
+          "query_id": "CV2-F-AR-03",
+          "query_language": "ar",
+          "latency_ms": 2927.202,
+          "precision_at_5": 0.3333333333333333,
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_10": 1.0,
+          "complete_evidence_success": true,
+          "course_purity": 1.0,
+          "wrong_course_count": 0,
+          "citation_metadata_valid": true,
+          "first_relevant_rank": 1,
+          "top_10": [
+            {
+              "rank": 1,
+              "document_id": "cp2-80e8c832-9abc-586d-957c-8aea778f04e3",
+              "filename": "المدخل إلى الفنّ القصصيّ (4) (AutoRecovered).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.8346374563464634
+            },
+            {
+              "rank": 2,
+              "document_id": "cp2-a7def064-f58f-5df0-b3c5-50e5c141a1ba",
+              "filename": "عناصر السّرد(1) (2)(1).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.8337233416306706
+            },
+            {
+              "rank": 3,
+              "document_id": "cp2-60c77206-a7ef-5ddd-afa1-a82fb6c4e9c6",
+              "filename": "الفضاء-الوصف-الحبكة-المنظور (3).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.803670100308261
+            }
+          ]
+        },
+        {
+          "query_id": "CV2-F-AR-04",
+          "query_language": "ar",
+          "latency_ms": 2962.584,
+          "precision_at_5": 0.3333333333333333,
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_10": 1.0,
+          "complete_evidence_success": true,
+          "course_purity": 1.0,
+          "wrong_course_count": 0,
+          "citation_metadata_valid": true,
+          "first_relevant_rank": 1,
+          "top_10": [
+            {
+              "rank": 1,
+              "document_id": "cp2-a7def064-f58f-5df0-b3c5-50e5c141a1ba",
+              "filename": "عناصر السّرد(1) (2)(1).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.8196332726343782
+            },
+            {
+              "rank": 2,
+              "document_id": "cp2-80e8c832-9abc-586d-957c-8aea778f04e3",
+              "filename": "المدخل إلى الفنّ القصصيّ (4) (AutoRecovered).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.8017973562790368
+            },
+            {
+              "rank": 3,
+              "document_id": "cp2-60c77206-a7ef-5ddd-afa1-a82fb6c4e9c6",
+              "filename": "الفضاء-الوصف-الحبكة-المنظور (3).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.8010065764034053
+            }
+          ]
+        },
+        {
+          "query_id": "CV2-F-AR-M01",
+          "query_language": "ar",
+          "latency_ms": 2947.212,
+          "precision_at_5": 0.6666666666666666,
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_10": 1.0,
+          "complete_evidence_success": true,
+          "course_purity": 1.0,
+          "wrong_course_count": 0,
+          "citation_metadata_valid": true,
+          "first_relevant_rank": 1,
+          "top_10": [
+            {
+              "rank": 1,
+              "document_id": "cp2-60c77206-a7ef-5ddd-afa1-a82fb6c4e9c6",
+              "filename": "الفضاء-الوصف-الحبكة-المنظور (3).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.8130833604665514
+            },
+            {
+              "rank": 2,
+              "document_id": "cp2-a7def064-f58f-5df0-b3c5-50e5c141a1ba",
+              "filename": "عناصر السّرد(1) (2)(1).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.7986316268781858
+            },
+            {
+              "rank": 3,
+              "document_id": "cp2-80e8c832-9abc-586d-957c-8aea778f04e3",
+              "filename": "المدخل إلى الفنّ القصصيّ (4) (AutoRecovered).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.7798364644221885
+            }
+          ]
+        },
+        {
+          "query_id": "AR-BGE-V1-EN-01",
+          "query_language": "en",
+          "latency_ms": 2980.562,
+          "precision_at_5": 0.3333333333333333,
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_10": 0.5,
+          "complete_evidence_success": true,
+          "course_purity": 1.0,
+          "wrong_course_count": 0,
+          "citation_metadata_valid": true,
+          "first_relevant_rank": 2,
+          "top_10": [
+            {
+              "rank": 1,
+              "document_id": "cp2-80e8c832-9abc-586d-957c-8aea778f04e3",
+              "filename": "المدخل إلى الفنّ القصصيّ (4) (AutoRecovered).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.4214806313007807
+            },
+            {
+              "rank": 2,
+              "document_id": "cp2-60c77206-a7ef-5ddd-afa1-a82fb6c4e9c6",
+              "filename": "الفضاء-الوصف-الحبكة-المنظور (3).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.4034355038770631
+            },
+            {
+              "rank": 3,
+              "document_id": "cp2-a7def064-f58f-5df0-b3c5-50e5c141a1ba",
+              "filename": "عناصر السّرد(1) (2)(1).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.3919015238075768
+            }
+          ]
+        }
+      ]
+    },
+    "bge_m3": {
+      "model": "bge-m3:latest",
+      "collection": "coursepilot_corpus_v2_arabic_bge_m3",
+      "metrics": {
+        "precision_at_5": 0.38888888888888884,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_10": 1.0,
+        "course_purity": 1.0,
+        "complete_evidence_success_rate": 1.0,
+        "wrong_course_count": 0,
+        "citation_metadata_valid_rate": 1.0,
+        "mean_latency_ms": 3406.6365,
+        "p95_latency_ms": 3423.05,
+        "case_count": 6,
+        "ar_mrr_at_10": 1.0,
+        "en_mrr_at_10": 1.0
+      },
+      "rows": [
+        {
+          "query_id": "CV2-F-AR-01",
+          "query_language": "ar",
+          "latency_ms": 3422.259,
+          "precision_at_5": 0.3333333333333333,
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_10": 1.0,
+          "complete_evidence_success": true,
+          "course_purity": 1.0,
+          "wrong_course_count": 0,
+          "citation_metadata_valid": true,
+          "first_relevant_rank": 1,
+          "top_10": [
+            {
+              "rank": 1,
+              "document_id": "cp2-60c77206-a7ef-5ddd-afa1-a82fb6c4e9c6",
+              "filename": "الفضاء-الوصف-الحبكة-المنظور (3).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.7000405265349989
+            },
+            {
+              "rank": 2,
+              "document_id": "cp2-80e8c832-9abc-586d-957c-8aea778f04e3",
+              "filename": "المدخل إلى الفنّ القصصيّ (4) (AutoRecovered).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.594334807524316
+            },
+            {
+              "rank": 3,
+              "document_id": "cp2-a7def064-f58f-5df0-b3c5-50e5c141a1ba",
+              "filename": "عناصر السّرد(1) (2)(1).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.5714238986681199
+            }
+          ]
+        },
+        {
+          "query_id": "CV2-F-AR-02",
+          "query_language": "ar",
+          "latency_ms": 3423.05,
+          "precision_at_5": 0.3333333333333333,
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_10": 1.0,
+          "complete_evidence_success": true,
+          "course_purity": 1.0,
+          "wrong_course_count": 0,
+          "citation_metadata_valid": true,
+          "first_relevant_rank": 1,
+          "top_10": [
+            {
+              "rank": 1,
+              "document_id": "cp2-80e8c832-9abc-586d-957c-8aea778f04e3",
+              "filename": "المدخل إلى الفنّ القصصيّ (4) (AutoRecovered).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.5905980246903416
+            },
+            {
+              "rank": 2,
+              "document_id": "cp2-a7def064-f58f-5df0-b3c5-50e5c141a1ba",
+              "filename": "عناصر السّرد(1) (2)(1).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.5790919893570706
+            },
+            {
+              "rank": 3,
+              "document_id": "cp2-60c77206-a7ef-5ddd-afa1-a82fb6c4e9c6",
+              "filename": "الفضاء-الوصف-الحبكة-المنظور (3).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.5553353579164411
+            }
+          ]
+        },
+        {
+          "query_id": "CV2-F-AR-03",
+          "query_language": "ar",
+          "latency_ms": 3419.254,
+          "precision_at_5": 0.3333333333333333,
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_10": 1.0,
+          "complete_evidence_success": true,
+          "course_purity": 1.0,
+          "wrong_course_count": 0,
+          "citation_metadata_valid": true,
+          "first_relevant_rank": 1,
+          "top_10": [
+            {
+              "rank": 1,
+              "document_id": "cp2-80e8c832-9abc-586d-957c-8aea778f04e3",
+              "filename": "المدخل إلى الفنّ القصصيّ (4) (AutoRecovered).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.541625003416105
+            },
+            {
+              "rank": 2,
+              "document_id": "cp2-a7def064-f58f-5df0-b3c5-50e5c141a1ba",
+              "filename": "عناصر السّرد(1) (2)(1).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.5102937959818901
+            },
+            {
+              "rank": 3,
+              "document_id": "cp2-60c77206-a7ef-5ddd-afa1-a82fb6c4e9c6",
+              "filename": "الفضاء-الوصف-الحبكة-المنظور (3).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.4901765304759798
+            }
+          ]
+        },
+        {
+          "query_id": "CV2-F-AR-04",
+          "query_language": "ar",
+          "latency_ms": 3370.024,
+          "precision_at_5": 0.3333333333333333,
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_10": 1.0,
+          "complete_evidence_success": true,
+          "course_purity": 1.0,
+          "wrong_course_count": 0,
+          "citation_metadata_valid": true,
+          "first_relevant_rank": 1,
+          "top_10": [
+            {
+              "rank": 1,
+              "document_id": "cp2-a7def064-f58f-5df0-b3c5-50e5c141a1ba",
+              "filename": "عناصر السّرد(1) (2)(1).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.6396050207110575
+            },
+            {
+              "rank": 2,
+              "document_id": "cp2-80e8c832-9abc-586d-957c-8aea778f04e3",
+              "filename": "المدخل إلى الفنّ القصصيّ (4) (AutoRecovered).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.524497380926981
+            },
+            {
+              "rank": 3,
+              "document_id": "cp2-60c77206-a7ef-5ddd-afa1-a82fb6c4e9c6",
+              "filename": "الفضاء-الوصف-الحبكة-المنظور (3).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.5128645521093156
+            }
+          ]
+        },
+        {
+          "query_id": "CV2-F-AR-M01",
+          "query_language": "ar",
+          "latency_ms": 3399.104,
+          "precision_at_5": 0.6666666666666666,
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_10": 1.0,
+          "complete_evidence_success": true,
+          "course_purity": 1.0,
+          "wrong_course_count": 0,
+          "citation_metadata_valid": true,
+          "first_relevant_rank": 1,
+          "top_10": [
+            {
+              "rank": 1,
+              "document_id": "cp2-60c77206-a7ef-5ddd-afa1-a82fb6c4e9c6",
+              "filename": "الفضاء-الوصف-الحبكة-المنظور (3).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.6936687737022997
+            },
+            {
+              "rank": 2,
+              "document_id": "cp2-a7def064-f58f-5df0-b3c5-50e5c141a1ba",
+              "filename": "عناصر السّرد(1) (2)(1).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.5646967823249753
+            },
+            {
+              "rank": 3,
+              "document_id": "cp2-80e8c832-9abc-586d-957c-8aea778f04e3",
+              "filename": "المدخل إلى الفنّ القصصيّ (4) (AutoRecovered).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.5586142030067272
+            }
+          ]
+        },
+        {
+          "query_id": "AR-BGE-V1-EN-01",
+          "query_language": "en",
+          "latency_ms": 3406.128,
+          "precision_at_5": 0.3333333333333333,
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_10": 1.0,
+          "complete_evidence_success": true,
+          "course_purity": 1.0,
+          "wrong_course_count": 0,
+          "citation_metadata_valid": true,
+          "first_relevant_rank": 1,
+          "top_10": [
+            {
+              "rank": 1,
+              "document_id": "cp2-60c77206-a7ef-5ddd-afa1-a82fb6c4e9c6",
+              "filename": "الفضاء-الوصف-الحبكة-المنظور (3).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.6455066532146988
+            },
+            {
+              "rank": 2,
+              "document_id": "cp2-80e8c832-9abc-586d-957c-8aea778f04e3",
+              "filename": "المدخل إلى الفنّ القصصيّ (4) (AutoRecovered).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.5283293193389703
+            },
+            {
+              "rank": 3,
+              "document_id": "cp2-a7def064-f58f-5df0-b3c5-50e5c141a1ba",
+              "filename": "عناصر السّرد(1) (2)(1).docx",
+              "course": "Arabic Narrative Elements",
+              "citation_unit": "section",
+              "unit_number": 1,
+              "score": 0.52231481624336
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "adoption_gate": {
+    "requirements": {
+      "recall_not_decreased": true,
+      "complete_evidence_not_decreased": true,
+      "course_purity_100_percent": true,
+      "no_wrong_course_leakage": true,
+      "citation_metadata_valid": true,
+      "meaningful_improvement": true
+    },
+    "deltas": {
+      "overall_mrr_delta": 0.19444444444444453,
+      "arabic_mrr_delta": 0.13333333333333341,
+      "english_over_arabic_mrr_delta": 0.5
+    },
+    "passed": true,
+    "decision": "adopt"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": "coursepilot-arabic-bge-m3-comparison-v1",
+  "status": "frozen_before_retrieval",
+  "course": "Arabic Narrative Elements",
+  "construction_policy": {
+    "benchmark_cases": "Every Arabic Narrative Elements case from the frozen 60-question Corpus v2 benchmark.",
+    "additional_cases": "One English paraphrase over an already source-verified benchmark unit; no retrieval output was consulted.",
+    "selection_used_model_scores": false,
+    "selection_queried_qdrant": false
+  },
+  "source_artifacts": [
+    {
+      "path": "evaluation/datasets/coursepilot_corpus_v2_formal_baseline.json",
+      "sha256": "fe4682ab445ad09be0b4ec61fe8a7094488b990404d0972b8c1fae3d7baee74b"
+    },
+    {
+      "path": "evaluation/results/coursepilot_corpus_v2_manifest.json",
+      "sha256": "51b5fc84da9fbcadbf4d31d022801c771ae9bee8c4ee59498e16eb27ffbaa598"
+    }
+  ],
+  "retrieval_policy": {
+    "course_filter": "Arabic Narrative Elements",
+    "candidate_limit": 10,
+    "precision_recall_cutoff": 5,
+    "reciprocal_rank_cutoff": 10,
+    "deduplicate_by": ["document_id", "citation_unit", "unit_number"],
+    "nomic_query_prefix": "search_query: ",
+    "bge_m3_query_prefix": ""
+  },
+  "adoption_gate": {
+    "recall_at_5_must_not_decrease": true,
+    "complete_evidence_success_must_not_decrease": true,
+    "course_purity_must_equal": 1.0,
+    "wrong_course_leakage_must_equal": 0,
+    "citation_metadata_must_be_valid": true,
+    "meaningful_improvement": "At least one of: overall MRR@10 improves by 0.03, Arabic-query MRR@10 improves by 0.05, or English-over-Arabic MRR@10 improves by 0.10."
+  },
+  "cases": [
+    {
+      "query_id": "CV2-F-AR-01",
+      "query_language": "ar",
+      "question": "ما الوظائف التي يؤديها الوصف داخل النص الروائي؟",
+      "expected_units": [{"document_id": "cp2-60c77206-a7ef-5ddd-afa1-a82fb6c4e9c6", "citation_unit": "section", "unit_number": 1}]
+    },
+    {
+      "query_id": "CV2-F-AR-02",
+      "query_language": "ar",
+      "question": "كيف يختلف السرد الموضوعي عن السرد الذاتي في مقدار معرفة القارئ بالأحداث والشخصيات؟",
+      "expected_units": [{"document_id": "cp2-80e8c832-9abc-586d-957c-8aea778f04e3", "citation_unit": "section", "unit_number": 1}]
+    },
+    {
+      "query_id": "CV2-F-AR-03",
+      "query_language": "ar",
+      "question": "لماذا يمكن قراءة الأقصوصة عادةً في جلسة واحدة، وما السمات البنيوية التي تحقق ذلك؟",
+      "expected_units": [{"document_id": "cp2-80e8c832-9abc-586d-957c-8aea778f04e3", "citation_unit": "section", "unit_number": 1}]
+    },
+    {
+      "query_id": "CV2-F-AR-04",
+      "query_language": "ar",
+      "question": "إذا أراد الراوي تسريع سنوات من الحكاية أو إبطاء لحظة حوارية، فما التقنيات الزمنية المناسبة؟",
+      "expected_units": [{"document_id": "cp2-a7def064-f58f-5df0-b3c5-50e5c141a1ba", "citation_unit": "section", "unit_number": 1}]
+    },
+    {
+      "query_id": "CV2-F-AR-M01",
+      "query_language": "ar",
+      "question": "كيف تتكامل زاوية الراوي مع التبئير في تحديد ما يعرفه القارئ عن الشخصية؟",
+      "expected_units": [
+        {"document_id": "cp2-80e8c832-9abc-586d-957c-8aea778f04e3", "citation_unit": "section", "unit_number": 1},
+        {"document_id": "cp2-60c77206-a7ef-5ddd-afa1-a82fb6c4e9c6", "citation_unit": "section", "unit_number": 1}
+      ]
+    },
+    {
+      "query_id": "AR-BGE-V1-EN-01",
+      "query_language": "en",
+      "question": "What functions does description perform within a narrative text?",
+      "verification_note": "English paraphrase of the source-verified CV2-F-AR-01 claim and authoritative unit.",
+      "expected_units": [{"document_id": "cp2-60c77206-a7ef-5ddd-afa1-a82fb6c4e9c6", "citation_unit": "section", "unit_number": 1}]
+    }
+  ]
+}
