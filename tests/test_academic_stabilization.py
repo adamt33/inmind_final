@@ -82,17 +82,21 @@ def test_strong_evidence_provider_abstention_gets_one_bounded_reassessment(
             return SimpleNamespace(parsed=outputs.pop(0))
 
     monkeypatch.setattr(
-        "app.generation.genai.Client",
+        "app.academic_generation_provider.genai.Client",
         lambda **_: SimpleNamespace(models=FakeModels()),
     )
     result = generate_language_controlled_answer_from_evidence(
         question="Explain the Z-transform.",
         retrieved=[_source()],
         routing=_routing(),
-        settings=Settings(gemini_api_key="test-key"),
+        settings=Settings(
+            gemini_api_key="test-key",
+            academic_generation_provider="gemini",
+        ),
     )
 
     assert len(calls) == 2
+    assert "every rule it applies is explicitly present" in calls[1]["contents"]
     assert result["answerable"] is True
     assert len(result["citations"]) == 1
     assert result["_generation_diagnostics"] == {
@@ -104,10 +108,48 @@ def test_strong_evidence_provider_abstention_gets_one_bounded_reassessment(
         "support_reassessment_error_category": None,
         "retry_count": 1,
         "fallback_used": False,
+        "provider_name": "gemini",
+        "model_name": "gemini-3.5-flash-lite",
+        "provider_primary_failure_category": None,
     }
 
 
-def test_weak_evidence_abstention_is_not_retried(monkeypatch: Any) -> None:
+def test_lower_scored_authoritative_evidence_gets_one_bounded_reassessment(
+    monkeypatch: Any,
+) -> None:
+    outputs = [
+        GenerationOutput(answerable=False, answer="", used_source_ids=[]),
+        GenerationOutput(answerable=False, answer="", used_source_ids=[]),
+    ]
+    calls = 0
+
+    class FakeModels:
+        @staticmethod
+        def generate_content(**_: Any) -> Any:
+            nonlocal calls
+            calls += 1
+            return SimpleNamespace(parsed=outputs.pop(0))
+
+    monkeypatch.setattr(
+        "app.academic_generation_provider.genai.Client",
+        lambda **_: SimpleNamespace(models=FakeModels()),
+    )
+    result = generate_language_controlled_answer_from_evidence(
+        question="Unsupported request.",
+        retrieved=[_source(score=0.79)],
+        routing=_routing(),
+        settings=Settings(
+            gemini_api_key="test-key",
+            academic_generation_provider="gemini",
+        ),
+    )
+
+    assert calls == 2
+    assert result["answerable"] is False
+    assert result["_generation_diagnostics"]["retry_count"] == 1
+
+
+def test_malformed_evidence_cannot_trigger_reassessment(monkeypatch: Any) -> None:
     calls = 0
 
     class FakeModels:
@@ -124,14 +166,19 @@ def test_weak_evidence_abstention_is_not_retried(monkeypatch: Any) -> None:
             )
 
     monkeypatch.setattr(
-        "app.generation.genai.Client",
+        "app.academic_generation_provider.genai.Client",
         lambda **_: SimpleNamespace(models=FakeModels()),
     )
+    malformed = _source(score=0.99)
+    malformed["document_id"] = ""
     result = generate_language_controlled_answer_from_evidence(
         question="Unsupported request.",
-        retrieved=[_source(score=0.79)],
+        retrieved=[malformed],
         routing=_routing(),
-        settings=Settings(gemini_api_key="test-key"),
+        settings=Settings(
+            gemini_api_key="test-key",
+            academic_generation_provider="gemini",
+        ),
     )
 
     assert calls == 1
@@ -158,21 +205,26 @@ def test_reassessment_failure_preserves_safe_abstention(monkeypatch: Any) -> Non
             )
 
     monkeypatch.setattr(
-        "app.generation.genai.Client",
+        "app.academic_generation_provider.genai.Client",
         lambda **_: SimpleNamespace(models=FakeModels()),
     )
     result = generate_language_controlled_answer_from_evidence(
         question="Explain the Z-transform.",
         retrieved=[_source()],
         routing=_routing(),
-        settings=Settings(gemini_api_key="test-key"),
+        settings=Settings(
+            gemini_api_key="test-key",
+            academic_generation_provider="gemini",
+        ),
     )
 
     assert calls == 2
     assert result["answerable"] is False
     diagnostics = result["_generation_diagnostics"]
-    assert diagnostics["fallback_used"] is True
-    assert diagnostics["support_reassessment_error_category"] == "RuntimeError"
+    assert diagnostics["fallback_used"] is False
+    assert diagnostics["support_reassessment_error_category"] == (
+        "AcademicProviderError"
+    )
     assert "provider payload" not in json.dumps(diagnostics)
 
 

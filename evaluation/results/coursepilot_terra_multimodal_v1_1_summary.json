@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "evaluation_id": "coursepilot-terra-multimodal-comparison-v1.1",
+  "rows": 16,
+  "providers": {
+    "gemini": {
+      "rows": 8,
+      "completed": 8,
+      "failed": 0,
+      "all_checks_passed": 4,
+      "requests": 8,
+      "retries": 0,
+      "input_tokens": 54132,
+      "output_tokens": 949,
+      "total_tokens": 55081,
+      "estimated_cost_usd": 0.0186121,
+      "mean_latency_ms": 3942.637,
+      "median_latency_ms": 3181.594,
+      "p95_latency_ms": 11168.049
+    },
+    "terra": {
+      "rows": 8,
+      "completed": 8,
+      "failed": 0,
+      "all_checks_passed": 4,
+      "requests": 8,
+      "retries": 0,
+      "input_tokens": 64352,
+      "output_tokens": 898,
+      "total_tokens": 65250,
+      "estimated_cost_usd": 0.13948,
+      "mean_latency_ms": 3580.211,
+      "median_latency_ms": 3351.594,
+      "p95_latency_ms": 4247.613
+    }
+  },
+  "retrieval_calls": 0,
+  "qdrant_calls": 0,
+  "side_effect_calls": 0,
+  "production_changed": false,
+  "dataset_sha256": "3851f1b490ae05c978b7388f5bb9ef755c2169ceeaf6cd0e45bd36ac5c2f01c5",
+  "canary_gate_passed": true,
+  "full_run_authorized": true,
+  "full_run_complete": true,
+  "frozen_inputs_unchanged": true
+}

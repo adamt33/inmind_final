@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "evaluation_id": "coursepilot-terra-multimodal-comparison-v1.1-review",
+  "review_type": "bounded assistant evidence review; not an independent human or model judge",
+  "scored_artifact_sha256": "4183d4d753f8b58e844c4cdac3eda78c37a4cb06191b7e2b687db2bf4ae0c36d",
+  "rows": [
+    {
+      "case_id": "TMV1-01",
+      "result": "comparable",
+      "reason": "Both state the correct Thevenin and Norton resistance limits with valid S1 provenance.",
+      "review_basis": "frozen question, reference facts, saved context, and canonical provider answers"
+    },
+    {
+      "case_id": "TMV1-02",
+      "result": "terra_preferred",
+      "reason": "Both are correct; Terra preserves the equations in LaTeX and explicitly shows the rect integral that yields one.",
+      "review_basis": "frozen question, reference facts, saved context, and canonical provider answers"
+    },
+    {
+      "case_id": "TMV1-03",
+      "result": "terra_preferred",
+      "reason": "Both cover output size and depth; Terra is concise, includes the integer-output floor, and visibly cites S1.",
+      "review_basis": "frozen question, reference facts, saved context, and canonical provider answers"
+    },
+    {
+      "case_id": "TMV1-04",
+      "result": "comparable",
+      "reason": "Both identify the queue and the exact A-through-F visit order; Terra is simply more concise.",
+      "review_basis": "frozen question, reference facts, saved context, and canonical provider answers"
+    },
+    {
+      "case_id": "TMV1-05",
+      "result": "comparable",
+      "reason": "Both describe alternating diode conduction and same-direction load current using the diagram evidence.",
+      "review_basis": "frozen question, reference facts, saved context, and canonical provider answers"
+    },
+    {
+      "case_id": "TMV1-06",
+      "result": "comparable",
+      "reason": "Both reproduce the cutoff, active, and saturation EBJ/CBJ table entries correctly.",
+      "review_basis": "frozen question, reference facts, saved context, and canonical provider answers"
+    },
+    {
+      "case_id": "TMV1-07",
+      "result": "terra_preferred",
+      "reason": "Both distinguish fork and decision nodes; Terra also explains the behavioral consequence of substituting them.",
+      "review_basis": "frozen question, reference facts, saved context, and canonical provider answers"
+    },
+    {
+      "case_id": "TMV1-08",
+      "result": "terra_preferred",
+      "reason": "Both connect UML multiplicity with ER cardinality; Terra is clearer and retains evidence from both courses.",
+      "review_basis": "frozen question, reference facts, saved context, and canonical provider answers"
+    }
+  ],
+  "counts": {
+    "terra_preferred": 4,
+    "comparable": 4,
+    "gemini_preferred": 0
+  },
+  "terra_preferred_or_comparable": 8,
+  "material_visual_correctness_regressions": 0,
+  "provider_calls": 0
+}

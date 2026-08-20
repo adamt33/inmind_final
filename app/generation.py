@@ -6,6 +6,11 @@ from google import genai
 from google.genai import types
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.academic_generation_provider import (
+    TerraGenerationOutputV1,
+    TerraLanguageRepairOutputV1,
+    generate_structured_academic_content,
+)
 from app.core.config import Settings
 from app.document_routing import (
     ARABIC_NARRATIVE_STRATEGY,
@@ -19,6 +24,10 @@ from app.language_control import (
     answer_matches_target_language,
     determine_response_language,
     target_language_instruction,
+)
+from app.signals_rule_application import (
+    SIGNALS_COURSE,
+    SIGNALS_RULE_ROUTE_VERSION,
 )
 
 ABSTENTION_ANSWER = "I cannot answer this from the provided course materials."
@@ -51,14 +60,30 @@ STRUCTURED_PROMPT_INSTRUCTIONS = (
     "citations field must contain only identifiers that support claims in "
     "the final answer."
 )
-STRONG_EVIDENCE_REASSESSMENT_MIN_SCORE = 0.80
 SUPPORT_REASSESSMENT_INSTRUCTIONS = (
     "The previous structured response marked the request unanswerable even "
-    "though at least one supplied unit has high retrieval relevance. Reassess "
-    "the same evidence exactly once. This does not permit outside knowledge, "
-    "unsupported claims, or invented citations. If a supplied unit directly "
-    "supports the request, answer from it and cite only its supplied source "
-    "identifier. Otherwise keep answerable=false."
+    "though authoritative course units were supplied. Reassess the same "
+    "evidence exactly once. Treat an explicit definition, equation, transform "
+    "pair, property, table entry, or worked example as direct evidence for the "
+    "fact it states. A derivation is supported only when every rule it applies "
+    "is explicitly present in the supplied units. This does not permit outside "
+    "knowledge, unsupported claims, or invented citations. If the supplied "
+    "units directly support the request, answer from them and cite only their "
+    "supplied source identifiers. Otherwise keep answerable=false."
+)
+
+_SIGNALS_TRANSFORM_FAMILIES = frozenset({"fourier", "laplace", "z_transform"})
+_SIGNALS_RULE_FAMILIES = frozenset(
+    {
+        "transform_pair",
+        "time_scaling",
+        "time_shift",
+        "duality",
+        "convolution",
+        "differentiation",
+        "integration",
+        "frequency_shift",
+    }
 )
 
 
@@ -266,12 +291,77 @@ def _language_controlled_prompt(
     question: str,
     labelled_sources: dict[str, dict[str, Any]],
     target_language: str,
+    rule_application_instruction: str = "",
 ) -> str:
+    bounded_rule_instruction = (
+        f"\n\n{rule_application_instruction.strip()}"
+        if rule_application_instruction.strip()
+        else ""
+    )
     return (
         f"{target_language_instruction(target_language)}\n\n"
-        f"{BASELINE_PROMPT_INSTRUCTIONS}\n\n"
+        f"{BASELINE_PROMPT_INSTRUCTIONS}"
+        f"{bounded_rule_instruction}\n\n"
         f"Question:\n{question}\n\n"
         f"Document context:\n{_source_contexts(labelled_sources)}"
+    )
+
+
+def signals_rule_composition_instruction(routing: dict[str, Any]) -> str:
+    """Return one answer-free instruction for verified Signals rule coverage.
+
+    The instruction contains only closed-enum retrieval metadata. It never
+    contains a transform pair, a student expression, or an expected answer.
+    Incomplete, unknown, or non-Signals metadata leaves normal generation
+    unchanged.
+    """
+
+    if (
+        routing.get("active_course") != SIGNALS_COURSE
+        or routing.get("strategy") != SIGNALS_RULE_ROUTE_VERSION
+        or routing.get("signals_rule_route_version")
+        != SIGNALS_RULE_ROUTE_VERSION
+        or routing.get("route_status") != "active"
+    ):
+        return ""
+    transform_family = routing.get("transform_family")
+    required_raw = routing.get("required_rule_families")
+    covered_raw = routing.get("covered_rule_families")
+    if (
+        transform_family not in _SIGNALS_TRANSFORM_FAMILIES
+        or not isinstance(required_raw, list)
+        or not isinstance(covered_raw, list)
+    ):
+        return ""
+    required = tuple(str(item) for item in required_raw)
+    covered = tuple(str(item) for item in covered_raw)
+    if (
+        not required
+        or "transform_pair" not in required
+        or len(required) != len(set(required))
+        or any(item not in _SIGNALS_RULE_FAMILIES for item in required)
+        or any(item not in _SIGNALS_RULE_FAMILIES for item in covered)
+        or not set(required).issubset(covered)
+    ):
+        return ""
+    readable_family = {
+        "fourier": "Fourier transform",
+        "laplace": "Laplace transform",
+        "z_transform": "Z-transform",
+    }[str(transform_family)]
+    readable_rules = ", ".join(item.replace("_", " ") for item in required)
+    return (
+        "VERIFIED COURSE RULE-COMPOSITION MODE: The retrieval specialist "
+        f"verified authoritative {readable_family} units for every required "
+        f"rule family: {readable_rules}. You may algebraically compose only "
+        "those supplied rules and substitute numeric or symbolic parameters "
+        "from the student's expression. The derived expression does not need "
+        "to appear verbatim in a lecture example when every applied rule is "
+        "present. Show a concise derivation and cite the supplied sources for "
+        "the transform pair and properties used. Do not use an unstated pair "
+        "or property. If the actual supplied units do not establish every "
+        "required rule, set answerable=false. Render all mathematics as valid "
+        "LaTeX inside $...$ or $$...$$."
     )
 
 
@@ -300,18 +390,30 @@ def _repair_prompt(
     )
 
 
-def _has_strong_retrieved_evidence(
+def _has_valid_reassessment_evidence(
     labelled_sources: dict[str, dict[str, Any]],
 ) -> bool:
-    """Return whether one nonempty source clears the bounded retry gate."""
+    """Return whether one authoritative source clears the bounded retry gate.
+
+    Dense and multilingual embedding scores are not calibrated to the same
+    numeric range, so an absolute score threshold can suppress a safe retry
+    even when retrieval returned a real, cited course unit.  The retry remains
+    bounded to one attempt and the provider must still decide that the fixed
+    evidence supports an answer.
+    """
 
     for source in labelled_sources.values():
-        score = source.get("score")
-        if (
-            isinstance(score, (int, float))
-            and not isinstance(score, bool)
-            and float(score) >= STRONG_EVIDENCE_REASSESSMENT_MIN_SCORE
-            and bool(str(source.get("text") or "").strip())
+        unit_number = source.get(
+            "authoritative_unit_number",
+            source.get("unit_number", source.get("page_number")),
+        )
+        if all(
+            (
+                bool(str(source.get("text") or "").strip()),
+                bool(str(source.get("document_id") or "").strip()),
+                bool(str(source.get("course") or "").strip()),
+                unit_number is not None,
+            )
         ):
             return True
     return False
@@ -329,35 +431,37 @@ def generate_language_controlled_answer_from_evidence(
 ) -> dict[str, Any]:
     """Generate from fixed evidence with deterministic language enforcement."""
 
-    api_key = settings.get_gemini_api_key()
-    if not api_key.strip():
-        raise RuntimeError("Gemini API key is not configured")
     labelled_sources = {
         f"S{index}": source
         for index, source in enumerate(retrieved[:5], start=1)
     }
     selection = determine_response_language(question, explicit_override)
+    rule_application_instruction = signals_rule_composition_instruction(routing)
     prompt = _language_controlled_prompt(
         question=question,
         labelled_sources=labelled_sources,
         target_language=selection.target_language,
+        rule_application_instruction=rule_application_instruction,
     )
-    client = genai.Client(api_key=api_key)
     started = time.perf_counter()
     try:
-        response = client.models.generate_content(
-            model=settings.generation_model,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                response_schema=GenerationOutput,
-            ),
+        provider_result = generate_structured_academic_content(
+            prompt=prompt,
+            terra_schema=TerraGenerationOutputV1,
+            gemini_schema=GenerationOutput,
+            capability="grounded_answer",
+            settings=settings,
         )
-        output = _parse_generation_output(response)
+        output = GenerationOutput.model_validate(provider_result.parsed.model_dump())
     except Exception as error:
-        safe_error = sanitized_exception_message(error, api_key)
-        raise RuntimeError(f"Gemini generation failed: {safe_error}") from None
+        raise RuntimeError(
+            f"Academic generation failed: {type(error).__name__}"
+        ) from None
     primary_seconds = time.perf_counter() - started
+    provider_fallback_used = provider_result.fallback_used
+    provider_name = provider_result.provider_name
+    provider_model = provider_result.model_name
+    provider_primary_failure = provider_result.primary_failure_category
 
     support_reassessment_attempted = False
     support_reassessment_succeeded = False
@@ -365,24 +469,32 @@ def generate_language_controlled_answer_from_evidence(
     support_reassessment_seconds = 0.0
     if (
         output.answerable is False
-        and _has_strong_retrieved_evidence(labelled_sources)
+        and _has_valid_reassessment_evidence(labelled_sources)
     ):
         support_reassessment_attempted = True
         reassessment_started = time.perf_counter()
         try:
-            reassessment_response = client.models.generate_content(
-                model=settings.generation_model,
-                contents=(
-                    f"{prompt}\n\n{SUPPORT_REASSESSMENT_INSTRUCTIONS}"
-                ),
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    response_schema=GenerationOutput,
-                ),
+            reassessment_result = generate_structured_academic_content(
+                prompt=f"{prompt}\n\n{SUPPORT_REASSESSMENT_INSTRUCTIONS}",
+                terra_schema=TerraGenerationOutputV1,
+                gemini_schema=GenerationOutput,
+                capability="grounded_answer",
+                settings=settings,
             )
-            reassessed = _parse_generation_output(reassessment_response)
+            reassessed = GenerationOutput.model_validate(
+                reassessment_result.parsed.model_dump()
+            )
             output = reassessed
             support_reassessment_succeeded = bool(reassessed.answerable)
+            provider_fallback_used = (
+                provider_fallback_used or reassessment_result.fallback_used
+            )
+            if reassessment_result.fallback_used:
+                provider_name = reassessment_result.provider_name
+                provider_model = reassessment_result.model_name
+                provider_primary_failure = (
+                    reassessment_result.primary_failure_category
+                )
         except Exception as error:
             # The first validated abstention remains the safe fallback.
             support_reassessment_error_category = type(error).__name__
@@ -420,26 +532,27 @@ def generate_language_controlled_answer_from_evidence(
         repair_applied = True
         repair_started = time.perf_counter()
         try:
-            repair_response = client.models.generate_content(
-                model=settings.generation_model,
-                contents=_repair_prompt(
+            repair_result = generate_structured_academic_content(
+                prompt=_repair_prompt(
                     question=question,
                     labelled_sources=labelled_sources,
                     answer=first_answer,
                     citation_ids=valid_source_ids,
                     target_language=selection.target_language,
                 ),
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    response_schema=LanguageRepairOutput,
-                ),
+                terra_schema=TerraLanguageRepairOutputV1,
+                gemini_schema=LanguageRepairOutput,
+                capability="language_repair",
+                settings=settings,
             )
-            parsed_repair = repair_response.parsed
-            repair = (
-                parsed_repair
-                if isinstance(parsed_repair, LanguageRepairOutput)
-                else LanguageRepairOutput.model_validate(parsed_repair)
+            repair = LanguageRepairOutput.model_validate(
+                repair_result.parsed.model_dump()
             )
+            provider_fallback_used = provider_fallback_used or repair_result.fallback_used
+            if repair_result.fallback_used:
+                provider_name = repair_result.provider_name
+                provider_model = repair_result.model_name
+                provider_primary_failure = repair_result.primary_failure_category
             repair_answer = repair.answer.strip()
             repaired_validation = answer_matches_target_language(
                 repair_answer,
@@ -451,7 +564,7 @@ def generate_language_controlled_answer_from_evidence(
         except Exception as error:
             # The original evidence-grounded answer is the safe fallback.
             repair_answer = None
-            repair_error = sanitized_exception_message(error, api_key)
+            repair_error = type(error).__name__
         repair_seconds = time.perf_counter() - repair_started
 
     citations = [
@@ -498,14 +611,14 @@ def generate_language_controlled_answer_from_evidence(
                 support_reassessment_error_category
             ),
             "retry_count": int(support_reassessment_attempted),
-            "fallback_used": bool(
-                support_reassessment_attempted
-                and support_reassessment_error_category is not None
-            ),
+            "fallback_used": provider_fallback_used,
+            "provider_name": provider_name,
+            "model_name": provider_model,
+            "provider_primary_failure_category": provider_primary_failure,
         },
         "_prompt_version": (
             "baseline-grounded-v1-language-control-v1-"
-            "support-reassessment-v1"
+            "support-reassessment-v2"
         ),
     }
 

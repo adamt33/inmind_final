@@ -6,8 +6,9 @@ import inspect
 import json
 import logging
 import sys
+from collections.abc import Awaitable, Callable, Mapping, Sequence
 from pathlib import Path
-from typing import Any, Awaitable, Callable, Mapping, Protocol, Sequence
+from typing import Any, Protocol
 from urllib.parse import urlsplit
 
 from langchain_mcp_adapters.client import MultiServerMCPClient
@@ -15,6 +16,11 @@ from langchain_mcp_adapters.client import MultiServerMCPClient
 from app.agents.state import CoursePilotAgentState, contextualized_question
 from app.core.config import Settings, get_settings
 from app.observability import observe_current
+from app.signals_rule_application import (
+    SIGNALS_RULE_ROUTE_VERSION,
+    build_signals_rule_query_plan,
+    merge_signals_rule_evidence,
+)
 
 RETRIEVAL_SPECIALIST_PROMPT = (
     "Retrieve authoritative CoursePilot evidence only. Never generate the "
@@ -403,13 +409,60 @@ def make_retrieval_specialist(
             retrieval_intent = state.get("retrieval_intent", "single_hop")
             if retrieval_intent == "single_hop":
                 invoked_tool = "retrieve_course_evidence"
+                retrieval_question = contextualized_question(state)
                 result = await retrieve_evidence_with_tools(
                     tool_map,
-                    question=contextualized_question(state),
+                    question=retrieval_question,
                     course=state.get("course"),
                     document_id=state.get("document_id"),
                     top_k=int(state.get("top_k", 5)),
                 )
+                rule_plan = build_signals_rule_query_plan(
+                    question=retrieval_question,
+                    course=state.get("course"),
+                )
+                if rule_plan is not None:
+                    supplementary = []
+                    failed_rule_queries = 0
+                    for rule, query in zip(
+                        rule_plan.rule_families,
+                        rule_plan.queries,
+                        strict=True,
+                    ):
+                        try:
+                            rule_result = await retrieve_evidence_with_tools(
+                                tool_map,
+                                question=query,
+                                course=state.get("course"),
+                                document_id=state.get("document_id"),
+                                top_k=int(state.get("top_k", 5)),
+                            )
+                        except Exception:
+                            failed_rule_queries += 1
+                            continue
+                        supplementary.append((rule, rule_result["evidence"]))
+                    merged, covered = merge_signals_rule_evidence(
+                        primary=result["evidence"],
+                        supplementary=supplementary,
+                        limit=int(state.get("top_k", 5)),
+                    )
+                    result = {
+                        "evidence": merged,
+                        "routing": {
+                            **result["routing"],
+                            **rule_plan.safe_metadata(),
+                            "strategy": SIGNALS_RULE_ROUTE_VERSION,
+                            "subquery_count": 1 + len(rule_plan.queries),
+                            "covered_rule_families": list(covered),
+                            "failed_rule_query_count": failed_rule_queries,
+                            "route_status": (
+                                "active"
+                                if failed_rule_queries == 0
+                                and set(covered) == set(rule_plan.rule_families)
+                                else "partial"
+                            ),
+                        },
+                    }
             else:
                 invoked_tool = "retrieve_multi_hop_evidence"
                 result = await retrieve_multi_hop_with_tools(
@@ -455,8 +508,12 @@ def make_retrieval_specialist(
                             {
                                 "retrieval_mode": routing.get("retrieval_mode"),
                                 "hop_count": routing.get("hop_count"),
-                                "seed_candidate_count": routing.get("seed_candidate_count"),
-                                "expanded_candidate_count": routing.get("graph_expanded_candidate_count"),
+                                "seed_candidate_count": routing.get(
+                                    "seed_candidate_count"
+                                ),
+                                "expanded_candidate_count": routing.get(
+                                    "graph_expanded_candidate_count"
+                                ),
                                 "scope": routing.get("scope"),
                             }
                             if invoked_tool == "retrieve_multi_hop_evidence"

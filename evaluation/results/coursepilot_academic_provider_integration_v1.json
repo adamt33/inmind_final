@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "evaluation_id": "coursepilot-academic-provider-integration-v1",
+  "status": "passed",
+  "provider_policy": {
+    "supervisor": "gemini-3.5-flash-lite",
+    "academic_primary": "gpt-5.6-terra",
+    "academic_fallback": "gemini-3.5-flash-lite",
+    "fallback_enabled": true
+  },
+  "paths_expected": 5,
+  "paths_passed": 5,
+  "rows": [
+    {
+      "path": "concept_explainer",
+      "status": "passed_before_attempt1_runner_failure",
+      "request_count": "not captured",
+      "providers": [
+        "openai"
+      ],
+      "models": [
+        "gpt-5.6-terra"
+      ],
+      "prompt_tokens": "not captured",
+      "completion_tokens": "not captured",
+      "total_tokens": "not captured",
+      "fallback_count": "not captured",
+      "latency_ms": "not captured"
+    },
+    {
+      "path": "exercise_generator",
+      "status": "passed_before_attempt1_runner_failure",
+      "request_count": "not captured",
+      "providers": [
+        "openai"
+      ],
+      "models": [
+        "gpt-5.6-terra"
+      ],
+      "prompt_tokens": "not captured",
+      "completion_tokens": "not captured",
+      "total_tokens": "not captured",
+      "fallback_count": "not captured",
+      "latency_ms": "not captured"
+    },
+    {
+      "path": "session_planner",
+      "status": "passed_before_attempt1_runner_failure",
+      "request_count": "not captured",
+      "providers": [
+        "openai"
+      ],
+      "models": [
+        "gpt-5.6-terra"
+      ],
+      "prompt_tokens": "not captured",
+      "completion_tokens": "not captured",
+      "total_tokens": "not captured",
+      "fallback_count": "not captured",
+      "latency_ms": "not captured"
+    },
+    {
+      "path": "grounded_answer",
+      "status": "passed",
+      "request_count": 1,
+      "providers": [
+        "openai"
+      ],
+      "models": [
+        "gpt-5.6-terra"
+      ],
+      "prompt_tokens": 1438,
+      "completion_tokens": 188,
+      "total_tokens": 1626,
+      "fallback_count": 0,
+      "latency_ms": 4253.944
+    },
+    {
+      "path": "multimodal_answer",
+      "status": "passed",
+      "request_count": 1,
+      "providers": [
+        "openai"
+      ],
+      "models": [
+        "gpt-5.6-terra"
+      ],
+      "prompt_tokens": 8138,
+      "completion_tokens": 73,
+      "total_tokens": 8211,
+      "fallback_count": 0,
+      "latency_ms": 3262.584
+    }
+  ],
+  "captured_request_count": 2,
+  "captured_fallback_count": 0,
+  "captured_prompt_tokens": 9576,
+  "captured_completion_tokens": 261,
+  "captured_total_tokens": 9837,
+  "mean_latency_ms": 3758.264,
+  "median_latency_ms": 3758.264,
+  "max_latency_ms": 4253.944,
+  "retrieval_calls": 0,
+  "qdrant_mutations": 0,
+  "side_effect_calls": 0,
+  "raw_answers_stored": false,
+  "raw_evidence_stored": false,
+  "prompts_stored": false,
+  "image_bytes_stored": false,
+  "credentials_stored": false,
+  "attempt1_runner_failure": {
+    "stage": "grounded_answer_post_generation_fixture_adaptation",
+    "category": "KeyError",
+    "provider_failure": false,
+    "production_defect": false,
+    "successful_calls_not_repeated": 3
+  }
+}

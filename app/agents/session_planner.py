@@ -9,10 +9,12 @@ import re
 from collections.abc import Awaitable, Callable, Mapping, Sequence
 from typing import Any, Literal
 
-from google import genai
-from google.genai import types
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
+from app.academic_generation_provider import (
+    TerraSessionPlanWireV1,
+    generate_structured_academic_content,
+)
 from app.agents.retrieval_specialist import (
     CoursePilotMCPToolProvider,
     MCPToolLoader,
@@ -21,7 +23,6 @@ from app.agents.retrieval_specialist import (
 from app.agents.state import CoursePilotAgentState
 from app.catalog import build_coursepilot_catalog
 from app.core.config import get_settings
-from app.observability import generation_usage_metadata, observe_current
 from app.session_plan_context import session_plan_fingerprint
 
 SESSION_PLANNER_PROMPT = (
@@ -392,12 +393,9 @@ def _source_context(labelled: Mapping[str, Mapping[str, Any]]) -> str:
 def generate_grounded_session_plan(
     request: SessionPlanGenerationRequest,
 ) -> Mapping[str, Any]:
-    """Generate one structured plan with the existing Gemini client pattern."""
+    """Generate one structured plan through the academic provider boundary."""
 
     settings = get_settings()
-    api_key = settings.get_gemini_api_key()
-    if not api_key:
-        raise RuntimeError("Session planner model is unavailable")
     allowed = ", ".join(request.labelled_evidence)
     prompt = (
         f"{SESSION_PLANNER_PROMPT}\n\n"
@@ -406,38 +404,14 @@ def generate_grounded_session_plan(
         f"Allowed source identifiers: {allowed}\n\n"
         f"CoursePilot evidence:\n{_source_context(request.labelled_evidence)}"
     )
-    client = genai.Client(api_key=api_key)
-    with observe_current(
-        "model_generation",
-        as_type="generation",
-        model=settings.generation_model,
-        metadata={
-            "provider_name": "gemini",
-            "model_name": settings.generation_model,
-        },
-    ) as observation:
-        response = client.models.generate_content(
-            model=settings.generation_model,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                response_schema=SessionPlanWire,
-            ),
-        )
-        observation.update(
-            {**generation_usage_metadata(response), "outcome_category": "completed"}
-        )
-    parsed = getattr(response, "parsed", None)
-    if isinstance(parsed, BaseModel):
-        return parsed.model_dump()
-    if isinstance(parsed, Mapping):
-        return parsed
-    text = getattr(response, "text", None)
-    if isinstance(text, str):
-        value = json.loads(text)
-        if isinstance(value, Mapping):
-            return value
-    raise ValueError("Gemini returned no structured session plan")
+    result = generate_structured_academic_content(
+        prompt=prompt,
+        terra_schema=TerraSessionPlanWireV1,
+        gemini_schema=SessionPlanWire,
+        capability="session_planner",
+        settings=settings,
+    )
+    return result.parsed.model_dump()
 
 
 def _citation(source_id: str, item: Mapping[str, Any]) -> SessionPlanCitation:

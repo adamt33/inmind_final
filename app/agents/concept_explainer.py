@@ -11,10 +11,13 @@ import re
 from collections.abc import Awaitable, Callable, Mapping, Sequence
 from typing import Any, Literal
 
-from google import genai
-from google.genai import types
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
+from app.academic_generation_provider import (
+    TerraConceptExplanationWireV1,
+    TerraSimplerConceptExampleWireV1,
+    generate_structured_academic_content,
+)
 from app.agents.academic_rendering import (
     LATEX_MARKDOWN_INSTRUCTION,
     meaningful_limitations,
@@ -33,7 +36,6 @@ from app.agents.session_planner import (
 from app.agents.state import ConceptResponseMode, CoursePilotAgentState
 from app.catalog import build_coursepilot_catalog
 from app.core.config import get_settings
-from app.observability import generation_usage_metadata, observe_current
 from app.language_control import (
     answer_matches_target_language,
     determine_response_language,
@@ -466,14 +468,12 @@ def _source_context(labelled: Mapping[str, Mapping[str, Any]]) -> str:
 def generate_grounded_concept_explanation(
     request: ConceptExplanationGenerationRequest,
 ) -> Mapping[str, Any]:
-    """Generate one structured explanation with CoursePilot's Gemini client."""
+    """Generate one structured explanation through the academic provider boundary."""
 
     settings = get_settings()
-    api_key = settings.get_gemini_api_key()
-    if not api_key:
-        raise RuntimeError("Concept explanation model is unavailable")
     mode_instruction = ""
     response_schema: type[BaseModel] = ConceptExplanationWire
+    terra_schema: type[BaseModel] = TerraConceptExplanationWireV1
     if request.response_mode == "full_explanation":
         mode_instruction = (
             "Return a concise teaching sequence with: plain-language intuition; "
@@ -489,6 +489,7 @@ def generate_grounded_concept_explanation(
         )
     elif request.response_mode == "simpler_example":
         response_schema = SimplerConceptExampleWire
+        terra_schema = TerraSimplerConceptExampleWireV1
         mode_instruction = (
             "Return only one compact, genuinely different, simpler worked "
             "illustration: a short title, one example, two to four short "
@@ -518,39 +519,14 @@ def generate_grounded_concept_explanation(
             f"{prompt}\n\nStructured-output repair instruction:\n"
             f"{request.validation_feedback}"
         )
-    client = genai.Client(api_key=api_key)
-    with observe_current(
-        "model_generation",
-        as_type="generation",
-        model=settings.generation_model,
-        metadata={
-            "provider_name": "gemini",
-            "model_name": settings.generation_model,
-            "repair_count": int(bool(request.validation_feedback)),
-        },
-    ) as observation:
-        response = client.models.generate_content(
-            model=settings.generation_model,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                response_schema=response_schema,
-            ),
-        )
-        observation.update(
-            {**generation_usage_metadata(response), "outcome_category": "completed"}
-        )
-    parsed = getattr(response, "parsed", None)
-    if isinstance(parsed, BaseModel):
-        return parsed.model_dump()
-    if isinstance(parsed, Mapping):
-        return parsed
-    text = getattr(response, "text", None)
-    if isinstance(text, str):
-        value = json.loads(text)
-        if isinstance(value, Mapping):
-            return value
-    raise ValueError("Gemini returned no structured concept explanation")
+    result = generate_structured_academic_content(
+        prompt=prompt,
+        terra_schema=terra_schema,
+        gemini_schema=response_schema,
+        capability="concept_explainer",
+        settings=settings,
+    )
+    return result.parsed.model_dump()
 
 
 def _citation(

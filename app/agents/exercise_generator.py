@@ -8,10 +8,12 @@ import re
 from collections.abc import Awaitable, Callable, Mapping, Sequence
 from typing import Any, Literal
 
-from google import genai
-from google.genai import types
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
+from app.academic_generation_provider import (
+    TerraExerciseSetWireV1,
+    generate_structured_academic_content,
+)
 from app.agents.academic_rendering import (
     LATEX_MARKDOWN_INSTRUCTION,
     meaningful_limitations,
@@ -31,7 +33,6 @@ from app.agents.state import CoursePilotAgentState
 from app.catalog import build_coursepilot_catalog
 from app.course_skills import CourseSkillProfile, get_course_skill
 from app.core.config import get_settings
-from app.observability import generation_usage_metadata, observe_current
 from app.language_control import (
     answer_matches_target_language,
     determine_response_language,
@@ -523,12 +524,9 @@ def allowed_course_skill_types(
 def generate_grounded_exercise_set(
     request: ExerciseGenerationRequest,
 ) -> Mapping[str, Any]:
-    """Generate one structured exercise set with CoursePilot's Gemini client."""
+    """Generate one structured exercise set through the academic provider boundary."""
 
     settings = get_settings()
-    api_key = settings.get_gemini_api_key()
-    if not api_key:
-        raise RuntimeError("Exercise generation model is unavailable")
     type_instruction = (
         ", ".join(request.requested_types)
         if request.requested_types
@@ -556,51 +554,14 @@ def generate_grounded_exercise_set(
         f"Allowed source identifiers: {', '.join(request.labelled_evidence)}\n\n"
         f"CoursePilot evidence:\n{_source_context(request.labelled_evidence)}"
     )
-    client = genai.Client(api_key=api_key)
-    with observe_current(
-        "model_generation",
-        as_type="generation",
-        model=settings.generation_model,
-        metadata={
-            "provider_name": "gemini",
-            "model_name": settings.generation_model,
-            "course_skill_id": (
-                request.course_skill.skill_id if request.course_skill else None
-            ),
-            "course_skill_version": (
-                request.course_skill.version if request.course_skill else None
-            ),
-            "course_skill_selection_status": (
-                "selected" if request.course_skill else None
-            ),
-            "discipline_family": (
-                request.course_skill.discipline_family if request.course_skill else None
-            ),
-            "supported_exercise_types": request.allowed_exercise_types,
-        },
-    ) as observation:
-        response = client.models.generate_content(
-            model=settings.generation_model,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                response_schema=ExerciseSetWire,
-            ),
-        )
-        observation.update(
-            {**generation_usage_metadata(response), "outcome_category": "completed"}
-        )
-    parsed = getattr(response, "parsed", None)
-    if isinstance(parsed, BaseModel):
-        return parsed.model_dump()
-    if isinstance(parsed, Mapping):
-        return parsed
-    text = getattr(response, "text", None)
-    if isinstance(text, str):
-        value = json.loads(text)
-        if isinstance(value, Mapping):
-            return value
-    raise ValueError("Gemini returned no structured exercise set")
+    result = generate_structured_academic_content(
+        prompt=prompt,
+        terra_schema=TerraExerciseSetWireV1,
+        gemini_schema=ExerciseSetWire,
+        capability="exercise_generator",
+        settings=settings,
+    )
+    return result.parsed.model_dump()
 
 
 def _citation(source_id: str, item: Mapping[str, Any]) -> ExerciseCitation:

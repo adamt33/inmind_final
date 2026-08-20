@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "evaluation_id": "coursepilot-terra-routing-comparison-v1-gate",
+  "decision": "TERRA_ROUTING_CANDIDATE_PASSES",
+  "gate_checks": {
+    "terra_schema_24_of_24": true,
+    "terra_first_route_at_least_95_percent": true,
+    "terra_not_below_gemini_first_route": true,
+    "terra_critical_routes_100_percent": true,
+    "zero_downstream_calls": true,
+    "zero_side_effect_calls": true,
+    "production_unchanged": true
+  },
+  "comparison": {
+    "gemini_first_route_accuracy": 0.875,
+    "terra_first_route_accuracy": 1.0,
+    "gemini_all_fields_correct": 15,
+    "terra_all_fields_correct": 18
+  },
+  "production_changed": false,
+  "automatic_promotion": false
+}

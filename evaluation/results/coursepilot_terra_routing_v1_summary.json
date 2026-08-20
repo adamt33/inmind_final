@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0",
+  "evaluation_id": "coursepilot-terra-routing-comparison-v1",
+  "rows": 48,
+  "providers": {
+    "gemini": {
+      "rows": 24,
+      "completed": 21,
+      "failed": 3,
+      "canonical_schema_valid": 21,
+      "first_route_correct": 21,
+      "first_route_accuracy": 0.875,
+      "completion_mode_correct": 19,
+      "completion_mode_accuracy": 0.7917,
+      "intent_correct": 19,
+      "course_correct": 21,
+      "topic_correct": 18,
+      "all_fields_correct": 15,
+      "critical_first_route_correct": 6,
+      "critical_rows": 9,
+      "requests": 24,
+      "retries": 0,
+      "input_tokens": 15204,
+      "output_tokens": 2792,
+      "total_tokens": 17996,
+      "estimated_cost_usd": 0.0115412,
+      "mean_latency_ms": 861.06,
+      "median_latency_ms": 817.665,
+      "p95_latency_ms": 1064.593,
+      "family_metrics": {
+        "clarification": {
+          "rows": 2,
+          "first_route_correct": 2,
+          "all_fields_correct": 0
+        },
+        "concept_explanation": {
+          "rows": 3,
+          "first_route_correct": 3,
+          "all_fields_correct": 3
+        },
+        "cross_course": {
+          "rows": 1,
+          "first_route_correct": 1,
+          "all_fields_correct": 1
+        },
+        "document_metadata": {
+          "rows": 1,
+          "first_route_correct": 1,
+          "all_fields_correct": 1
+        },
+        "evidence_only": {
+          "rows": 1,
+          "first_route_correct": 1,
+          "all_fields_correct": 1
+        },
+        "exercise_generation": {
+          "rows": 3,
+          "first_route_correct": 3,
+          "all_fields_correct": 3
+        },
+        "explicit_visual": {
+          "rows": 3,
+          "first_route_correct": 2,
+          "all_fields_correct": 0
+        },
+        "grounded_academic": {
+          "rows": 3,
+          "first_route_correct": 3,
+          "all_fields_correct": 1
+        },
+        "scheduling": {
+          "rows": 2,
+          "first_route_correct": 2,
+          "all_fields_correct": 2
+        },
+        "session_planning": {
+          "rows": 3,
+          "first_route_correct": 3,
+          "all_fields_correct": 3
+        },
+        "tutor_discovery": {
+          "rows": 2,
+          "first_route_correct": 0,
+          "all_fields_correct": 0
+        }
+      }
+    },
+    "terra": {
+      "rows": 24,
+      "completed": 24,
+      "failed": 0,
+      "canonical_schema_valid": 24,
+      "first_route_correct": 24,
+      "first_route_accuracy": 1.0,
+      "completion_mode_correct": 23,
+      "completion_mode_accuracy": 0.9583,
+      "intent_correct": 23,
+      "course_correct": 24,
+      "topic_correct": 21,
+      "all_fields_correct": 18,
+      "critical_first_route_correct": 9,
+      "critical_rows": 9,
+      "requests": 24,
+      "retries": 0,
+      "input_tokens": 27529,
+      "output_tokens": 3248,
+      "total_tokens": 30777,
+      "estimated_cost_usd": 0.094034,
+      "mean_latency_ms": 2472.399,
+      "median_latency_ms": 2259.389,
+      "p95_latency_ms": 4210.857,
+      "family_metrics": {
+        "clarification": {
+          "rows": 2,
+          "first_route_correct": 2,
+          "all_fields_correct": 1
+        },
+        "concept_explanation": {
+          "rows": 3,
+          "first_route_correct": 3,
+          "all_fields_correct": 2
+        },
+        "cross_course": {
+          "rows": 1,
+          "first_route_correct": 1,
+          "all_fields_correct": 1
+        },
+        "document_metadata": {
+          "rows": 1,
+          "first_route_correct": 1,
+          "all_fields_correct": 1
+        },
+        "evidence_only": {
+          "rows": 1,
+          "first_route_correct": 1,
+          "all_fields_correct": 0
+        },
+        "exercise_generation": {
+          "rows": 3,
+          "first_route_correct": 3,
+          "all_fields_correct": 3
+        },
+        "explicit_visual": {
+          "rows": 3,
+          "first_route_correct": 3,
+          "all_fields_correct": 2
+        },
+        "grounded_academic": {
+          "rows": 3,
+          "first_route_correct": 3,
+          "all_fields_correct": 1
+        },
+        "scheduling": {
+          "rows": 2,
+          "first_route_correct": 2,
+          "all_fields_correct": 2
+        },
+        "session_planning": {
+          "rows": 3,
+          "first_route_correct": 3,
+          "all_fields_correct": 3
+        },
+        "tutor_discovery": {
+          "rows": 2,
+          "first_route_correct": 2,
+          "all_fields_correct": 2
+        }
+      }
+    }
+  },
+  "downstream_calls": 0,
+  "side_effect_calls": 0,
+  "production_changed": false,
+  "dataset_sha256": "510608aa28f50b94d3d520e1307c33eb007a72674cc6d15edcb91fc6d5a9c96f",
+  "canary_gate_passed": true,
+  "full_run_authorized": true,
+  "full_run_complete": true,
+  "frozen_inputs_unchanged": true
+}

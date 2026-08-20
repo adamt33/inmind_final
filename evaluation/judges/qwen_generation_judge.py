@@ -19,7 +19,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 
 DEFAULT_MODEL = "qwen3.7-plus-2026-05-26"
-WIRE_ADAPTER_VERSION = "qwen-json-wire-v2"
+WIRE_ADAPTER_VERSION = "qwen-json-wire-v2.1"
 
 
 class DimensionJudgment(BaseModel):
@@ -79,7 +79,7 @@ class WireRelevanceJudgment(BaseModel):
 
     score: int = Field(ge=1, le=5)
     reason: str | None = Field(default=None, min_length=1, max_length=600)
-    score_reason: str | None = Field(default=None, min_length=1, max_length=600)
+    score_reason: str | None = Field(default=None, max_length=600)
     abstention_detected: bool | None = None
     abstention_appropriate: bool | None = None
 
@@ -148,11 +148,15 @@ def normalize_provider_wire(raw: Any) -> NormalizedWireJudgment:
 
     reason = wire.relevance.reason
     score_reason = wire.relevance.score_reason
-    if reason is None and score_reason is None:
+    score_reason_present = "score_reason" in wire.relevance.model_fields_set
+    usable_score_reason = (
+        score_reason if score_reason is not None and score_reason.strip() else None
+    )
+    if reason is None and usable_score_reason is None:
         raise ProviderWireCompatibilityError("missing_relevance_reason")
     if reason is None:
-        reason = score_reason
-    if score_reason is not None:
+        reason = usable_score_reason
+    if score_reason_present:
         variant += "_with_score_reason"
 
     canonical = GenerationJudgment.model_validate(
@@ -165,7 +169,7 @@ def normalize_provider_wire(raw: Any) -> NormalizedWireJudgment:
             "abstention_appropriate": abstention_appropriate,
         }
     )
-    return NormalizedWireJudgment(canonical, variant, score_reason is not None)
+    return NormalizedWireJudgment(canonical, variant, score_reason_present)
 
 
 @dataclass(frozen=True)

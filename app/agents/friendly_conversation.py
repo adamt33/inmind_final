@@ -194,10 +194,57 @@ def detect_friendly_intent(message: str) -> FriendlyDetection | None:
         tokens & {"capabilities", "capability", "help", "support"}
     )
     capability_request = bool(
-        tokens & {"what", "which", "kinds", "kind", "tell", "describe", "list"}
+        tokens
+        & {
+            "what",
+            "which",
+            "kinds",
+            "kind",
+            "tell",
+            "describe",
+            "list",
+            "how",
+            "can",
+        }
     )
     provider_reference = bool(tokens & {"you", "coursepilot", "provide", "offer"})
-    if capability_subject and capability_request and provider_reference:
+    generic_learning_scope = bool(
+        tokens
+        & {
+            "capabilities",
+            "capability",
+            "course",
+            "learn",
+            "learning",
+            "study",
+            "studying",
+            "support",
+        }
+    )
+    academic_action = bool(
+        tokens
+        & {
+            "analyze",
+            "book",
+            "calculate",
+            "compare",
+            "create",
+            "derive",
+            "explain",
+            "find",
+            "generate",
+            "inspect",
+            "schedule",
+            "solve",
+        }
+    )
+    if (
+        capability_subject
+        and capability_request
+        and provider_reference
+        and generic_learning_scope
+        and not academic_action
+    ):
         return FriendlyDetection("capability_help", normalized, "exact")
 
     # Fuzzy matching is deliberately limited to a complete short utterance.

@@ -47,6 +47,10 @@ class RecordingRouter:
         ("thank you very much", "thanks"),
         ("مع السلامة", "farewell"),
         ("What can you do?", "capability_help"),
+        (
+            "Good evening. Briefly, how can you help me study this course?",
+            "capability_help",
+        ),
         ("كيف يمكنك مساعدتي؟", "capability_help"),
         ("got it", "acknowledgement"),
     ],
@@ -69,6 +73,7 @@ def test_bounded_conversational_families(message: str, intent: str) -> None:
         "Compare TCP and UDP using the lecture text.",
         "Find the Fourier series coefficients for this periodic signal.",
         "I want to book a tutoring session about Z-transform.",
+        "Good evening. How can you help me solve this convolution problem?",
         "confirm",
         "cancel",
         "yes",
@@ -162,7 +167,8 @@ def test_pure_small_talk_skips_supervisor_models_tools_and_side_effects() -> Non
 
 def test_natural_capability_question_uses_friendly_boundary() -> None:
     detection = detect_friendly_intent(
-        "Hello CoursePilot, briefly tell me what kinds of study help you can provide in this course."
+        "Hello CoursePilot, briefly tell me what kinds of study help you can "
+        "provide in this course."
     )
 
     assert detection is not None

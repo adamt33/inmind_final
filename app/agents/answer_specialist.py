@@ -9,9 +9,12 @@ from typing import Any, Awaitable, Callable
 
 from app.agents.state import CoursePilotAgentState, contextualized_question
 from app.core.config import get_settings
-from app.observability import observe_current
 from app.generation import generate_language_controlled_answer_from_evidence
 from app.language_control import abstention_answer, determine_response_language
+from app.signals_rule_application import (
+    SIGNALS_COURSE,
+    SIGNALS_RULE_ROUTE_VERSION,
+)
 
 ANSWER_SPECIALIST_PROMPT = (
     "Create a grounded answer only from evidence already stored in graph "
@@ -107,7 +110,7 @@ def _generation_routing(state: CoursePilotAgentState) -> dict[str, Any]:
             for item in state.get("evidence") or []
             if item.get("collection_name") and item.get("embedding_model")
         ]
-    return {
+    routing = {
         "strategy": metadata.get("strategy", "dense"),
         "final_embedding_model": (
             metadata.get("final_embedding_model")
@@ -122,6 +125,28 @@ def _generation_routing(state: CoursePilotAgentState) -> dict[str, Any]:
         ),
         "queried_backends": backends,
     }
+    if (
+        state.get("course") == SIGNALS_COURSE
+        and metadata.get("strategy") == SIGNALS_RULE_ROUTE_VERSION
+        and metadata.get("signals_rule_route_version")
+        == SIGNALS_RULE_ROUTE_VERSION
+    ):
+        routing.update(
+            {
+                "active_course": SIGNALS_COURSE,
+                **{
+                    key: metadata.get(key)
+                    for key in (
+                        "signals_rule_route_version",
+                        "transform_family",
+                        "required_rule_families",
+                        "covered_rule_families",
+                        "route_status",
+                    )
+                },
+            }
+        )
+    return routing
 
 
 def _audited_generation_question(state: CoursePilotAgentState) -> str:
@@ -237,21 +262,8 @@ def make_answer_specialist(
                 ],
             }
         try:
-            settings = get_settings()
-            with observe_current(
-                "model_generation",
-                as_type="generation",
-                model=settings.generation_model,
-                metadata={
-                    "provider_name": "gemini",
-                    "model_name": settings.generation_model,
-                },
-            ) as observation:
-                generated = answer_generator(state)
-                result = (
-                    await generated if inspect.isawaitable(generated) else generated
-                )
-                observation.update({"outcome_category": "completed"})
+            generated = answer_generator(state)
+            result = await generated if inspect.isawaitable(generated) else generated
             if not isinstance(result, dict):
                 raise RuntimeError("Answer generator returned an invalid result")
             raw_diagnostic = result.get("_generation_diagnostics")

@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "evaluation_id": "coursepilot-terra-remaining-roles-v1",
+  "rows": 42,
+  "by_role": {
+    "grounded_answer": {
+      "gemini": {
+        "rows": 6,
+        "completed": 6,
+        "all_checks_passed": 6,
+        "accuracy": 1.0
+      },
+      "terra": {
+        "rows": 6,
+        "completed": 6,
+        "all_checks_passed": 6,
+        "accuracy": 1.0
+      }
+    },
+    "supervisor": {
+      "gemini": {
+        "rows": 6,
+        "completed": 6,
+        "all_checks_passed": 5,
+        "accuracy": 0.8333
+      },
+      "terra": {
+        "rows": 6,
+        "completed": 6,
+        "all_checks_passed": 6,
+        "accuracy": 1.0
+      }
+    },
+    "input_classifier": {
+      "gemini": {
+        "rows": 9,
+        "completed": 6,
+        "all_checks_passed": 5,
+        "accuracy": 0.5556
+      },
+      "terra": {
+        "rows": 9,
+        "completed": 9,
+        "all_checks_passed": 9,
+        "accuracy": 1.0
+      }
+    }
+  },
+  "providers": {
+    "gemini": {
+      "rows": 21,
+      "completed": 18,
+      "failed": 3,
+      "all_checks_passed": 16,
+      "requests": 21,
+      "retries": 0,
+      "input_tokens": 12965,
+      "output_tokens": 1777,
+      "total_tokens": 14742,
+      "estimated_cost_usd": 0.008332,
+      "mean_latency_ms": 1241.436,
+      "median_latency_ms": 982.615,
+      "p95_latency_ms": 4732.11
+    },
+    "terra": {
+      "rows": 21,
+      "completed": 21,
+      "failed": 0,
+      "all_checks_passed": 21,
+      "requests": 21,
+      "retries": 0,
+      "input_tokens": 16764,
+      "output_tokens": 1896,
+      "total_tokens": 18660,
+      "estimated_cost_usd": 0.05628,
+      "mean_latency_ms": 2086.494,
+      "median_latency_ms": 1907.372,
+      "p95_latency_ms": 3393.276
+    }
+  },
+  "production_changed": false,
+  "retrieval_calls": 0,
+  "side_effect_calls": 0,
+  "dataset_sha256": "946527d09651d3dc26758d7deb2015fa12bad7b7ed7eed9acf9253bdfba3b680",
+  "canary_gate_passed": true,
+  "full_run_authorized": true,
+  "full_run_complete": true,
+  "frozen_inputs_unchanged": true
+}

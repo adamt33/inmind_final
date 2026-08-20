@@ -4,12 +4,13 @@ from __future__ import annotations
 
 import asyncio
 import inspect
+import json
 from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import Any
 
-import pytest
 import httpx
+import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
@@ -153,6 +154,12 @@ def test_gemini_supervisor_routes_clear_tutor_request_without_model_call() -> No
         "route": "tutor_connect_specialist",
         "completion_mode": "tutor_options",
         "scheduling_intent": "tutor_discovery",
+        "intent": "tutor_discovery",
+        "course": "Deep Learning",
+        "topic": "pooling",
+        "duration_minutes": 60,
+        "artifact_reference": "none",
+        "needs_clarification": False,
     }
     finished = run(
         router(
@@ -167,6 +174,66 @@ def test_gemini_supervisor_routes_clear_tutor_request_without_model_call() -> No
         "route": "FINISH",
         "completion_mode": "tutor_options",
     }
+
+
+def test_unparsed_tutor_wording_uses_existing_supervisor_interpretation_once(
+    monkeypatch,
+) -> None:
+    calls: list[dict[str, Any]] = []
+
+    class Settings:
+        generation_model = "test-supervisor"
+
+        @staticmethod
+        def get_gemini_api_key() -> str:
+            return "test-key"
+
+    class Models:
+        @staticmethod
+        def generate_content(**kwargs: Any) -> Any:
+            calls.append(kwargs)
+            payload = {
+                "route": "tutor_connect_specialist",
+                "completion_mode": "tutor_options",
+                "scheduling_intent": "tutor_discovery",
+                "intent": "tutor_discovery",
+                "course": "Signals and Systems",
+                "topic": "Fourier transform properties",
+                "exercise_count": None,
+                "difficulty": None,
+                "duration_minutes": 45,
+                "slot_number": None,
+                "retrieval_intent": "single_hop",
+                "artifact_reference": "none",
+                "needs_clarification": False,
+            }
+            return type(
+                "Response",
+                (),
+                {"text": json.dumps(payload), "parsed": None},
+            )()
+
+    monkeypatch.setattr("app.agents.graph.get_settings", lambda: Settings())
+    monkeypatch.setattr(
+        "app.agents.graph.genai.Client",
+        lambda **_: type("Client", (), {"models": Models()})(),
+    )
+    result = run(
+        GeminiSupervisorRouter()(
+            {
+                "question": (
+                    "Find a synthetic tutor who can review Fourier transform "
+                    "properties with me for 45 minutes in Asia/Beirut."
+                ),
+                "course": "Signals and Systems",
+            }
+        )
+    )
+
+    assert len(calls) == 1
+    assert result["route"] == "tutor_connect_specialist"
+    assert result["topic"] == "Fourier transform properties"
+    assert result["duration_minutes"] == 45
 
 
 def test_tutor_request_parsing_preserves_course_topic_duration_timezone() -> None:

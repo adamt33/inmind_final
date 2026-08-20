@@ -1,0 +1,64 @@
+{
+  "abstention_rows": 4,
+  "answerable_rows": 56,
+  "calls": {
+    "academic_generation": 64,
+    "gemini_fallback": 0,
+    "language_repair": 0,
+    "qdrant": 0,
+    "query_embedding": 0,
+    "qwen": 0,
+    "retrieval": 0,
+    "terra": 64
+  },
+  "citation_validation": {
+    "completed_rows": 60,
+    "rate": 1.0,
+    "valid_rows": 60
+  },
+  "completed_rows": 60,
+  "estimated_cost": {
+    "currency": "USD",
+    "note": "Provider usage aliases were not retained in the completed run; cost is not estimated.",
+    "pricing_basis": {
+      "discounts_or_free_quota_applied": false,
+      "input_usd_per_million_tokens": 2.0,
+      "output_usd_per_million_tokens": 12.0
+    },
+    "value": null
+  },
+  "evaluation_id": "coursepilot-terra-final-generation-v1",
+  "expected_rows": 60,
+  "failed_rows": 0,
+  "fixed_condition": {
+    "benchmark_rows": 60,
+    "context_source": "exact frozen Phase 4C top-five contexts",
+    "gemini_fallback_enabled": true,
+    "primary_model": "gpt-5.6-terra",
+    "production_generation_seam": "generate_language_controlled_answer_from_evidence",
+    "reasoning_effort": "high",
+    "retrieval_executed": false
+  },
+  "generation_outputs_sha256": "7d35f5d1efd97a667e702eca0cf26c75de25bf4a6cf4d074787e62728758daae",
+  "immutable_input_hashes": {
+    "dataset": "fe4682ab445ad09be0b4ec61fe8a7094488b990404d0972b8c1fae3d7baee74b",
+    "gemini_generation_summary": "fd7c0be73d71eee23432017e490ba82261090d244f767f6e2cc2bae48b765cdc",
+    "gemini_judge_summary": "32d2b9b7e48c0fd81f7d0f30a559e2d8ae28af3f86de127b330e21ebe8cb8928",
+    "gemini_judgments": "1aa77395ef8e166f26843b86173950cbb220eed8dc3a22c22b8ee5188377821d",
+    "gemini_outputs": "87b610d7fff2c17b3753a5929ebfba79dcd9d58fcabf9deb3ccc1c659d687802",
+    "plan": "d1cca4a347ac4b3915843d6e80e1242ad014f1c61d683c209e4a6bea3af3809f"
+  },
+  "latency_seconds": {
+    "count": 60,
+    "mean": 3.6196451333333335,
+    "median": 2.925988,
+    "p95": 7.127559
+  },
+  "rows_in_denominator": 60,
+  "sanitized_failure_categories": {},
+  "schema_version": "1.0",
+  "status": "complete",
+  "strict_output_success_rate": 1.0,
+  "token_usage": "not captured",
+  "usage_capture_complete": false
+}

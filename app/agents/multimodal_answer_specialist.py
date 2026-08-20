@@ -18,22 +18,23 @@ from pathlib import Path
 from typing import Any, Awaitable, Callable, Mapping, Sequence
 
 import fitz
-from google import genai
-from google.genai import types
 from PIL import Image
 
+from app.academic_generation_provider import (
+    AcademicImage,
+    TerraGenerationOutputV1,
+    TerraLanguageRepairOutputV1,
+    generate_structured_academic_content,
+)
 from app.agents.answer_specialist import _generation_evidence, _generation_routing
 from app.agents.state import CoursePilotAgentState, contextualized_question
 from app.core.config import Settings, get_settings
-from app.observability import generation_usage_metadata, observe_current
 from app.generation import (
     GenerationOutput,
     LanguageRepairOutput,
     _citation_from_source,
     _language_controlled_prompt,
-    _parse_generation_output,
     _repair_prompt,
-    sanitized_exception_message,
 )
 from app.language_control import (
     abstention_answer,
@@ -683,12 +684,9 @@ async def generate_multimodal_answer_from_state(
     state: CoursePilotAgentState,
     prepared: PreparedVisualEvidence,
 ) -> dict[str, Any]:
-    """Use Gemini with the same grounded source IDs plus exact rendered units."""
+    """Use the academic provider with grounded IDs plus exact rendered units."""
 
     settings = get_settings()
-    api_key = settings.get_gemini_api_key()
-    if not api_key.strip():
-        raise MultimodalAcademicError("multimodal_provider_unavailable")
     sources = _generation_evidence(state)
     labelled_sources = {f"S{index}": item for index, item in enumerate(sources[:5], start=1)}
     for unit in prepared.units:
@@ -710,46 +708,35 @@ async def generate_multimodal_answer_from_state(
             target_language=selection.target_language,
         )
     )
-    contents: list[Any] = [prompt]
-    for unit in prepared.units:
-        contents.append(
-            f"[{unit.source_id} visual evidence: exact retrieved "
-            f"{unit.citation_unit} {unit.unit_number}]"
+    images = [
+        AcademicImage(
+            label=(
+                f"[{unit.source_id} visual evidence: exact retrieved "
+                f"{unit.citation_unit} {unit.unit_number}]"
+            ),
+            image_bytes=unit.image_bytes,
+            mime_type=unit.mime_type,
         )
-        contents.append(
-            types.Part.from_bytes(data=unit.image_bytes, mime_type=unit.mime_type)
-        )
-    client = genai.Client(api_key=api_key)
+        for unit in prepared.units
+    ]
     try:
-        with observe_current(
-            "model_generation",
-            as_type="generation",
-            model=settings.generation_model,
-            metadata={
-                "provider_name": "gemini",
-                "model_name": settings.generation_model,
-                "visual_unit_count": len(prepared.units),
-                "uploaded_visual_count": sum(
-                    1 for unit in prepared.units if unit.source_id.startswith("U")
-                ),
-                "evidence_mode": "hybrid",
-            },
-        ) as observation:
-            response = await asyncio.to_thread(
-                client.models.generate_content,
-                model=settings.generation_model,
-                contents=contents,
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    response_schema=GenerationOutput,
-                ),
-            )
-            usage_metadata = generation_usage_metadata(response)
-            observation.update({**usage_metadata, "outcome_category": "completed"})
-            output = _parse_generation_output(response)
+        provider_result = await asyncio.to_thread(
+            generate_structured_academic_content,
+            prompt=prompt,
+            terra_schema=TerraGenerationOutputV1,
+            gemini_schema=GenerationOutput,
+            capability="multimodal_answer",
+            settings=settings,
+            images=images,
+        )
+        usage_metadata = provider_result.usage_metadata
+        output = GenerationOutput.model_validate(
+            provider_result.parsed.model_dump()
+        )
     except Exception as error:
-        safe = sanitized_exception_message(error, api_key)
-        raise MultimodalAcademicError(f"multimodal_generation_failed:{safe}") from None
+        raise MultimodalAcademicError(
+            f"multimodal_generation_failed:{type(error).__name__}"
+        ) from None
     used = [
         source_id
         for source_id in dict.fromkeys(output.used_source_ids)
@@ -798,39 +785,23 @@ async def generate_multimodal_answer_from_state(
         generation_status = "invalid_language"
     elif answerable and not validation.passed:
         try:
-            with observe_current(
-                "model_generation",
-                as_type="generation",
-                model=settings.generation_model,
-                metadata={
-                    "provider_name": "gemini",
-                    "model_name": settings.generation_model,
-                    "repair_count": 1,
-                    "evidence_mode": "hybrid",
-                },
-            ) as observation:
-                repair_response = await asyncio.to_thread(
-                    client.models.generate_content,
-                    model=settings.generation_model,
-                    contents=_repair_prompt(
+            repair_result = await asyncio.to_thread(
+                generate_structured_academic_content,
+                prompt=_repair_prompt(
                         question=contextualized_question(state),
                         labelled_sources=labelled_sources,
                         answer=answer,
                         citation_ids=used,
                         target_language=selection.target_language,
                     ),
-                    config=types.GenerateContentConfig(
-                        response_mime_type="application/json",
-                        response_schema=LanguageRepairOutput,
-                    ),
-                )
-                observation.update(
-                    {
-                        **generation_usage_metadata(repair_response),
-                        "outcome_category": "completed",
-                    }
-                )
-            repair = LanguageRepairOutput.model_validate(repair_response.parsed)
+                terra_schema=TerraLanguageRepairOutputV1,
+                gemini_schema=LanguageRepairOutput,
+                capability="language_repair",
+                settings=settings,
+            )
+            repair = LanguageRepairOutput.model_validate(
+                repair_result.parsed.model_dump()
+            )
             candidate = repair.answer.strip()
             if candidate and answer_matches_target_language(
                 candidate, selection.target_language
@@ -852,6 +823,12 @@ async def generate_multimodal_answer_from_state(
         "routing": _generation_routing(state),
         "_multimodal_generation_status": generation_status,
         "_generation_usage_metadata": usage_metadata,
+        "_generation_provider_metadata": {
+            "provider_name": provider_result.provider_name,
+            "model_name": provider_result.model_name,
+            "fallback_used": provider_result.fallback_used,
+            "primary_failure_category": provider_result.primary_failure_category,
+        },
     }
 
 

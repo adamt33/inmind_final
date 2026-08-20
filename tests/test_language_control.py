@@ -134,14 +134,17 @@ def test_one_repair_preserves_citations(
             )
 
     monkeypatch.setattr(
-        "app.generation.genai.Client",
+        "app.academic_generation_provider.genai.Client",
         lambda **_: SimpleNamespace(models=FakeModels()),
     )
     generated = generate_language_controlled_answer_from_evidence(
         question="How does the text distinguish the narrator?",
         retrieved=[_source()],
         routing=_routing(),
-        settings=Settings(gemini_api_key="test-key"),
+        settings=Settings(
+            gemini_api_key="test-key",
+            academic_generation_provider="gemini",
+        ),
     )
 
     control = generated["_language_control"]
@@ -178,14 +181,17 @@ def test_failed_repair_is_not_repeated(
             )
 
     monkeypatch.setattr(
-        "app.generation.genai.Client",
+        "app.academic_generation_provider.genai.Client",
         lambda **_: SimpleNamespace(models=FakeModels()),
     )
     generated = generate_language_controlled_answer_from_evidence(
         question="How is the narrator described?",
         retrieved=[_source()],
         routing=_routing(),
-        settings=Settings(gemini_api_key="test-key"),
+        settings=Settings(
+            gemini_api_key="test-key",
+            academic_generation_provider="gemini",
+        ),
     )
 
     assert call_count == 2
@@ -209,14 +215,17 @@ def test_unsupported_response_follows_question_language(
             )
 
     monkeypatch.setattr(
-        "app.generation.genai.Client",
+        "app.academic_generation_provider.genai.Client",
         lambda **_: SimpleNamespace(models=FakeModels()),
     )
     generated = generate_language_controlled_answer_from_evidence(
         question="What is the instructor's office phone number?",
         retrieved=[_source()],
         routing=_routing(),
-        settings=Settings(gemini_api_key="test-key"),
+        settings=Settings(
+            gemini_api_key="test-key",
+            academic_generation_provider="gemini",
+        ),
     )
 
     assert generated["answerable"] is False
@@ -243,6 +252,9 @@ def test_query_passes_language_control_without_exposing_diagnostics(
             "routing_reason": "unchanged route",
             "routing": {"strategy": "dense"},
             "_language_control": {"internal": True},
+            "_generation_diagnostics": {
+                "model_name": "gpt-5.6-terra",
+            },
         }
 
     monkeypatch.setattr(
@@ -261,6 +273,8 @@ def test_query_passes_language_control_without_exposing_diagnostics(
     assert response.status_code == 200
     assert calls[0]["response_language"] == "en"
     assert "_language_control" not in response.json()
+    assert "_generation_diagnostics" not in response.json()
+    assert response.json()["model"] == "gpt-5.6-terra"
 
 
 def test_retrieve_schema_and_existing_course_values_are_unchanged(

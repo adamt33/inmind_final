@@ -93,13 +93,21 @@ def query(request: QueryRequest) -> dict[str, Any]:
     routing = generation.get("routing") or {
         "strategy": request.retrieval_strategy or "dense",
     }
+    generation_diagnostics = generation.get("_generation_diagnostics")
+    generation_diagnostics = (
+        generation_diagnostics
+        if isinstance(generation_diagnostics, dict)
+        else {}
+    )
     response = {
         "question": request.question,
         "course": request.course,
         "document_id": request.document_id,
         "answer": generation["answer"],
         "answerable": generation["answerable"],
-        "model": settings.generation_model,
+        "model": generation_diagnostics.get(
+            "model_name", settings.generation_model
+        ),
         "retrieval_strategy": routing["strategy"],
         "citations": generation["citations"],
         "embedding_model": generation["embedding_model"],

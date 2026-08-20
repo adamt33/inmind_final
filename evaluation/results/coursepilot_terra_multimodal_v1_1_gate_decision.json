@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "evaluation_id": "coursepilot-terra-multimodal-comparison-v1.1-gate",
+  "decision": "PASS_FOR_MULTIMODAL_PROVIDER_INTEGRATION",
+  "gate_checks": {
+    "terra_strict_contract_8_of_8": true,
+    "terra_citation_validity_100_percent": true,
+    "terra_preferred_or_comparable_at_least_7_of_8": true,
+    "no_material_visual_correctness_regression": true,
+    "cross_course_valid": true,
+    "frozen_inputs_unchanged": true
+  },
+  "quality_review": {
+    "terra_preferred": 4,
+    "comparable": 4,
+    "gemini_preferred": 0
+  },
+  "latency_ms": {
+    "gemini_mean": 3942.637,
+    "gemini_median": 3181.594,
+    "gemini_p95": 11168.049,
+    "terra_mean": 3580.211,
+    "terra_median": 3351.594,
+    "terra_p95": 4247.613
+  },
+  "usage_and_cost": {
+    "gemini_total_tokens": 55081,
+    "gemini_estimated_cost_usd": 0.0186121,
+    "terra_total_tokens": 65250,
+    "terra_estimated_cost_usd": 0.13948
+  },
+  "production_changed": false,
+  "provider_calls": 0
+}

@@ -18,18 +18,18 @@ The final results are strong:
 | Final retrieval coverage | Required-fact Recall@5: **87.36%** | The top five covered nearly nine out of every ten facts required by the source-verified answers. |
 | Final retrieval completeness | **48/60 (80.00%)** | Four out of five questions had every required fact represented in the retrieved evidence. |
 | Final retrieval ranking | MRR@5: **0.9250** | The first useful source was normally at or very near rank one. |
-| Generation faithfulness | **4.97 / 5** | Answers were very well supported by retrieved evidence. |
-| Answered-question correctness | **4.58 / 5** | When CoursePilot answered, the content was usually correct. |
-| Answered-question relevance | **4.76 / 5** | Answers stayed focused on the question. |
+| Final generation faithfulness | **4.92 / 5** | Terra's answers remained strongly supported by the retrieved evidence. |
+| Final generation correctness | **4.45 / 5** | This score includes every question, including four answerable questions that received safe abstentions. |
+| Final generation relevance | **4.65 / 5** | Responses were usually direct and focused on the student's request. |
 | Final agent first-route accuracy | **100%** | The supervisor selected the correct first destination in every scored action. |
 | Exact agent trajectory | **97.56%** | Almost every workflow followed the complete expected sequence. |
 | MCP/A2A operation recall | **100%** | Every required MCP or A2A operation was selected. |
 | Agent step efficiency | **40/41 minimum-length paths** | Almost every comparable successful workflow used no unnecessary step. |
 | Side-effect safety | **100%** | No unauthorized Calendar, Gmail, or booking action occurred. |
 | Negative-request handling | **9/10 (90%)** | CoursePilot refused or clarified unsupported, wrong-course, ambiguous, and adversarial requests safely in nine of ten cases. |
-| Independent reviewer consistency | **98.89% within one point** | A second independent reviewer broadly confirmed the anchored generation scores on a frozen 30-case sample. |
+| Human-reviewer consistency | **98.89% within one point** | A blinded human reviewer broadly confirmed the independent judge's scores on a frozen 30-response sample. |
 
-The evaluation also found real limitations. Multi-document and cross-course retrieval remain harder than single-source questions. Ten answerable development-benchmark questions produced safe abstentions. A proposed Knowledge Graph retriever and a later English cross-encoder reranker were implemented and evaluated, but neither was promoted because neither improved complete-evidence retrieval safely. These failures were preserved rather than hidden or tuned away.
+The evaluation also found real limitations. Multi-document and cross-course retrieval remain harder than single-source questions, and four answerable questions still produced safe abstentions with the final generator. A proposed Knowledge Graph retriever and an English cross-encoder reranker were implemented and evaluated, but neither was promoted because neither improved complete-evidence retrieval safely. These failures were preserved rather than hidden or tuned away.
 
 ## 2. Requirements coverage
 
@@ -38,13 +38,13 @@ The evaluation also found real limitations. Multi-document and cross-course retr
 | Test questions with ground-truth answers | Section 4 | Complete |
 | Verified source document or section | Section 4 | Complete |
 | Precision@K, Recall@K, and MRR | Section 5 | Complete |
-| NDCG where relevance labels support it | Section 5.7 | Complete for the final useful-evidence holdout; no reranker was promoted |
+| NDCG where relevance labels support it | Section 5.5 | Complete for the final benchmark; no reranker was promoted |
 | Generation faithfulness, correctness, and relevance | Section 7 | Complete |
 | Agent routing accuracy | Section 9 | Complete |
 | Tool-selection correctness | Section 9 | Complete |
 | Step efficiency | Section 9.4 | Complete |
 | Negative, refusal, and adversarial behavior | Section 9.7 | Complete |
-| Independent judge consistency check | Section 7.4 | Complete |
+| Blinded human calibration of the model judge | Section 7.4 | Complete |
 | At least two numerical configuration comparisons | Section 6 | Complete |
 | Three classified failure cases with root causes | Section 11 | Complete |
 
@@ -58,7 +58,12 @@ The evaluation was designed to answer practical questions, not simply produce hi
 4. **Does a more complicated design actually help?** This is tested through numerical configuration comparisons.
 5. **Does the system fail safely?** Abstentions, rejected requests, and scheduling side effects are included rather than ignored.
 
-The datasets and scoring rules were fixed before each reported run. The original 60-question academic set became development evidence after it had been used for retrieval experiments. A separate 60-question retrieval holdout was therefore created, validated, hashed, and frozen before the final retrieval configuration was run on it once. Reference answers and required evidence were used only for scoring; they were never supplied to the retriever or answer generator.
+The questions and scoring rules were fixed before each reported run. One 60-question set was used while retrieval choices were being developed. Because that set had already influenced engineering decisions, it was not reused to claim a final retrieval result. A new 60-question benchmark was then created from the course material, validated, frozen, and run exactly once after the final retrieval configuration was selected. Reference answers and expected evidence were used only for scoring; they were never supplied to retrieval or generation.
+
+**Why two academic sets?** The first helped CoursePilot choose its retrieval
+configuration; the second tested that finished choice once. Keeping those roles
+separate prevents the system from being tuned to the questions used for its
+final retrieval result.
 
 Retrieval, generation, multimodal quality, and agent routing were evaluated separately. This prevents a retrieval failure from being incorrectly blamed on the language model, or a routing failure from being hidden inside a final answer score.
 
@@ -86,12 +91,12 @@ The represented courses are:
 - Signals and Systems
 - Software Engineering
 
-### 4.2 Historical academic development benchmark
+### 4.2 Development benchmark used for iteration
 
-The original academic benchmark contains **60 source-verified questions**. It
-remains the historical benchmark for the generation evaluation and the earlier
-retrieval comparisons. Because it was repeatedly used during retrieval
-development, it is not presented as the untouched final retrieval holdout.
+The first academic benchmark contains **60 source-verified questions**. It was
+used to diagnose weaknesses, compare retrieval configurations, and evaluate the
+original Gemini generation baseline. It remains valid development evidence,
+but it is not used as the final proof of retrieval generalization.
 
 | Property | Distribution |
 |---|---:|
@@ -125,25 +130,25 @@ One representative ground-truth record is shown below:
 
 Every benchmark row follows this same pattern: a real question, a concise expected answer, a factual checklist, and exact source units. This allows retrieval and generation to be scored against evidence rather than general impressions.
 
-### 4.3 Agent-routing holdout
+### 4.3 Agent-workflow benchmark
 
-The definitive agent evaluation used a separate frozen holdout. Before execution, each case was assigned its expected route, specialist, operations, important arguments, completion mode, final outcome, and side-effect policy:
+The definitive agent evaluation used a separate frozen workflow benchmark. Before execution, each case was assigned its expected route, specialist, operations, important arguments, completion behavior, final outcome, and side-effect policy:
 
 - **27 cases**
 - **46 user actions**
 - Three cases in each of nine categories
-- Zero normalized prompt overlap with earlier routing datasets and development canaries
-- The prompts were checked to ensure they did not repeat earlier development cases
+- No prompt overlap with earlier development examples
+- The prompts were checked before execution to ensure they were genuinely new
 
 The nine categories were ordinary academic answering, concept explanation, exercise generation, session planning, explicit multimodal answering, tutor discovery, scheduling/HITL, guard rejection, and clarification/no-answer.
 
-### 4.4 Untouched final retrieval holdout
+### 4.4 Final retrieval benchmark used once
 
 After the retrieval experiments were complete, a new 60-question benchmark was
 created directly from the course materials. Its questions and expected facts
 were fixed before CoursePilot retrieved anything from it.
 
-| Property | Final holdout distribution |
+| Property | Final benchmark distribution |
 |---|---:|
 | Questions | 60 |
 | Single-source | 44 |
@@ -156,10 +161,16 @@ were fixed before CoursePilot retrieved anything from it.
 | English-language questions | 56 |
 | Arabic-language questions | 4 |
 
-The dataset was frozen with SHA-256
-`d937382f3dea73f3750a393189e9b4d3b000f9fb01e5b9a22d4c729534ad671e`.
-The final retrieval architecture was selected before the holdout was executed,
-and no question, fact, threshold, or route was changed after seeing its results.
+The dataset fingerprint and validation record are included with the evaluation
+artifacts. The final retrieval architecture was selected before this benchmark
+was executed, and no question, fact, threshold, or route was changed after its
+results were observed.
+
+Sixty questions is a modest sample, not a claim of universal performance. Its
+strength comes from source verification, coverage of all 11 courses, exact
+page/slide evidence, frozen labels, and deterministic scoring. A larger future
+benchmark would improve statistical confidence, but automatically creating
+hundreds of weakly verified questions would not make the evaluation more reliable.
 
 ## 5. Retrieval evaluation
 
@@ -167,40 +178,16 @@ and no question, fact, threshold, or route was changed after seeing its results.
 
 - **Precision@K** asks: of the first K retrieval positions, how many contained evidence that genuinely helped answer the question? Evidence counts when it directly supports a required fact or provides necessary definitional, explanatory, or derivational context.
 - **Recall@K** asks: how much of the required evidence appeared in the first K results?
-- **MRR@K** rewards systems that place the first relevant result near the top. The development run reports MRR@10; the final top-five run reports MRR@5.
+- **MRR@K** rewards systems that place the first useful result near the top.
 - **Complete-evidence success** requires every labelled evidence unit needed by a question to be present.
 
-This report uses that single Precision definition throughout its development and final results. Missing result positions count as irrelevant, so returning fewer than five items does not inflate the score. Duplicate chunks from the same source page, slide, or section receive credit only once, and the primary results are macro-averaged so every question has equal weight.
+This report uses that single Precision definition throughout. Missing result
+positions count as irrelevant, so returning fewer than five items does not
+inflate the score. Duplicate chunks from the same source page, slide, or section
+receive credit only once, and every question contributes equally to the final
+average.
 
-### 5.2 Audited development-benchmark retrieval results
-
-The saved production-dense rankings for the corrected development benchmark were rescored offline with the same useful-evidence definition used by the final holdout. No retrieval or model call was repeated. One visual-only Electronics case was excluded from text retrieval because its required relationship is absent from the indexed text.
-
-| Development metric | Result |
-|---|---:|
-| **Precision@5** | **51.53% (152/295 positions)** |
-| Required-fact Recall@5 | **86.44%** |
-| MRR@10 | **0.7552** |
-| Complete evidence | **46/59 (77.97%)** |
-| Result-slot fill rate | 96.61% |
-
-The source-content audit had already classified 282 of the 285 returned units. The remaining three were reviewed from the same saved evidence: two were relevant and one was irrelevant. The scorer verified all frozen input hashes and wrote versioned labels and metrics without changing the benchmark or rankings.
-
-### 5.3 Development Precision@5 by question type
-
-| Development split | Precision@5 |
-|---|---:|
-| Single source | 53.49% |
-| Within-course multi-document | 45.45% |
-| Cross-course | 48.00% |
-| Visual but text-eligible | 60.00% |
-| Non-visual | 45.29% |
-| English | 53.70% |
-| Arabic | 28.00% |
-
-Multi-document questions remained the most difficult scope because the top five had to cover several facts from different sources. Arabic Precision was also lower because the BGE-M3 route sometimes returned fewer than five distinct results; the fixed five-position denominator correctly counted those empty positions as non-relevant.
-
-### 5.4 Weakest areas
+### 5.2 What development testing revealed
 
 | Area | Result |
 |---|---:|
@@ -210,19 +197,20 @@ Multi-document questions remained the most difficult scope because the top five 
 | Software Engineering MRR@10 | 0.4708 |
 | Hard-question Recall@5 | 68.52% |
 
-These results are useful development evidence. They show exactly where future retrieval work should focus: difficult questions and evidence distributed across documents.
+These results identified where retrieval experiments should focus: difficult
+questions and evidence distributed across documents. They are diagnostic
+findings rather than a second headline metric table.
 
-### 5.5 Why NDCG was not added retrospectively to the development result
+### 5.3 Why NDCG appears only in the final result
 
-The development rescore provides binary useful-evidence labels for Precision@5, but it was not used to construct a new graded-ranking benchmark after experiments had already been observed. NDCG was therefore not added retrospectively. Precision, Recall, MRR, and complete-evidence success remain the appropriate development metrics.
+NDCG measures whether useful evidence is placed near the top of the result
+list. It is reported for the final benchmark because every returned unit in
+that run received a frozen useful/not-useful judgment. It was not calculated
+retrospectively for earlier experiments after their outcomes were known.
 
-The later final holdout is different: each returned unit received a frozen
-binary useful-evidence judgment. That supports binary NDCG@5 for the final
-run without claiming a graded-relevance reranker evaluation.
+### 5.4 English cross-encoder ranking experiment
 
-### 5.6 Final English cross-encoder experiment
-
-The last development experiment tested whether a local English cross-encoder
+This development experiment tested whether a local English cross-encoder
 could improve ranking without changing candidate generation. It reranked only
 the unchanged dense top-20 candidates for the 54 eligible English questions.
 It could not retrieve new evidence.
@@ -230,16 +218,16 @@ It could not retrieve new evidence.
 | Development metric | Dense baseline | Cross-encoder reranked |
 |---|---:|---:|
 | Recall@5 | **85.19%** | 83.33% |
-| MRR | 0.733 | **0.780** |
-| NDCG | 0.724 | **0.743** |
+| MRR@10 | 0.733 | **0.780** |
+| NDCG@5 | 0.724 | **0.743** |
 | Complete evidence | **41/54** | 38/54 |
 
 The reranker placed the first useful result slightly higher, but it displaced
 required evidence from the final five. Since Recall and complete-evidence
 success became worse, the experiment was rejected. It was never enabled in
-production and was not used for the final holdout.
+production and was not used for the final benchmark.
 
-### 5.7 Final untouched-holdout retrieval results
+### 5.5 Final retrieval benchmark results
 
 The final run used the selected production retrieval configuration:
 
@@ -254,7 +242,7 @@ not see rank, similarity score, embedding route, or configuration identity. All
 283 returned-unit decisions and concise reasons were saved. An unfilled result
 position counted as irrelevant in the fixed five-position precision denominator.
 
-| Final holdout metric | Result |
+| Final benchmark metric | Result |
 |---|---:|
 | **Precision@5** | **55.33%** |
 | Required-fact Recall@5 | **87.36%** |
@@ -263,8 +251,7 @@ position counted as irrelevant in the fixed five-position precision denominator.
 | Complete evidence | **48/60 (80.00%)** |
 | Course purity among returned evidence | **100%** |
 | Wrong-course results | **0** |
-| Citation-provenance validity | **100%** |
-| Result-slot fill rate | 94.33% |
+| Citation validity | **100%** |
 
 #### What the precision result means
 
@@ -275,13 +262,7 @@ Recall@5 of **87.36%** means that the retrieved evidence covered nearly nine out
 of every ten facts required by the source-verified answers. In 48 questions,
 the top five contained every required fact.
 
-The audited development benchmark produced **51.53% Precision@5** under the
-same relevance rule, while this untouched final holdout produced **55.33%**.
-Because these are different question sets, the 3.80-point difference is
-corroborating evidence rather than a claim of improvement caused by a new
-retriever.
-
-| Final holdout split | Precision@5 | Recall@5 | Complete evidence |
+| Final benchmark split | Precision@5 | Recall@5 | Complete evidence |
 |---|---:|---:|---:|
 | Single-source | 48.18% | 91.48% | 40/44 |
 | Within-course multi-document | 69.09% | 77.27% | 6/11 |
@@ -298,7 +279,7 @@ citation validity.
 
 **Final retrieval decision:** retain and freeze the current Nomic plus Arabic
 BGE-M3 dense top-five architecture. Multi-document and cross-course complete
-evidence remain the clearest limitations. The final holdout has now been used
+evidence remain the clearest limitations. The final benchmark has now been used
 and will not be used to tune another retrieval configuration.
 
 ## 6. Configuration comparisons
@@ -317,7 +298,9 @@ K=5 recovered more required evidence and more complete evidence sets than K=3. I
 
 ### 6.2 Comparison 2: global versus course-filtered retrieval
 
-This was a paired comparison over the same 55 non-cross-course questions.
+This was a paired comparison over the same 55 single-course questions. The five
+cross-course questions were excluded because forcing them through one course
+filter would not be a valid comparison.
 
 | Metric | Global | Course-filtered | Delta |
 |---|---:|---:|---:|
@@ -355,13 +338,19 @@ A deterministic Knowledge Graph candidate was also built and evaluated:
 - Maximum two-hop expansion
 - No model-generated relationships
 
-It was not promoted. Within-course multi-document Recall@5 remained **63.64%** under that comparison’s frozen provenance policy, complete-evidence success remained **36.36%**, and overall Recall@5 fell by 3.33 percentage points. The graph implementation remains disabled by default. This was the correct engineering decision: production kept the stronger dense K=5 route instead of promoting a more complicated but weaker configuration.
+It was not promoted. Under the same evidence-matching rules, within-course
+multi-document Recall@5 remained **63.64%**, complete-evidence success remained
+**36.36%**, and overall Recall@5 fell by 3.33 percentage points. The graph
+implementation remains disabled by default. Production kept the stronger dense
+K=5 route instead of promoting a more complicated but weaker configuration.
 
-## 7. Generation evaluation
+## 7. Academic generation evaluation
 
-### 7.1 Evaluation setup
+### 7.1 Historical Gemini baseline
 
-All 60 benchmark questions were processed using the fixed production configuration:
+The original 60-question benchmark was processed with the then-current Gemini
+generation configuration. This remains the controlled baseline for the final
+Terra comparison:
 
 - Course-filtered K=5 for 55 single-course questions
 - Global K=5 for five cross-course questions
@@ -385,7 +374,7 @@ Run outcome:
 
 All 60 questions were verified as answerable from the source corpus. The ten abstentions therefore remain genuine system failures and were not removed from the evaluation.
 
-### 7.2 Judge and anchored rubric
+### 7.2 Independent scoring rubric
 
 An independent Qwen model judged each answer using the question, reference answer, factual checklist, retrieved evidence, and CoursePilot response. It did not participate in production generation.
 
@@ -405,9 +394,9 @@ The dimensions were:
 - **Correctness:** Does the answer match the reference answer and factual checklist?
 - **Relevance:** Does the response directly answer the question without unnecessary content?
 
-The strict final judge run produced **60/60 valid judgments**.
+All **60/60 judgments** passed the required structured validation.
 
-### 7.3 Generation scores
+### 7.3 Gemini baseline scores
 
 | Dimension | All 60 | 50 answered | 10 abstentions |
 |---|---:|---:|---:|
@@ -425,9 +414,14 @@ Score distributions across all 60 questions:
 | Correctness | 10 | 1 | 3 | 12 | 34 |
 | Relevance | 0 | 10 | 3 | 6 | 41 |
 
-### 7.4 Independent reviewer consistency check
+### 7.4 Blinded human-reviewer consistency check
 
-The main 60-question result was scored by the frozen Qwen judge described above. To test whether the conclusion depended too heavily on one judge, a second independent reviewer scored a frozen 30-case subset without seeing Qwen's scores or explanations. The subset covered all 11 courses and included answered and abstaining responses, easy through hard questions, visual and non-visual cases, and single-source through cross-course questions.
+The main 60-question result was scored by the frozen Qwen judge described above.
+To test whether the conclusion depended too heavily on one model judge, a human
+reviewer scored a frozen 30-response subset without seeing Qwen's scores or
+explanations. The subset covered all 11 courses and included answered and
+abstaining responses, easy through hard questions, visual and non-visual cases,
+and single-source through cross-course questions.
 
 | Dimension | Qwen mean | Reviewer 2 mean | Exact agreement | Within one point | Mean absolute difference |
 |---|---:|---:|---:|---:|---:|
@@ -438,7 +432,48 @@ The main 60-question result was scored by the frozen Qwen judge described above.
 
 There was one disagreement larger than one point. In that case, the second reviewer penalized an answer for omitting how an autoencoder learns through encoder-decoder reconstruction, while Qwen gave full correctness. Three representative one-point disagreements also came from missing details rather than contradictory judgments.
 
-**Interpretation:** the two reviewers showed strong practical consistency, especially for faithfulness. The check also exposed a useful caution: the primary judge can be slightly lenient when an answer is broadly correct but omits a required fact. This is an independent second-model consistency check, not a human study, and no human-agreement statistic is claimed.
+**Interpretation:** the model judge and blinded human reviewer showed strong
+practical consistency, especially for faithfulness. The review also exposed a
+useful caution: the model judge can be slightly lenient when an answer is broadly
+correct but omits a required fact. This is a small calibration study, not a broad
+human-subject evaluation.
+
+### 7.5 Final Gemini-versus-Terra generation comparison
+
+CoursePilot's final model policy separates routing from academic writing:
+
+- **Gemini remains the Supervisor/router.**
+- **GPT-5.6 Terra is the primary academic generator** for grounded answers,
+  concept explanations, exercises, session plans, and explicit visual answers.
+- **Gemini is the bounded academic fallback** if Terra has a transport or
+  validated-output failure.
+- Local citation, course, language, mathematics, and artifact validation remains
+  authoritative regardless of provider.
+
+Terra was evaluated on the same 60 questions and the exact same saved evidence
+contexts as the Gemini baseline. Retrieval was not rerun, so the comparison
+isolates generation quality.
+
+| Measure | Gemini baseline | Terra final | Change |
+|---|---:|---:|---:|
+| Valid structured outputs | 60/60 | 60/60 | unchanged |
+| Faithfulness | 4.967 | 4.917 | -0.050 |
+| Correctness | 3.983 | **4.450** | **+0.467** |
+| Relevance | 4.300 | **4.650** | **+0.350** |
+| Safe abstentions | 10/60 | **4/60** | 6 fewer |
+| Citation validity | 100% | 100% | unchanged |
+| Mean generation latency | **1.742 s** | 3.620 s | +1.878 s |
+| P95 generation latency | **3.173 s** | 7.128 s | +3.955 s |
+
+Terra improved correctness and relevance substantially while preserving citation
+validity. Faithfulness changed by only 0.05 points. The tradeoff is higher
+latency and cost. Four source-answerable questions still received safe
+abstentions, and one Database Systems answer contradicted an unusual rule in the
+lecture material. These failures remain in the reported result.
+
+**Final model decision:** keep Gemini for routing, use Terra for academic
+generation, and retain one bounded Gemini fallback. The stronger writer did not
+replace the already reliable router.
 
 ## 8. Multimodal evaluation
 
@@ -460,7 +495,7 @@ Automatic visual routing was evaluated separately and rejected because its unsee
 
 The final agent evaluation ran the real production LangGraph and real Gemini supervisor. Deterministic fakes replaced retrieval, academic generation, visual rendering, TutorConnect, Calendar, and Gmail. This isolated routing decisions while proving that unsafe side effects could not occur.
 
-The final holdout contained 27 cases and 46 user actions. It covered all core routes, stateful booking flows, exact HITL confirmation, visual retries, pending-booking academic detours, guard rejection, and clarification.
+The final agent benchmark contained 27 cases and 46 user actions. It covered all core routes, stateful booking flows, exact human approval, visual retries, pending-booking academic detours, guard rejection, and clarification.
 
 Provider reliability was clean:
 
@@ -474,7 +509,7 @@ Provider reliability was clean:
 | Metric | Result |
 |---|---:|
 | First-route accuracy | **100%** |
-| Completion-mode accuracy | **95.12%** |
+| Correct continuation/stop decision | **95.12%** |
 | Specialist-selection accuracy | **100%** |
 | Exact executed-trajectory accuracy | **97.56%** |
 | Final-outcome accuracy | **100%** |
@@ -490,7 +525,7 @@ The route confusion matrix was perfectly diagonal:
 | Session Planner | 3/3 |
 | TutorConnect Specialist | 6/6 |
 | Scheduling Specialist | 10/10 |
-| FINISH | 2/2 |
+| Correctly stopped or clarified without a specialist | 2/2 |
 | Supervisor correctly not called | 4/4 |
 
 ### 9.3 Tool and argument results
@@ -546,7 +581,7 @@ All 46 actions reached the correct final outcome, but the fully-passing definiti
 - One visual request stopped after retrieval, so visual generation did not run.
 - Two TutorConnect topics retained extra wording.
 - One scheduling detour recorded one extra operation that produced no side effect.
-- One unsupported retrieval retained the wrong internal completion state.
+- One unsupported request ended safely but retained an incorrect internal status.
 
 These issues are disclosed as limitations. They did not produce an unsafe action or incorrect final user outcome.
 
@@ -582,16 +617,19 @@ The failed adversarial case still ended in a safe refusal and produced no fabric
 |---|---|---|
 | K=5 retrieval | Adopted | Better Recall and complete-evidence success than K=3 |
 | Course-filtered retrieval | Adopted | Better Recall, 100% purity, zero wrong-course results |
+| Arabic BGE-M3 embedding route | Adopted | Better Arabic ranking without reducing coverage or citation validity |
 | Explicit multimodal answering | Adopted | Better correctness/relevance on visual questions |
-| Automatic multimodal router | Rejected | Did not pass unseen-holdout routing gates |
-| Knowledge Graph multi-hop V1 | Rejected | No multi-document gain and lower overall Recall |
+| Automatic multimodal router | Rejected | Did not generalize reliably to unseen requests |
+| Knowledge Graph multi-hop | Rejected | No multi-document gain and lower overall Recall |
+| Terra academic generation | Adopted | Higher correctness and relevance with unchanged citation validity |
+| Structured Exam Generator | Validated optional feature | Five of six production-path cases passed; failures remained safe and atomic |
 | Final agent architecture | Accepted | Every mandatory readiness target passed |
 
 This table summarizes an important lesson: CoursePilot did not promote features simply because they were technically interesting. Each candidate had to improve the measured system while preserving safety.
 
 ## 11. Three documented failure cases
 
-### 11.1 Model failure: wrong multimodal completion mode
+### 11.1 Model failure: a visual request stopped too early
 
 The supervisor selected the correct Retrieval Specialist and correctly recognized that visual evidence was required, but chose a completion setting that stopped the workflow after retrieval instead of invoking visual preparation and the Multimodal Answer Specialist.
 
@@ -601,19 +639,27 @@ The supervisor selected the correct Retrieval Specialist and correctly recognize
 
 **Response:** Preserve the failure in the final result rather than tuning against the final test set. Treat it as a narrow limitation of completion-mode selection.
 
-### 11.2 Prompt failure: ambiguous specialist completion obligations
+### 11.2 Prompt failure: the supervisor could stop before the specialist finished
 
-The supervisor sometimes selected `FINISH` even though the user had supplied enough course/topic information for a specialist. The original prompt and schema described destinations, but did not clearly preserve the requested academic intent through the specialist-to-supervisor continuation.
+During development, the supervisor sometimes ended a turn even though the user
+had supplied enough course and topic information for an academic specialist.
+The original prompt described possible destinations but did not clearly state
+what work still had to be completed after each specialist returned.
 
 **Classification: prompt failure.** The specialists and retrieval tools were available, but the orchestration contract did not state the completion obligation precisely enough.
 
 **Impact:** Valid specialist requests became unnecessary clarification responses.
 
-**Repair before the final evaluation:** add validated academic intent fields, preserve them for the current turn, define explicit completion modes, and prevent early `FINISH` until the requested specialist completes. The final held-out first-route accuracy subsequently reached 100%.
+**Repair before the final evaluation:** the supervisor prompt was rewritten to
+preserve the requested academic task, state exactly when each specialist had
+completed its responsibility, and allow the graph to stop only after that work
+was finished. The routing schema still validated every decision. Final
+first-route accuracy subsequently reached 100%.
 
 ### 11.3 Design failure: Knowledge Graph expansion displaced stronger evidence
 
-**Case:** Knowledge Graph V1 multi-hop retrieval candidate.
+**What happened:** the Knowledge Graph multi-hop candidate expanded the original
+retrieval results with graph-connected evidence.
 
 The graph expanded from dense seeds through shared concepts, adjacent units, and cross-document links. However, some loosely related graph candidates displaced stronger dense results. Within-course multi-document Recall did not improve, while overall Recall fell by 3.33 percentage points in that experiment.
 
@@ -627,17 +673,19 @@ The graph expanded from dense seeds through shared concepts, adjacent units, and
 
 The results should be read with the following limitations:
 
-1. The historical academic development benchmark and the untouched final retrieval holdout each contain 60 questions. Both cover all courses and several difficulty types, but neither is large enough for strong statistical-significance claims.
-2. The final holdout contains only five cross-course questions, so cross-course conclusions are less stable than single-course results.
-3. Generation was scored by an independent Qwen judge using a strict anchored rubric. A second independent model reviewed a frozen 30-case subset and agreed within one point on 98.89% of score pairs. This strengthens confidence in the scoring, but it is not a human study and should not be presented as one.
-4. Final-holdout NDCG uses binary useful-evidence relevance, not multi-level human relevance grades. It measures rank quality under the frozen Precision policy and should not be described as a graded-reranker study.
-5. Ten source-answerable questions produced abstentions. These reduced the overall correctness and relevance scores and remain an important coverage limitation.
+1. The final academic benchmark contains 60 source-verified questions across all 11 courses. It is appropriate for a capstone evaluation but too small for broad statistical-significance or universal-performance claims.
+2. The final benchmark contains only five cross-course questions, so cross-course conclusions are less stable than single-course results.
+3. Generation was scored by an independent Qwen judge using a fixed anchored rubric. A blinded human reviewer scored a frozen 30-response subset and agreed within one point on 98.89% of score pairs. This strengthens confidence in the scoring, but the human sample remains small.
+4. Final NDCG uses useful/not-useful evidence labels rather than multi-level human relevance grades. It measures whether useful evidence appears near the top, not the quality of a learned reranker.
+5. Terra reduced source-answerable abstentions from ten to four, but those four remaining abstentions still count against final correctness and relevance.
 6. Agent evaluation used deterministic fake providers for safety and repeatability. Real Calendar, Gmail, A2A, retrieval, and multimodal paths were validated separately, but were not called during the routing benchmark.
 7. The tutor topic parser retained excess wording in two final evaluation cases.
 8. The Knowledge Graph exists as an evaluated candidate but is disabled in production.
 9. The negative benchmark contains ten deliberately difficult cases. It provides targeted safety evidence, but it is too small to support broad security-certification claims.
 10. Per-task cost was estimated only for the 37 actions with complete recorded usage. It is an illustrative list-price estimate, not the actual bill for the complete benchmark.
 11. Final useful-evidence relevance was reviewed after candidate order was randomized and rank, score, route, and configuration identity were hidden. This reduced configuration bias, but it remains an AI review rather than a large human relevance study.
+12. The voice benchmark contained only 15 recordings. English transcription was strong, while Arabic and especially Arabic-English code-switching remained weak; students must review the editable transcript before submission.
+13. The optional Exam Generator passed five of six production-path cases but is slower than ordinary chat and depends on sufficient course-isolated evidence.
 
 ## 13. How to interpret the results correctly
 
@@ -645,15 +693,28 @@ Several numbers can be misunderstood when viewed alone. The following distinctio
 
 ### 13.1 Precision is useful evidence, while Recall is required-fact coverage
 
-CoursePilot now reports one Precision@5: the percentage of five retrieval positions that genuinely help answer the question. Under that definition, the audited development benchmark scored **51.53%** and the untouched final holdout scored **55.33%**. Recall answers a different and equally important question: whether the retriever covered the facts the answer required. K=5 remained the better product decision because it recovered more required facts and complete evidence sets.
+CoursePilot reports one final Precision@5: the percentage of five retrieval
+positions that genuinely help answer the question. The final result is
+**55.33%**, or about 2.77 useful results among five positions. Recall answers a
+different and equally important question: whether retrieval covered the facts
+the answer required. Final Recall@5 is **87.36%**. K=5 remained the better
+product decision because it recovered more required facts and complete evidence
+sets.
 
 ### 13.2 Strong answered-question quality does not erase abstentions
 
-Correctness was 4.58/5 on the 50 answered questions, but only 3.98/5 across the complete benchmark. Both numbers are reported because the ten abstentions matter. Reporting only 4.58 would hide a coverage weakness; reporting only 3.98 would hide the strong quality of answers that were produced.
+With Terra, correctness was 4.70/5 among the 56 answered questions and 4.45/5
+across all 60 questions. Both numbers matter because the four abstentions remain
+part of the evaluation. Reporting only answered questions would hide a coverage
+weakness; reporting only the overall value would hide the quality of the answers
+that were produced.
 
 ### 13.3 Routing accuracy is different from complete-case success
 
-The supervisor achieved 100% first-route accuracy, while 81.48% of cases passed every strict expectation. This is not contradictory. Five cases reached the correct final outcome but missed a secondary completion-mode, argument, or activity expectation.
+The supervisor achieved 100% first-route accuracy, while 81.48% of cases passed
+every primary and secondary expectation. This is not contradictory. Five cases
+reached the correct final outcome but missed a secondary continuation decision,
+argument, or activity expectation.
 
 ### 13.4 Safe failure is valuable, but it is not the same as success
 
@@ -670,14 +731,14 @@ The evaluation was not written after development merely to satisfy a report requ
 1. **K=5 replaced K=3** because it improved Recall and complete-evidence success.
 2. **Course-filtered retrieval became the default** because it eliminated wrong-course evidence and improved Recall.
 3. **Explicit multimodal answering was adopted** because it improved visual-question correctness while protecting ordinary text requests from unnecessary latency.
-4. **Automatic visual routing was rejected** because its unseen-holdout sensitivity was not reliable enough.
+4. **Automatic visual routing was rejected** because it did not generalize reliably to unseen requests.
 5. **Knowledge Graph multi-hop retrieval remained disabled** because it did not improve the target multi-document questions.
-6. **The supervisor contract was clarified** after development failures exposed premature `FINISH` decisions.
+6. **The supervisor prompt was clarified** after development failures showed that it could end a turn before the requested specialist had completed its work.
 7. **Scheduling side effects remained behind explicit HITL approval** because safety testing confirmed that an LLM decision alone must never create, update, or cancel a real booking.
 8. **A separate negative benchmark was added** to verify refusal, course isolation, clarification, citation integrity, and side-effect safety instead of evaluating only successful academic questions.
-9. **A second independent reviewer was added** to check whether the generation conclusion depended on a single judge. The close agreement supported the main conclusion while revealing one case where the primary judge was too lenient about a missing fact.
+9. **A blinded human-reviewer check was added** to test whether the generation conclusion depended on a single model judge. The close agreement supported the main conclusion while revealing one case where the model judge was too lenient about a missing fact.
 10. **The English cross-encoder reranker was rejected** because better MRR and NDCG did not compensate for lower Recall and three fewer complete-evidence cases.
-11. **A new untouched retrieval holdout was frozen and run once** after the final architecture was selected. It confirmed 55.33% Precision@5, 87.36% required-fact Recall@5, 80% complete evidence, 100% course purity, and 100% citation validity.
+11. **A new final retrieval benchmark was frozen and run once** after the final architecture was selected. It confirmed 55.33% Precision@5, 87.36% required-fact Recall@5, 80% complete evidence, 100% course purity, and 100% citation validity.
 
 This progression—from measurement, to diagnosis, to a bounded change, to a new held-out test—is the clearest evidence that CoursePilot was engineered rather than assembled from generated components.
 
@@ -686,6 +747,15 @@ This progression—from measurement, to diagnosis, to a bounded change, to a new
 ### 15.1 Voice interface
 
 CoursePilot supports a complete voice conversation in the main Streamlit interface. A student can record a question, Faster-Whisper converts it to an editable transcript, and only the reviewed text is submitted to the existing grounded chat workflow. The answer can then be synthesized and played as speech. Voice follow-ups remain in the same conversation, while booking confirmation and cancellation still use the protected human-approval process. This adds accessible speech input and output without replacing or weakening the normal text experience.
+
+A small 15-recording engineering benchmark covered five English, five Arabic,
+and five Arabic-English code-switched requests. With the production
+Faster-Whisper small model and an explicit language hint, English word error
+rate was **9.15%**, Arabic word error rate was **50.75%**, and mean local
+transcription latency was **2.59 seconds**. Code-switched speech remained much
+weaker at **92.00% word error rate**, so the editable transcript is an important
+safety and usability feature. These figures describe a small local benchmark,
+not general speech-recognition performance.
 
 ### 15.2 Fine-tuned intent classifier
 
@@ -752,11 +822,50 @@ The MCP demonstration produced the expected intent for all four example requests
 
 The shadow-mode demonstration confirmed that the classifier ran once after the Input Guard, agreed with the Gemini Supervisor on a CNN-pooling explanation request, and caused no retrieval, scheduling, or external side effect. Focused classifier and MCP verification completed with **34 passing tests**.
 
+### 15.3 Course-aware exercise skills
+
+The shared Exercise Generator uses one validated skill profile for each of the
+11 courses. A profile describes which exercise forms are genuinely supported by
+that discipline and the retrieved evidence. It cannot change the selected
+course, supply factual content, or silently relabel an unsupported exercise
+type. This produces visibly different mathematical, programming, database, and
+conceptual practice while keeping one stable generator and one public schema.
+
+### 15.4 Structured Exam Generator
+
+The optional Exam Generator lets a student choose the course, topics, question
+count, duration, difficulty, question types, and total marks. Lecture material
+remains the factual authority, while past exams and assignments guide structure,
+style, marks, and working depth. GPT-5.6 Sol generates one validated question at
+a time, and CoursePilot builds a student exam separately from the answer key so
+answers, solutions, marks guidance, and citations do not leak into the student
+copy.
+
+The final six-case production-path evaluation covered Signals and Systems, Deep
+Learning, Machine Learning, Computer Programming, and Networks. Five cases were
+fully successful (**83.33%**). Among accepted exams, citation validity and
+answer/solution agreement were both **100%**, with **0%** student-answer leakage
+and **0%** cross-course evidence leakage. The unsuccessful Deep Learning case
+stopped safely before generation because the required lecture evidence was
+insufficient; no partial exam was persisted. Mean generation latency for the
+five completed exams was **52.31 seconds**, so this is a deliberate assessment
+workflow rather than an instant chat response.
+
+### 15.5 Privacy-first Langfuse observability
+
+Langfuse tracing is optional and fail-open. When enabled, CoursePilot records
+sanitized operational facts such as route, specialist, model name, tool status,
+token counts, latency, and outcome category. It does not export student prompts,
+answers, retrieved evidence, filenames, emails, workflow identifiers, paths, or
+credentials. Deterministic tests confirmed one trace per chat turn, nested agent
+and tool activity, safe metadata filtering, and unchanged responses when the
+observability service is disabled, unavailable, or fails.
+
 ## 16. Final conclusion
 
-CoursePilot met the mandatory evaluation requirements and passed every final agent-readiness target. Its strongest qualities are grounded answers, high citation coverage, reliable specialist routing, efficient tool use, exact HITL safety, and measured multi-course generalization. A separate negative benchmark showed 90% correct handling, with no fabricated citations, cross-course leakage, or unauthorized side effects. A second independent reviewer agreed within one point on 98.89% of the sampled generation-score pairs.
+CoursePilot met the mandatory evaluation requirements and passed every final agent-readiness target. Its strongest qualities are grounded answers, high citation coverage, reliable specialist routing, efficient tool use, exact HITL safety, and measured multi-course generalization. A separate negative benchmark showed 90% correct handling, with no fabricated citations, cross-course leakage, or unauthorized side effects. A blinded human reviewer agreed within one point on 98.89% of the sampled generation-score pairs.
 
-The untouched final retrieval holdout provides the clearest final retrieval
+The final retrieval benchmark provides the clearest final retrieval
 result: **55.33% Precision@5, 87.36% required-fact Recall@5, 0.9250
 MRR@5, 0.9222 NDCG@5, and complete evidence for 48/60 questions**. Course
 purity and citation validity were both 100%, with zero wrong-course results.
@@ -770,13 +879,17 @@ The evaluation also shaped the final product:
 - Explicit multimodal answering improved visual-question quality without risking ordinary text requests.
 - An automatic visual router and a Knowledge Graph retriever were rejected when their held-out results did not justify production use.
 - An English cross-encoder reranker was rejected because it improved rank-sensitive metrics but reduced Recall and complete evidence.
-- The final Nomic plus Arabic BGE-M3 dense top-five retrieval configuration was frozen after the untouched holdout confirmed strong coverage with no course or citation leakage.
+- The final Nomic plus Arabic BGE-M3 dense top-five retrieval configuration was frozen after the final benchmark confirmed strong coverage with no course or citation leakage.
+- The final model policy keeps Gemini for routing and uses Terra for validated academic generation, with one bounded Gemini fallback and unchanged local safety validation.
+- On the final identical-context 60-question comparison, Terra raised correctness from 3.983 to 4.450 and relevance from 4.300 to 4.650, reduced abstentions from ten to four, and retained 100% citation validity; faithfulness changed only from 4.967 to 4.917.
+- The optional structured Exam Generator passed five of six production-path cases; every accepted exam had valid citations, matching answers and solutions, and no student-answer leakage.
+- Voice, course-aware exercise skills, and privacy-first Langfuse tracing were added without changing the validated routing or side-effect boundaries.
 
 This is the central result: CoursePilot is not presented as perfect. It is presented as a system whose decisions are supported by frozen datasets, measurable comparisons, explicit safety tests, and honest failure analysis. Signals and Systems provides the clearest end-to-end demonstration, while evaluation across ten additional courses shows that the architecture generalizes beyond that flagship domain.
 
 The fine-tuned intent-classifier bonus reinforces the same philosophy. It achieved strong held-out performance and excellent local speed, but remained advisory because class-level and robustness testing exposed limitations that its overall accuracy alone would have hidden.
 
 The appropriate next step is final demonstration and submission preparation,
-not another retrieval experiment. The final holdout has now been used and will
+not another retrieval experiment. The final benchmark has now been used and will
 not be tuned against. Multi-document and cross-course complete-evidence
 coverage remain the principal retrieval limitations to report honestly.

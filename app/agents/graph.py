@@ -116,6 +116,7 @@ from app.agents.session_planner import (
 )
 from app.agents.tutor_connect_specialist import (
     TutorConnectClientFactory,
+    build_tutor_request,
     is_tutor_booking_request,
     is_tutor_context_followup,
     is_tutor_discovery_request,
@@ -1166,11 +1167,29 @@ class GeminiSupervisorRouter:
                 has_tutor_context=isinstance(state.get("tutor_request"), dict),
             )
         ):
-            return self._successful({
-                "route": "tutor_connect_specialist",
-                "completion_mode": "tutor_options",
-                "scheduling_intent": "tutor_discovery",
-            })
+            try:
+                tutor_request = build_tutor_request(
+                    state,
+                    thread_id="supervisor-contract-validation",
+                )
+            except (TypeError, ValueError):
+                # The deterministic route is safe only when it can also
+                # preserve the strict A2A fields.  Otherwise the existing
+                # supervisor interpretation call extracts the missing topic
+                # or requests clarification; no second model call is added.
+                pass
+            else:
+                return self._successful({
+                    "route": "tutor_connect_specialist",
+                    "completion_mode": "tutor_options",
+                    "scheduling_intent": "tutor_discovery",
+                    "intent": "tutor_discovery",
+                    "course": tutor_request.course,
+                    "topic": tutor_request.topic,
+                    "duration_minutes": tutor_request.duration_minutes,
+                    "artifact_reference": "none",
+                    "needs_clarification": False,
+                })
         settings = get_settings()
         api_key = settings.get_gemini_api_key()
         if not api_key:

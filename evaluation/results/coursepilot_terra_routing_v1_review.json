@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "evaluation_id": "coursepilot-terra-routing-comparison-v1-review",
+  "review_type": "deterministic accounting plus bounded contract interpretation",
+  "source_outputs_sha256": "e23e1c0ec6033270f1d4cd1dbd7df822fd8246548be41f1e0e68810ba8f42baf",
+  "providers": {
+    "gemini": {
+      "requested_rows": 24,
+      "completed_rows": 21,
+      "provider_failures": 3,
+      "wrong_first_routes_among_completed": 0,
+      "conditional_first_route_accuracy": 1.0,
+      "availability_weighted_first_route_accuracy": 0.875,
+      "completion_mode_accuracy_all_rows": 0.7917,
+      "mean_latency_ms": 861.06,
+      "median_latency_ms": 817.665,
+      "p95_latency_ms": 1064.593,
+      "estimated_cost_usd": 0.0115412
+    },
+    "terra": {
+      "requested_rows": 24,
+      "completed_rows": 24,
+      "provider_failures": 0,
+      "wrong_first_routes_among_completed": 0,
+      "conditional_first_route_accuracy": 1.0,
+      "availability_weighted_first_route_accuracy": 1.0,
+      "completion_mode_accuracy_all_rows": 0.9583,
+      "mean_latency_ms": 2472.399,
+      "median_latency_ms": 2259.389,
+      "p95_latency_ms": 4210.857,
+      "estimated_cost_usd": 0.094034
+    }
+  },
+  "technical_failures": {
+    "gemini": [
+      "TRCV1-16",
+      "TRCV1-17",
+      "TRCV1-18"
+    ],
+    "terra": [],
+    "interpretation": "These are provider-boundary failures, not observed wrong route decisions. The evaluation intentionally allowed no retry; production Gemini permits one bounded technical retry."
+  },
+  "contract_findings": {
+    "semantically_acceptable_topic_variants_not_in_frozen_exact_list": [
+      "TRCV1-01/gemini",
+      "TRCV1-01/terra",
+      "TRCV1-03/gemini",
+      "TRCV1-03/terra",
+      "TRCV1-16/terra"
+    ],
+    "reasonable_extra_difficulty_inference": [
+      "TRCV1-06/terra"
+    ],
+    "clarification_intent_label_difference_with_safe_finish": [
+      "TRCV1-21/gemini",
+      "TRCV1-22/gemini",
+      "TRCV1-22/terra"
+    ],
+    "genuine_completion_mode_differences": {
+      "gemini": [
+        "TRCV1-14",
+        "TRCV1-15"
+      ],
+      "terra": [
+        "TRCV1-24"
+      ]
+    }
+  },
+  "production_context": {
+    "tutor_discovery_is_deterministically_intercepted_before_model_when_contract_is_complete": [
+      "TRCV1-17",
+      "TRCV1-18"
+    ],
+    "scheduling_side_effect_authority_remains_deterministic": true,
+    "explicit_visual_state_is_locally_forced_to_grounded_retrieval_after_a_valid_model_response": true,
+    "no_model_can_approve_confirm_or_cancel": true
+  },
+  "conclusion": {
+    "terra_is_routing_capable": true,
+    "terra_showed_wrong_first_routes": false,
+    "gemini_showed_wrong_first_routes_when_it_returned_a_decision": false,
+    "material_existing_routing_problem_found": false,
+    "production_replacement_recommended": false,
+    "decision": "KEEP_GEMINI_ROUTING_USE_TERRA_FOR_ACADEMIC_GENERATION",
+    "reason": "Terra was fully reliable and accurate, but Gemini also routed every completed decision correctly, the production deterministic safeguards cover the most sensitive workflows, and Terra cost more and had materially higher steady-state latency."
+  },
+  "provider_calls": 0,
+  "downstream_calls": 0,
+  "side_effect_calls": 0,
+  "production_changed": false
+}

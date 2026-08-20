@@ -28,6 +28,7 @@ dependencies = [
     "matplotlib>=3.9,<4",
     "mcp>=1.27,<2",
     "ollama",
+    "openai>=2,<3",
     "opentelemetry-api>=1.39,<=1.42.1",
     "opentelemetry-sdk>=1.39,<=1.42.1",
     "opentelemetry-exporter-otlp-proto-http>=1.39,<=1.42.1",

@@ -325,27 +325,31 @@ def test_reassessment_language_failure_cannot_create_a_third_provider_call(
 ) -> None:
     calls = 0
 
-    class Models:
-        def generate_content(self, **_kwargs):
-            nonlocal calls
-            calls += 1
-            return type(
-                "Response",
-                (),
-                {
-                    "parsed": GenerationOutput(
-                        answer="هذا شرح عربي للمخطط [U1].",
-                        used_source_ids=["U1"],
-                        answerable=True,
-                    )
-                },
-            )()
+    def fake_provider(**_kwargs):
+        nonlocal calls
+        calls += 1
+        return type(
+            "ProviderResult",
+            (),
+            {
+                "parsed": GenerationOutput(
+                    answer="هذا شرح عربي للمخطط [U1].",
+                    used_source_ids=["U1"],
+                    answerable=True,
+                ),
+                "usage_metadata": {},
+                "provider_name": "terra",
+                "model_name": "gpt-5.6-terra",
+                "fallback_used": False,
+                "primary_failure_category": None,
+            },
+        )()
 
-    class Client:
-        def __init__(self, **_kwargs):
-            self.models = Models()
-
-    monkeypatch.setattr(multimodal_module.genai, "Client", Client)
+    monkeypatch.setattr(
+        multimodal_module,
+        "generate_structured_academic_content",
+        fake_provider,
+    )
     monkeypatch.setattr(
         multimodal_module,
         "get_settings",

@@ -261,7 +261,7 @@ def test_generated_citation_preserves_canonical_document_id(
             )()
 
     monkeypatch.setattr(
-        "app.generation.genai.Client",
+        "app.academic_generation_provider.genai.Client",
         lambda **_: type("Client", (), {"models": FakeModels()})(),
     )
 
@@ -269,7 +269,10 @@ def test_generated_citation_preserves_canonical_document_id(
         question="كيف تُعرّف الشخصية؟",
         course=COURSE,
         top_k=5,
-        settings=Settings(gemini_api_key="test-key"),
+        settings=Settings(
+            gemini_api_key="test-key",
+            academic_generation_provider="gemini",
+        ),
     )
 
     assert generated["collection_name"] == BGE_M3_COLLECTION

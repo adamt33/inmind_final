@@ -21,8 +21,13 @@ class Settings(BaseSettings):
     corpus_document_count: int = 25
     gemini_api_key: SecretStr | None = Field(default=None, repr=False)
     generation_model: str = "gemini-3.5-flash-lite"
-    # Evaluation-only provider settings. They are inert unless the bounded
-    # comparison runner is invoked; production generation remains Gemini.
+    academic_generation_provider: Literal["terra", "gemini"] = "terra"
+    openai_academic_model: Literal["gpt-5.6-terra"] = "gpt-5.6-terra"
+    openai_academic_reasoning_effort: Literal["high", "medium"] = "high"
+    openai_academic_timeout_seconds: float = 60.0
+    academic_generation_gemini_fallback_enabled: bool = True
+    # Groq remains evaluation-only. OpenAI is shared by the optional exam
+    # generator and the validated Terra academic-generation provider boundary.
     groq_api_key: SecretStr | None = Field(default=None, repr=False)
     groq_exam_model: str = "openai/gpt-oss-120b"
     multimodal_academic_enabled: bool = True
@@ -129,6 +134,8 @@ class Settings(BaseSettings):
             raise ValueError("input_classifier_timeout_seconds must be positive")
         if self.openai_exam_timeout_seconds <= 0:
             raise ValueError("openai_exam_timeout_seconds must be positive")
+        if self.openai_academic_timeout_seconds <= 0:
+            raise ValueError("openai_academic_timeout_seconds must be positive")
         if self.openai_exam_max_retries != 1:
             raise ValueError("openai_exam_max_retries must remain one")
         if not self.intent_classifier_model_path.strip():

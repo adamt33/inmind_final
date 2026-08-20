@@ -1,0 +1,213 @@
+{
+  "complete_qwen_accounting": {
+    "failed_v1_canary_calls": 2,
+    "total_estimated_cost_usd": 0.1223832,
+    "total_qwen_calls": 65,
+    "total_qwen_retries": 3,
+    "total_qwen_token_usage": {
+      "input_tokens": 249922,
+      "output_tokens": 14009,
+      "total_tokens": 263931
+    },
+    "v1_1_calls": 62,
+    "v1_2_repair_calls": 1
+  },
+  "decision": {
+    "all_rows_strictly_valid": true,
+    "citation_validity_100_percent": true,
+    "terra_faithfulness_regression": false,
+    "terra_preserves_or_improves_correctness": true,
+    "terra_preserves_or_improves_relevance": true
+  },
+  "dimensions": {
+    "correctness": {
+      "gemini_distribution": {
+        "1": 10,
+        "2": 1,
+        "3": 3,
+        "4": 12,
+        "5": 34
+      },
+      "gemini_mean": 3.9833333333333334,
+      "paired_losses": 3,
+      "paired_ties": 41,
+      "paired_wins": 16,
+      "terra_distribution": {
+        "1": 5,
+        "2": 0,
+        "3": 3,
+        "4": 7,
+        "5": 45
+      },
+      "terra_mean": 4.45,
+      "terra_minus_gemini": 0.4666666666666668
+    },
+    "faithfulness": {
+      "gemini_distribution": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 2,
+        "5": 58
+      },
+      "gemini_mean": 4.966666666666667,
+      "paired_losses": 2,
+      "paired_ties": 56,
+      "paired_wins": 2,
+      "terra_distribution": {
+        "1": 1,
+        "2": 0,
+        "3": 0,
+        "4": 1,
+        "5": 58
+      },
+      "terra_mean": 4.916666666666667,
+      "terra_minus_gemini": -0.04999999999999982
+    },
+    "relevance": {
+      "gemini_distribution": {
+        "1": 0,
+        "2": 10,
+        "3": 3,
+        "4": 6,
+        "5": 41
+      },
+      "gemini_mean": 4.3,
+      "paired_losses": 2,
+      "paired_ties": 47,
+      "paired_wins": 11,
+      "terra_distribution": {
+        "1": 0,
+        "2": 4,
+        "3": 1,
+        "4": 7,
+        "5": 48
+      },
+      "terra_mean": 4.65,
+      "terra_minus_gemini": 0.35000000000000053
+    }
+  },
+  "evaluation_id": "coursepilot-terra-vs-gemini-final-generation-v1.2",
+  "generation": {
+    "gemini": {
+      "abstention_count": 10,
+      "abstention_rate": 0.16666666666666666,
+      "citation_presence_rate": 1.0,
+      "generation_cost_usd": "not captured",
+      "generation_latency_seconds": {
+        "mean": 1.7418383533135056,
+        "median": 1.5175762999569997,
+        "p95": 3.173065899987705
+      },
+      "strict_output_success_rate": 1.0
+    },
+    "terra": {
+      "abstention_count": 4,
+      "abstention_rate": 0.06666666666666667,
+      "calls": {
+        "academic_generation": 64,
+        "gemini_fallback": 0,
+        "language_repair": 0,
+        "qdrant": 0,
+        "query_embedding": 0,
+        "qwen": 0,
+        "retrieval": 0,
+        "terra": 64
+      },
+      "citation_validity_rate": 1.0,
+      "generation_cost_usd": {
+        "currency": "USD",
+        "note": "Provider usage aliases were not retained in the completed run; cost is not estimated.",
+        "pricing_basis": {
+          "discounts_or_free_quota_applied": false,
+          "input_usd_per_million_tokens": 2.0,
+          "output_usd_per_million_tokens": 12.0
+        },
+        "value": null
+      },
+      "generation_latency_seconds": {
+        "count": 60,
+        "mean": 3.6196451333333335,
+        "median": 2.925988,
+        "p95": 7.127559
+      },
+      "strict_output_success_rate": 1.0
+    }
+  },
+  "immutable_input_hashes": {
+    "dataset": "fe4682ab445ad09be0b4ec61fe8a7094488b990404d0972b8c1fae3d7baee74b",
+    "gemini_generation_summary": "fd7c0be73d71eee23432017e490ba82261090d244f767f6e2cc2bae48b765cdc",
+    "gemini_judge_summary": "32d2b9b7e48c0fd81f7d0f30a559e2d8ae28af3f86de127b330e21ebe8cb8928",
+    "gemini_judgments": "1aa77395ef8e166f26843b86173950cbb220eed8dc3a22c22b8ee5188377821d",
+    "gemini_outputs": "87b610d7fff2c17b3753a5929ebfba79dcd9d58fcabf9deb3ccc1c659d687802",
+    "plan": "d1cca4a347ac4b3915843d6e80e1242ad014f1c61d683c209e4a6bea3af3809f"
+  },
+  "judging": {
+    "gemini_answer_qwen_summary_hash": "32d2b9b7e48c0fd81f7d0f30a559e2d8ae28af3f86de127b330e21ebe8cb8928",
+    "gemini_baseline_dimensions": {
+      "correctness": {
+        "distribution": {
+          "1": 10,
+          "2": 1,
+          "3": 3,
+          "4": 12,
+          "5": 34
+        },
+        "mean": 3.9833333333333334,
+        "valid_count": 60
+      },
+      "faithfulness": {
+        "distribution": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 2,
+          "5": 58
+        },
+        "mean": 4.966666666666667,
+        "valid_count": 60
+      },
+      "relevance": {
+        "distribution": {
+          "1": 0,
+          "2": 10,
+          "3": 3,
+          "4": 6,
+          "5": 41
+        },
+        "mean": 4.3,
+        "valid_count": 60
+      }
+    },
+    "terra_answer_qwen_calls": 61,
+    "terra_answer_qwen_cost_usd": {
+      "currency": "USD",
+      "pricing_basis": {
+        "discounts_or_free_quota_applied": false,
+        "input_usd_per_million_tokens": 0.4,
+        "output_usd_per_million_tokens": 1.6,
+        "region": "Singapore"
+      },
+      "value": 0.1149816
+    },
+    "terra_answer_qwen_retries": 1
+  },
+  "new_artifact_hashes": {
+    "terra_generation_outputs": "7d35f5d1efd97a667e702eca0cf26c75de25bf4a6cf4d074787e62728758daae",
+    "terra_generation_summary": "668662ca07a2edeeb05a77ae6f0a8ba93663d84ef41441c0c0024e365d7fe082",
+    "terra_judge_summary": "8a7a07d213423be53e64ad0398dafff4567c865c16cf1d0b51ce5471936e10ba",
+    "terra_judgments": "737fda96af3f81c8974ae3ec3d5e0193d02f5b36a444eb5ad1dbdc47d67a5536"
+  },
+  "population": {
+    "contexts": "identical saved Phase 4C top-five contexts",
+    "questions": "identical frozen benchmark",
+    "retrieval_calls": 0,
+    "rows": 60
+  },
+  "preserved_failed_judge_v1_hashes": {
+    "judgments": "68ae87e81949fe5186d72eb1686bd100060a28bda2198dfe595919b94e3f1872",
+    "summary": "2e4d4587d5d55e7d1c5b503f3fe886d12fdcda4f90525dc405133e398f093f1f"
+  },
+  "schema_version": "1.0",
+  "status": "complete"
+}

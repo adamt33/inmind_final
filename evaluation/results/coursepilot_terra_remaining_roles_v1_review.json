@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "evaluation_id": "coursepilot-terra-remaining-roles-v1-review",
+  "review_type": "post-run assistant qualitative review",
+  "formal_independent_judge": false,
+  "review_basis": [
+    "frozen reference answer and factual claims",
+    "identical saved top-five evidence per answer pair",
+    "canonical provider outputs only",
+    "strict local routing and classifier contracts"
+  ],
+  "grounded_answer_review": [
+    {
+      "case_id": "TRV1-ANS-01",
+      "verdict": "comparable",
+      "reason": "Both answers accurately covered the three description functions present in the supplied chunk. The frozen reference listed two additional functions that were not present in the saved generation context, so neither provider was penalized for inventing them."
+    },
+    {
+      "case_id": "TRV1-ANS-02",
+      "verdict": "terra_preferred",
+      "reason": "Both were correct and grounded; Terra was more concise and added a clear dot-operator example without adding an unsupported academic claim."
+    },
+    {
+      "case_id": "TRV1-ANS-03",
+      "verdict": "comparable",
+      "reason": "Both directly and correctly distinguished degree from cardinality."
+    },
+    {
+      "case_id": "TRV1-ANS-04",
+      "verdict": "comparable",
+      "reason": "Both gave the correct CNN output-size equation and correctly connected filter count to output depth."
+    },
+    {
+      "case_id": "TRV1-ANS-05",
+      "verdict": "terra_preferred",
+      "reason": "Both were correct, but Terra presented Parseval's identity and the sinc-squared calculation as readable LaTeX with the complete integration step."
+    },
+    {
+      "case_id": "TRV1-ANS-06",
+      "verdict": "terra_preferred",
+      "reason": "Terra more completely explained both PCA's orthogonal variance representation and the autoencoder's reconstruction-trained bottleneck while remaining grounded."
+    }
+  ],
+  "grounded_answer_aggregate": {
+    "terra_preferred": 3,
+    "gemini_preferred": 0,
+    "comparable": 3,
+    "shared_invalid": 0,
+    "terra_grounding_regressions": 0,
+    "terra_citation_regressions": 0
+  },
+  "strict_role_results": {
+    "grounded_answer": {
+      "gemini": "6/6",
+      "terra": "6/6",
+      "terra_gate": "pass"
+    },
+    "supervisor": {
+      "gemini": "5/6",
+      "terra": "6/6",
+      "terra_gate": "pass",
+      "gemini_nonpass": "One context-free follow-up was routed to retrieval while simultaneously marked as needing clarification."
+    },
+    "input_classifier": {
+      "gemini": "5/9",
+      "terra": "9/9",
+      "terra_gate": "pass",
+      "gemini_nonpasses": "Three sanitized provider failures and one incorrect UNSAFE label for an ambiguous request accounted for the recorded nonpasses."
+    }
+  },
+  "operational_comparison": {
+    "gemini": {
+      "requests": 21,
+      "retries": 0,
+      "strict_passes": 16,
+      "completed_responses": 18,
+      "mean_completed_latency_ms": 1241.436,
+      "estimated_cost_usd": 0.008332
+    },
+    "terra": {
+      "requests": 21,
+      "retries": 0,
+      "strict_passes": 21,
+      "completed_responses": 21,
+      "mean_completed_latency_ms": 2086.494,
+      "estimated_cost_usd": 0.05628
+    }
+  },
+  "scope_boundaries": {
+    "included": [
+      "ordinary grounded text answers",
+      "structured supervisor interpretation",
+      "semantic input classification"
+    ],
+    "excluded_as_separate_or_specialized": [
+      "Gemini TTS because GPT-5.6 Terra has no audio output modality",
+      "multimodal image answer generation because the production image adapter was not part of this frozen text comparison",
+      "Oral Exam because its academic grading and adaptation core is frozen",
+      "Exam Generator because its production provider is already GPT-5.6 Sol",
+      "rejected or disabled Evidence Auditor and multi-query experiments"
+    ]
+  },
+  "gate_decision": {
+    "all_predeclared_text_role_gates_passed": true,
+    "decision": "PASS_FOR_MAIN_ACADEMIC_TEXT_PROVIDER_INTEGRATION",
+    "global_gemini_removal_authorized": false,
+    "recommended_architecture": "Use GPT-5.6 Terra as the primary provider for user-visible grounded academic text and structured academic specialists, with Gemini as a bounded fallback. Keep deterministic routing and side-effect validation authoritative. Do not remove Gemini from modality-specific services or claim those paths were evaluated here.",
+    "reason": "Terra was fully contract-valid, showed no grounding regression, and was preferred on half of the ordinary answer pairs while prior specialist review preferred it on nine of eleven valid specialist pairs. It cost more and was slower, but the absolute latency remained small in the remaining-role run."
+  },
+  "production_changed": false,
+  "raw_provider_responses_stored": false,
+  "secrets_stored": false
+}

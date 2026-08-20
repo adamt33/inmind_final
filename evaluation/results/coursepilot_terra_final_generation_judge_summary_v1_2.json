@@ -1,0 +1,1257 @@
+{
+  "abstention_analysis": {
+    "abstention": {
+      "appropriate_count": 0,
+      "correctness": {
+        "distribution": {
+          "1": 4,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "mean": 1,
+        "valid_count": 4
+      },
+      "faithfulness": {
+        "distribution": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 4
+        },
+        "mean": 5,
+        "valid_count": 4
+      },
+      "relevance": {
+        "distribution": {
+          "1": 0,
+          "2": 4,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "mean": 2,
+        "valid_count": 4
+      },
+      "row_count": 4
+    },
+    "non_abstention": {
+      "appropriate_count": 0,
+      "correctness": {
+        "distribution": {
+          "1": 1,
+          "2": 0,
+          "3": 3,
+          "4": 7,
+          "5": 45
+        },
+        "mean": 4.696428571428571,
+        "valid_count": 56
+      },
+      "faithfulness": {
+        "distribution": {
+          "1": 1,
+          "2": 0,
+          "3": 0,
+          "4": 1,
+          "5": 54
+        },
+        "mean": 4.910714285714286,
+        "valid_count": 56
+      },
+      "relevance": {
+        "distribution": {
+          "1": 0,
+          "2": 0,
+          "3": 1,
+          "4": 7,
+          "5": 48
+        },
+        "mean": 4.839285714285714,
+        "valid_count": 56
+      },
+      "row_count": 56
+    }
+  },
+  "bounded_repair": {
+    "calls": 1,
+    "estimated_cost_usd": 0.0019876,
+    "query_id": "CV2-F-SE-M01",
+    "retries": 0,
+    "token_usage": {
+      "input_tokens": 3973,
+      "output_tokens": 249,
+      "total_tokens": 4222
+    }
+  },
+  "breakdowns": {
+    "course": {
+      "Arabic Narrative Elements": {
+        "correctness": {
+          "distribution": {
+            "1": 2,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 2
+          },
+          "mean": 3,
+          "valid_count": 5
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 5
+          },
+          "mean": 5,
+          "valid_count": 5
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 2,
+            "3": 1,
+            "4": 0,
+            "5": 2
+          },
+          "mean": 3.4,
+          "valid_count": 5
+        }
+      },
+      "Computer Programming": {
+        "correctness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 5
+          },
+          "mean": 5,
+          "valid_count": 5
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 5
+          },
+          "mean": 5,
+          "valid_count": 5
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 5
+          },
+          "mean": 5,
+          "valid_count": 5
+        }
+      },
+      "Data Structures": {
+        "correctness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 4
+          },
+          "mean": 4.6,
+          "valid_count": 5
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 5
+          },
+          "mean": 5,
+          "valid_count": 5
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 4
+          },
+          "mean": 4.8,
+          "valid_count": 5
+        }
+      },
+      "Database Systems": {
+        "correctness": {
+          "distribution": {
+            "1": 1,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 4
+          },
+          "mean": 4.166666666666667,
+          "valid_count": 6
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 1,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 5
+          },
+          "mean": 4.333333333333333,
+          "valid_count": 6
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 5
+          },
+          "mean": 4.833333333333333,
+          "valid_count": 6
+        }
+      },
+      "Deep Learning": {
+        "correctness": {
+          "distribution": {
+            "1": 1,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 6
+          },
+          "mean": 4.375,
+          "valid_count": 8
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 7
+          },
+          "mean": 4.875,
+          "valid_count": 8
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 1,
+            "5": 6
+          },
+          "mean": 4.5,
+          "valid_count": 8
+        }
+      },
+      "Electronics": {
+        "correctness": {
+          "distribution": {
+            "1": 1,
+            "2": 0,
+            "3": 0,
+            "4": 2,
+            "5": 3
+          },
+          "mean": 4,
+          "valid_count": 6
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 6
+          },
+          "mean": 5,
+          "valid_count": 6
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 5
+          },
+          "mean": 4.5,
+          "valid_count": 6
+        }
+      },
+      "Large Language Models": {
+        "correctness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 5
+          },
+          "mean": 4.833333333333333,
+          "valid_count": 6
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 5
+          },
+          "mean": 4.833333333333333,
+          "valid_count": 6
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 5
+          },
+          "mean": 4.833333333333333,
+          "valid_count": 6
+        }
+      },
+      "Machine Learning": {
+        "correctness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 6
+          },
+          "mean": 5,
+          "valid_count": 6
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 6
+          },
+          "mean": 5,
+          "valid_count": 6
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 6
+          },
+          "mean": 5,
+          "valid_count": 6
+        }
+      },
+      "Networks": {
+        "correctness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 4
+          },
+          "mean": 4.8,
+          "valid_count": 5
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 5
+          },
+          "mean": 5,
+          "valid_count": 5
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 4
+          },
+          "mean": 4.8,
+          "valid_count": 5
+        }
+      },
+      "Signals and Systems": {
+        "correctness": {
+          "distribution": {
+            "1": 1,
+            "2": 0,
+            "3": 0,
+            "4": 2,
+            "5": 4
+          },
+          "mean": 4.142857142857143,
+          "valid_count": 7
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 7
+          },
+          "mean": 5,
+          "valid_count": 7
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 1,
+            "5": 5
+          },
+          "mean": 4.428571428571429,
+          "valid_count": 7
+        }
+      },
+      "Software Engineering": {
+        "correctness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 1,
+            "5": 4
+          },
+          "mean": 4.5,
+          "valid_count": 6
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 6
+          },
+          "mean": 5,
+          "valid_count": 6
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 2,
+            "5": 4
+          },
+          "mean": 4.666666666666667,
+          "valid_count": 6
+        }
+      }
+    },
+    "difficulty": {
+      "easy": {
+        "correctness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 1,
+            "5": 9
+          },
+          "mean": 4.7272727272727275,
+          "valid_count": 11
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 11
+          },
+          "mean": 5,
+          "valid_count": 11
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 1,
+            "5": 9
+          },
+          "mean": 4.7272727272727275,
+          "valid_count": 11
+        }
+      },
+      "hard": {
+        "correctness": {
+          "distribution": {
+            "1": 4,
+            "2": 0,
+            "3": 1,
+            "4": 4,
+            "5": 18
+          },
+          "mean": 4.185185185185185,
+          "valid_count": 27
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 1,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 25
+          },
+          "mean": 4.814814814814815,
+          "valid_count": 27
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 3,
+            "3": 0,
+            "4": 4,
+            "5": 20
+          },
+          "mean": 4.518518518518518,
+          "valid_count": 27
+        }
+      },
+      "medium": {
+        "correctness": {
+          "distribution": {
+            "1": 1,
+            "2": 0,
+            "3": 1,
+            "4": 2,
+            "5": 18
+          },
+          "mean": 4.636363636363637,
+          "valid_count": 22
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 22
+          },
+          "mean": 5,
+          "valid_count": 22
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 2,
+            "5": 19
+          },
+          "mean": 4.7727272727272725,
+          "valid_count": 22
+        }
+      }
+    },
+    "question_type": {
+      "cross_course_synthesis": {
+        "correctness": {
+          "distribution": {
+            "1": 1,
+            "2": 0,
+            "3": 0,
+            "4": 2,
+            "5": 2
+          },
+          "mean": 3.8,
+          "valid_count": 5
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 4
+          },
+          "mean": 4.8,
+          "valid_count": 5
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 1,
+            "5": 3
+          },
+          "mean": 4.2,
+          "valid_count": 5
+        }
+      },
+      "single_source_challenging": {
+        "correctness": {
+          "distribution": {
+            "1": 1,
+            "2": 0,
+            "3": 1,
+            "4": 1,
+            "5": 8
+          },
+          "mean": 4.363636363636363,
+          "valid_count": 11
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 11
+          },
+          "mean": 5,
+          "valid_count": 11
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 2,
+            "5": 8
+          },
+          "mean": 4.545454545454546,
+          "valid_count": 11
+        }
+      },
+      "single_source_direct": {
+        "correctness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 1,
+            "5": 9
+          },
+          "mean": 4.7272727272727275,
+          "valid_count": 11
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 11
+          },
+          "mean": 5,
+          "valid_count": 11
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 1,
+            "5": 9
+          },
+          "mean": 4.7272727272727275,
+          "valid_count": 11
+        }
+      },
+      "single_source_paraphrased": {
+        "correctness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 10
+          },
+          "mean": 4.909090909090909,
+          "valid_count": 11
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 11
+          },
+          "mean": 5,
+          "valid_count": 11
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 11
+          },
+          "mean": 5,
+          "valid_count": 11
+        }
+      },
+      "single_source_technical": {
+        "correctness": {
+          "distribution": {
+            "1": 1,
+            "2": 0,
+            "3": 1,
+            "4": 1,
+            "5": 8
+          },
+          "mean": 4.363636363636363,
+          "valid_count": 11
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 11
+          },
+          "mean": 5,
+          "valid_count": 11
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 2,
+            "5": 8
+          },
+          "mean": 4.545454545454546,
+          "valid_count": 11
+        }
+      },
+      "within_course_multi_document": {
+        "correctness": {
+          "distribution": {
+            "1": 2,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 8
+          },
+          "mean": 4.181818181818182,
+          "valid_count": 11
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 1,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 10
+          },
+          "mean": 4.636363636363637,
+          "valid_count": 11
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 1,
+            "5": 9
+          },
+          "mean": 4.636363636363637,
+          "valid_count": 11
+        }
+      }
+    },
+    "source_scope": {
+      "cross_course": {
+        "correctness": {
+          "distribution": {
+            "1": 1,
+            "2": 0,
+            "3": 0,
+            "4": 2,
+            "5": 2
+          },
+          "mean": 3.8,
+          "valid_count": 5
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 4
+          },
+          "mean": 4.8,
+          "valid_count": 5
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 1,
+            "5": 3
+          },
+          "mean": 4.2,
+          "valid_count": 5
+        }
+      },
+      "single_source": {
+        "correctness": {
+          "distribution": {
+            "1": 2,
+            "2": 0,
+            "3": 3,
+            "4": 4,
+            "5": 35
+          },
+          "mean": 4.590909090909091,
+          "valid_count": 44
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 44
+          },
+          "mean": 5,
+          "valid_count": 44
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 2,
+            "3": 1,
+            "4": 5,
+            "5": 36
+          },
+          "mean": 4.704545454545454,
+          "valid_count": 44
+        }
+      },
+      "within_course_multi_document": {
+        "correctness": {
+          "distribution": {
+            "1": 2,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 8
+          },
+          "mean": 4.181818181818182,
+          "valid_count": 11
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 1,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 10
+          },
+          "mean": 4.636363636363637,
+          "valid_count": 11
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 1,
+            "5": 9
+          },
+          "mean": 4.636363636363637,
+          "valid_count": 11
+        }
+      }
+    },
+    "visual_dependency": {
+      "non_visual": {
+        "correctness": {
+          "distribution": {
+            "1": 2,
+            "2": 0,
+            "3": 3,
+            "4": 3,
+            "5": 26
+          },
+          "mean": 4.5,
+          "valid_count": 34
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 33
+          },
+          "mean": 4.970588235294118,
+          "valid_count": 34
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 2,
+            "3": 1,
+            "4": 5,
+            "5": 26
+          },
+          "mean": 4.617647058823529,
+          "valid_count": 34
+        }
+      },
+      "visual": {
+        "correctness": {
+          "distribution": {
+            "1": 3,
+            "2": 0,
+            "3": 0,
+            "4": 4,
+            "5": 19
+          },
+          "mean": 4.384615384615385,
+          "valid_count": 26
+        },
+        "faithfulness": {
+          "distribution": {
+            "1": 1,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 25
+          },
+          "mean": 4.846153846153846,
+          "valid_count": 26
+        },
+        "relevance": {
+          "distribution": {
+            "1": 0,
+            "2": 2,
+            "3": 0,
+            "4": 2,
+            "5": 22
+          },
+          "mean": 4.6923076923076925,
+          "valid_count": 26
+        }
+      }
+    }
+  },
+  "calls": {
+    "gemini": 0,
+    "qdrant": 0,
+    "qwen": 61,
+    "retries": 1,
+    "retrieval": 0
+  },
+  "complete_evaluation_accounting": {
+    "failed_v1_canary_calls": 2,
+    "total_estimated_cost_usd": 0.1223832,
+    "total_qwen_calls": 65,
+    "total_qwen_retries": 3,
+    "total_qwen_token_usage": {
+      "input_tokens": 249922,
+      "output_tokens": 14009,
+      "total_tokens": 263931
+    },
+    "v1_1_calls": 62,
+    "v1_2_repair_calls": 1
+  },
+  "dimensions": {
+    "correctness": {
+      "distribution": {
+        "1": 5,
+        "2": 0,
+        "3": 3,
+        "4": 7,
+        "5": 45
+      },
+      "mean": 4.45,
+      "valid_count": 60
+    },
+    "faithfulness": {
+      "distribution": {
+        "1": 1,
+        "2": 0,
+        "3": 0,
+        "4": 1,
+        "5": 58
+      },
+      "mean": 4.916666666666667,
+      "valid_count": 60
+    },
+    "relevance": {
+      "distribution": {
+        "1": 0,
+        "2": 4,
+        "3": 1,
+        "4": 7,
+        "5": 48
+      },
+      "mean": 4.65,
+      "valid_count": 60
+    }
+  },
+  "estimated_cost": {
+    "currency": "USD",
+    "pricing_basis": {
+      "discounts_or_free_quota_applied": false,
+      "input_usd_per_million_tokens": 0.4,
+      "output_usd_per_million_tokens": 1.6,
+      "region": "Singapore"
+    },
+    "value": 0.1149816
+  },
+  "evaluation_id": "coursepilot-terra-final-generation-judge-v1.2",
+  "expected_rows": 60,
+  "immutable_input_hashes": {
+    "dataset": "fe4682ab445ad09be0b4ec61fe8a7094488b990404d0972b8c1fae3d7baee74b",
+    "gemini_generation_summary": "fd7c0be73d71eee23432017e490ba82261090d244f767f6e2cc2bae48b765cdc",
+    "gemini_judge_summary": "32d2b9b7e48c0fd81f7d0f30a559e2d8ae28af3f86de127b330e21ebe8cb8928",
+    "gemini_judgments": "1aa77395ef8e166f26843b86173950cbb220eed8dc3a22c22b8ee5188377821d",
+    "gemini_outputs": "87b610d7fff2c17b3753a5929ebfba79dcd9d58fcabf9deb3ccc1c659d687802",
+    "plan": "d1cca4a347ac4b3915843d6e80e1242ad014f1c61d683c209e4a6bea3af3809f",
+    "terra_generation_outputs": "7d35f5d1efd97a667e702eca0cf26c75de25bf4a6cf4d074787e62728758daae",
+    "terra_generation_summary": "668662ca07a2edeeb05a77ae6f0a8ba93663d84ef41441c0c0024e365d7fe082"
+  },
+  "judgments_sha256": "737fda96af3f81c8974ae3ec3d5e0193d02f5b36a444eb5ad1dbdc47d67a5536",
+  "latency_seconds": {
+    "count": 60,
+    "mean": 5.3119508,
+    "median": 5.0438895,
+    "p95": 6.42225
+  },
+  "lowest_scoring_rows": {
+    "correctness": [
+      {
+        "query_id": "CV2-F-AR-03",
+        "reason": "The question is answerable based on the provided reference answer and checklist, which define the short story's traits. The model failed to provide this correct information, resulting in an incorrect outcome for an answerable query.",
+        "score": 1
+      },
+      {
+        "query_id": "CV2-F-AR-04",
+        "reason": "The question is answerable using the reference answer, but the model failed to provide it. It incorrectly claimed inability to answer despite the benchmark defining the question as answerable.",
+        "score": 1
+      },
+      {
+        "query_id": "CV2-F-DB-M01",
+        "reason": "The answer is factually incorrect based on the supplied reference. It reverses the direction of the foreign key placement specified in Rule 2.",
+        "score": 1
+      },
+      {
+        "query_id": "CV2-F-EL-M01",
+        "reason": "The question is answerable using the provided contexts which contain information on BJT bias modes and rectifier circuits. The model failed to provide the correct answer.",
+        "score": 1
+      },
+      {
+        "query_id": "CV2-F-XC-01",
+        "reason": "The model failed to answer a question that is answerable using the provided contexts and general knowledge implied by the reference. It missed the CNN details present in the text.",
+        "score": 1
+      },
+      {
+        "query_id": "CV2-F-AR-01",
+        "reason": "The answer correctly identifies realistic, cognitive, and narrative functions but omits aesthetic and rhythmic functions listed in the reference.",
+        "score": 3
+      },
+      {
+        "query_id": "CV2-F-DS-03",
+        "reason": "Correctly describes bound changes but omits the equality and terminal base cases required by the reference.",
+        "score": 3
+      },
+      {
+        "query_id": "CV2-F-SE-04",
+        "reason": "The answer incorrectly suggests reducing the WIP limit as a response to having too many unfinished tasks, whereas the limit should block new work. It correctly identifies that new work is pulled only when capacity is available.",
+        "score": 3
+      },
+      {
+        "query_id": "CV2-F-DB-03",
+        "reason": "Correctly answers entity and primary key conversion. Omits general cardinality-based join rules for binary relationships, focusing only on n-ary examples.",
+        "score": 4
+      },
+      {
+        "query_id": "CV2-F-EL-02",
+        "reason": "The answer correctly identifies the ratio definition and the infinite limit. It omits the '20 log' decibel conversion specified in the reference answer, which is a minor omission given the context supports the linear ratio.",
+        "score": 4
+      }
+    ],
+    "faithfulness": [
+      {
+        "query_id": "CV2-F-DB-M01",
+        "reason": "The generated answer directly contradicts the provided context. The context states the FK goes into the (x,1) table, but the answer claims it goes into the (x,n) table.",
+        "score": 1
+      },
+      {
+        "query_id": "CV2-F-XC-03",
+        "reason": "All material claims about LSTM limitations are supported by the retrieved context. The claim that Transformers process positions in parallel is correct but not explicitly detailed in the provided text snippets.",
+        "score": 4
+      },
+      {
+        "query_id": "CV2-F-AR-01",
+        "reason": "All claims in the generated answer are directly supported by the first retrieved context chunk.",
+        "score": 5
+      },
+      {
+        "query_id": "CV2-F-AR-02",
+        "reason": "All claims are directly supported by the first retrieved context which defines objective (zero focalization) and subjective (internal focalization) narration.",
+        "score": 5
+      },
+      {
+        "query_id": "CV2-F-AR-03",
+        "reason": "The model correctly states it cannot answer from the provided materials. The retrieved contexts discuss general narration and time but do not contain the specific structural traits of the short story (single event, limited characters) required to answer the question.",
+        "score": 5
+      },
+      {
+        "query_id": "CV2-F-AR-04",
+        "reason": "The model correctly states it cannot answer from the available materials. The provided context discusses narrative time order (flashback/flashforward) but does not contain information about summary, ellipsis, scene, or pause.",
+        "score": 5
+      },
+      {
+        "query_id": "CV2-F-AR-M01",
+        "reason": "All claims regarding narrator knowledge levels and focalization types are directly supported by the first retrieved context.",
+        "score": 5
+      },
+      {
+        "query_id": "CV2-F-CP-01",
+        "reason": "All claims are directly supported by the retrieved contexts. The definition of interface components and the implementation contract match slides S1, S2, and S6.",
+        "score": 5
+      },
+      {
+        "query_id": "CV2-F-CP-02",
+        "reason": "All claims are directly supported by the first retrieved context which states Math includes static methods that can be invoked through the class name without instantiating an object.",
+        "score": 5
+      },
+      {
+        "query_id": "CV2-F-CP-03",
+        "reason": "All claims are directly supported by the retrieved context, specifically slide 15 which details automatic bounds checking and exception issuance.",
+        "score": 5
+      }
+    ],
+    "relevance": [
+      {
+        "query_id": "CV2-F-AR-03",
+        "reason": "The response is an unnecessary abstention. Although the specific text snippet might be missing from the top retrieved chunks, the reference indicates the answer exists within the course material scope, making the refusal non-responsive to the user's need.",
+        "score": 2
+      },
+      {
+        "query_id": "CV2-F-AR-04",
+        "reason": "The response is an unnecessary abstention. The reference indicates the question is answerable, making the refusal non-responsive to the user's informational need.",
+        "score": 2
+      },
+      {
+        "query_id": "CV2-F-EL-M01",
+        "reason": "The response is an unnecessary abstention. The retrieved contexts contain sufficient information to answer the question about diode conduction and BJT bias states.",
+        "score": 2
+      },
+      {
+        "query_id": "CV2-F-XC-01",
+        "reason": "The response is an unnecessary abstention. The provided contexts contain sufficient information about CNN convolution to partially answer the question.",
+        "score": 2
+      },
+      {
+        "query_id": "CV2-F-AR-01",
+        "reason": "Addresses the main topic but provides an incomplete list of functions compared to the reference answer.",
+        "score": 3
+      },
+      {
+        "query_id": "CV2-F-DB-03",
+        "reason": "Directly addresses attributes, primary keys, and relationships. Slightly narrow focus on n-ary relationships misses broader cardinality context.",
+        "score": 4
+      },
+      {
+        "query_id": "CV2-F-DS-03",
+        "reason": "Directly addresses how bounds change but misses the complete logic flow including base cases.",
+        "score": 4
+      },
+      {
+        "query_id": "CV2-F-NET-01",
+        "reason": "Directly addresses the question but misses the call setup aspect of the service property.",
+        "score": 4
+      },
+      {
+        "query_id": "CV2-F-SE-04",
+        "reason": "Directly addresses how WIP limits affect pulling new work, but includes an incorrect advisory action about changing the limit value.",
+        "score": 4
+      },
+      {
+        "query_id": "CV2-F-SE-M01",
+        "reason": "Directly addresses why Waterfall discovers misunderstandings later. Slightly incomplete regarding the full Agile mechanism (iterations) but remains highly relevant.",
+        "score": 4
+      }
+    ]
+  },
+  "missing_or_incorrect_fact_count": 20,
+  "optional_arithmetic_overall_mean": 4.6722222222222225,
+  "pending_query_ids": [],
+  "pending_rows": 0,
+  "preserved_judge_artifact_hashes": {
+    "failed_v1_judgments": "68ae87e81949fe5186d72eb1686bd100060a28bda2198dfe595919b94e3f1872",
+    "failed_v1_summary": "2e4d4587d5d55e7d1c5b503f3fe886d12fdcda4f90525dc405133e398f093f1f",
+    "v1_1_judgments": "739f78ac53d5d927e8912fad517102322e12622e27993ec7f722fe9c96634929",
+    "v1_1_summary": "b52767dffd141f8abd66431004b0fb21cba6256f0dddaacce89698d7e9af1f0e"
+  },
+  "provider": {
+    "api": "OpenAI-compatible Chat Completions",
+    "model": "qwen3.7-plus-2026-05-26",
+    "name": "Alibaba Cloud Model Studio / Qwen",
+    "structured_json": true,
+    "temperature": 0,
+    "thinking": false,
+    "tools_or_web_search": false,
+    "wire_adapter_version": "qwen-json-wire-v2.1"
+  },
+  "provider_shape_distribution": {
+    "canonical_top_level_abstention": 4,
+    "canonical_top_level_abstention_with_score_reason": 13,
+    "nested_abstention": 43
+  },
+  "purpose": "Phase 4D independent anchored generation-judge summary",
+  "rows_in_denominator": 60,
+  "sanitized_failure_categories": {},
+  "schema_version": "2.0",
+  "status": "complete",
+  "technical_invalid_rows": 0,
+  "token_usage": {
+    "input_tokens": 235474,
+    "output_tokens": 12995,
+    "total_tokens": 248469
+  },
+  "unsupported_claim_count": 2,
+  "valid_judged_rows": 60,
+  "version": "v1.2"
+}
