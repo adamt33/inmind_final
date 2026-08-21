@@ -50,7 +50,10 @@ SCORING_POLICY = ROOT / "evaluation/results/coursepilot_corpus_v2_retrieval_scor
 TEXT_JUDGMENTS = ROOT / "evaluation/results/coursepilot_v2_generation_judgments_v4.jsonl"
 AGENT_DATASET = ROOT / "evaluation/datasets/coursepilot_agent_system_evaluation.json"
 AGENT_RESULT = ROOT / "evaluation/results/coursepilot_agent_system_evaluation.json"
-AGENT_REPORT = ROOT / "docs/evaluation_report.md"
+AGENT_REPORT = (
+    ROOT
+    / "evaluation/results/coursepilot_mandatory_evaluation_report_historical.md"
+)
 
 BASELINE_METADATA = ROOT / "evaluation/results/coursepilot_agent_pre_multimodal_baseline.json"
 CONTROL_ARTIFACT = ROOT / "evaluation/results/coursepilot_v2_multimodal_nonvisual_controls.json"

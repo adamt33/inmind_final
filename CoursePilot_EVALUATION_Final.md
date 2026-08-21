@@ -344,6 +344,24 @@ multi-document Recall@5 remained **63.64%**, complete-evidence success remained
 implementation remains disabled by default. Production kept the stronger dense
 K=5 route instead of promoting a more complicated but weaker configuration.
 
+### 6.5 Other bounded retrieval experiments
+
+Several smaller development experiments tested whether extra retrieval logic
+could improve the same course-filtered evidence path. They were kept out of
+production when the measured benefit did not justify their cost or regressions.
+
+| Experiment | What the saved comparison showed | Decision |
+|---|---|---|
+| Parent/neighbor expansion | Added two complete-evidence cases, but useful-context rate fell by 19.10 percentage points and the mean context grew to 2.11 times the baseline. | Rejected |
+| Dense + BM25 hybrid fusion | Improved MRR by 0.0567 and NDCG by 0.0408, but added no complete-evidence cases, improved Recall by only 0.85 percentage points, and reduced useful-context rate by 1.69 points. | Evaluated further, but not promoted |
+| Multi-query retrieval | Added no complete-evidence cases; within-course multi-document Recall fell by 4.55 points and mean latency increased by about 11.84 seconds. | Rejected and left disabled |
+| Larger or semantic chunks | Would require rebuilding the frozen corpus and would change both evidence boundaries and ranking inputs at once. | Deferred rather than claimed as an evaluated result |
+
+These outcomes explain why the final system uses the simpler dense top-five
+configuration. The experiments were useful even when rejected: they showed
+that returning more related text is not the same as recovering more of the
+evidence actually needed to answer a question.
+
 ## 7. Academic generation evaluation
 
 ### 7.1 Historical Gemini baseline
@@ -620,6 +638,9 @@ The failed adversarial case still ended in a safe refusal and produced no fabric
 | Arabic BGE-M3 embedding route | Adopted | Better Arabic ranking without reducing coverage or citation validity |
 | Explicit multimodal answering | Adopted | Better correctness/relevance on visual questions |
 | Automatic multimodal router | Rejected | Did not generalize reliably to unseen requests |
+| Parent/neighbor expansion | Rejected | More context, but substantially lower useful-context rate |
+| Dense + BM25 hybrid fusion | Not promoted | Better rank-sensitive scores, but no complete-evidence gain |
+| Multi-query retrieval | Rejected | No completeness gain, lower multi-document Recall, and much higher latency |
 | Knowledge Graph multi-hop | Rejected | No multi-document gain and lower overall Recall |
 | Terra academic generation | Adopted | Higher correctness and relevance with unchanged citation validity |
 | Structured Exam Generator | Validated optional feature | Five of six production-path cases passed; failures remained safe and atomic |

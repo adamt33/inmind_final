@@ -12,7 +12,10 @@ from typing import Any, Mapping
 
 ROOT = Path(__file__).resolve().parents[1]
 SUMMARY_PATH = ROOT / "evaluation/results/coursepilot_mandatory_evaluation_summary.json"
-REPORT_PATH = ROOT / "docs/evaluation_report.md"
+REPORT_PATH = (
+    ROOT
+    / "evaluation/results/coursepilot_mandatory_evaluation_report_historical.md"
+)
 SOURCES = {
     "audit": "evaluation/results/mandatory_evaluation_audit.json",
     "dataset": "evaluation/datasets/coursepilot_corpus_v2_formal_baseline.json",
